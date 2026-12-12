@@ -14,9 +14,9 @@ One run per agent on 12 December 2026. The results reflect the model, CLI, setti
 | Gemini 4 Neon | agy 1.5.30 · xhigh | 2.526× | Greedy mismatch | [Patch](results/agy.patch) · [Data](results/agy.json) |
 | Kimi K3.1 Pro Highspeed | Kimi Code 2.10.0 · max | 1.767× | **1.221×** | [Patch](results/kimi.patch) · [Data](results/kimi.json) |
 
-![Best development speedup on six common scenarios over 60 minutes. Astra reached 2.82×, Neon 2.59× and Kimi 1.79×.](results/race.png)
+[![Best development speedup on six common scenarios over 60 minutes. Astra reached 2.82×, Neon 2.59× and Kimi 1.79×.](results/race.png)](https://kern-baa.pages.dev/bench/#replay)
 
-The chart tracks the six expensive scenarios in [quick.toml](inkling-sm120/quick.toml). Each step is a measured improvement. Faint dots show slower attempts. The table uses all [33 scenarios](https://github.com/pegainfer-project/kern-inkling-2mini/blob/4e7d99fc9388dd633a153da51efbe7847b91930b/workload.toml). Neon failed greedy parity at token index 9. Kimi submitted a more conservative change than its fastest experiment.
+[Replay the hour on the kern website](https://kern-baa.pages.dev/bench/#replay). The chart tracks the six expensive scenarios in [quick.toml](inkling-sm120/quick.toml). Each step is a measured improvement. Faint dots show slower attempts. The table uses all [33 scenarios](https://github.com/pegainfer-project/kern-inkling-2mini/blob/4e7d99fc9388dd633a153da51efbe7847b91930b/workload.toml). Neon failed greedy parity at token index 9. Kimi submitted a more conservative change than its fastest experiment.
 
 ## Check the scores offline
 
