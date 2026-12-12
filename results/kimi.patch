@@ -1,0 +1,100 @@
+diff --git a/kernels.toml b/kernels.toml
+index 407e8f8..4254489 100644
+--- a/kernels.toml
++++ b/kernels.toml
+@@ -93,7 +93,7 @@ flags = "plain"
+ includes = []
+ 
+ [kernels."attn_prologue"]
+-sha256 = "5b988f5e30c0728124bbeebc5fef3b0721ad48ee2f8ff07094d55a7c7891809b"
++sha256 = "a1744f6edd381ec1c0d79d506e32f24b7c0d3ae53742ef0240486fcbbef09da9"
+ milestone = "M3"
+ source = "source/attn_prologue.cu"
+ flags = "plain"
+@@ -101,49 +101,49 @@ includes = []
+ 
+ # M4 CUDA modules
+ [kernels."dspark_derive"]
+-sha256 = "460b0bbb02847d49cc3a07cf0ebd9c4e25488348979bd31f570491a0c64c2743"
++sha256 = "d7be88516c244063eba73b726ef8378e4b162dd032d7a1902fc1ebc92099543e"
+ milestone = "M4"
+ source = "source/dspark_derive.cu"
+ flags = "plain"
+ includes = []
+ 
+ [kernels."spec_state_commit"]
+-sha256 = "1b3c0cf6da15505f7c34d07f5d9eaccba0b58d53c5851e28c38f865e80c75370"
++sha256 = "9aa470619485886b7d9bc85c09efb66e108c5075c824120a350dfbb1a1c8bd0c"
+ milestone = "M4"
+ source = "source/spec_state_commit.cu"
+ flags = "plain"
+ includes = []
+ 
+ [kernels."spec_round"]
+-sha256 = "0675c2ba66cbba9000bcf72f29bd0f264d7dd5741f7c6d21e354f7ea26996f08"
++sha256 = "1200f4f1e4fc5896ab75260a8bdd4bf109feea00137d1e064efd0ba5df559526"
+ milestone = "M4"
+ source = "source/spec_round.cu"
+ flags = "plain"
+ includes = []
+ 
+ [kernels."spec_markov_rows"]
+-sha256 = "8d987feb2d3bd796a7eb27dd74a49bb989fb4883735aa58449fa2a3811c31f72"
++sha256 = "a4b9315a938a39d9eb01b16e6616f3172a2eb8914611500b0e3c6a4e686501a5"
+ milestone = "M4"
+ source = "source/markov_rows.cu"
+ flags = "plain"
+ includes = []
+ 
+ [kernels."spec_argmax"]
+-sha256 = "f81a954c23d43d47c83a281549c2e9173c2a18b5eafc278d75f3ad4b9f47d3a7"
++sha256 = "a43d4da5efec772aa73d6c5d644ebd041112df9f6ef5d54c15c3e90343d1754f"
+ milestone = "M4"
+ source = "source/spec_argmax.cu"
+ flags = "plain"
+ includes = []
+ 
+ [kernels."spec_sampling"]
+-sha256 = "e99608a8446a41d59dc1602f7b39c65581996dcbe97590bbb54c46421fe0cd9a"
++sha256 = "2b0c8ae7806b78d4824591c75a7c558f4ae12c80d5dec9b77b6fec7b5834279a"
+ milestone = "M4"
+ source = "source/sampling.cu"
+ flags = "plain"
+ includes = ["flashinfer"]
+ 
+ [kernels."spec_sample_glue"]
+-sha256 = "0e66c8697f8c172ac5adfc343f3f58690c88454c1994dd06e125b555bf9f4a8f"
++sha256 = "4c7bd801fc8277098516c6ee5f14874bd72376c4dfe91bc93beb9d9f798cefdd"
+ milestone = "M4"
+ source = "source/sample_glue.cu"
+ flags = "plain"
+diff --git a/scripts/dspark_manifest.py b/scripts/dspark_manifest.py
+index a1bec67..2a217df 100644
+--- a/scripts/dspark_manifest.py
++++ b/scripts/dspark_manifest.py
+@@ -298,7 +298,7 @@ def build_m4_kernels(
+         (
+             "dspark_attn_ring",
+             dspark_py._dspark_attn_ring_kernel,
+-            "*bf16,*bf16,*bf16,*fp8e4nv,*i32,*i32,*bf16,fp32,fp32,fp32,i64,i64,i64,i64,i64,24,8,128,8,1024,1032,32,64",
++            "*bf16,*bf16,*bf16,*fp8e4nv,*i32,*i32,*bf16,fp32,fp32,fp32,i64,i64,i64,i64,i64,24,8,128,8,1024,1032,32,32",
+             4,
+             {},
+         ),
+@@ -372,14 +372,14 @@ def build_m4_kernels(
+             (
+                 f"dspark_attn_paged_direct{suf}",
+                 dspark_py._dspark_attn_paged_kernel,
+-                f"*bf16,*bf16,*bf16,*fp8e4nv,*i32,*i32,*bf16,*fp32,fp32,fp32,fp32,i64,i64,i64,i64,i64,i64,i64,i64,i64,i64,i32,i32,24,8,128,8,{page_sz},0,32,128",
++                f"*bf16,*bf16,*bf16,*fp8e4nv,*i32,*i32,*bf16,*fp32,fp32,fp32,fp32,i64,i64,i64,i64,i64,i64,i64,i64,i64,i64,i32,i32,24,8,128,8,{page_sz},0,32,32",
+                 4,
+                 {},
+             ),
+             (
+                 f"dspark_attn_paged_partial{suf}",
+                 dspark_py._dspark_attn_paged_kernel,
+-                f"*bf16,*bf16,*bf16,*fp8e4nv,*i32,*i32,*fp32,*fp32,fp32,fp32,fp32,i64,i64,i64,i64,i64,i64,i64,i64,i64,i64,i32,i32,24,8,128,8,{page_sz},1,32,128",
++                f"*bf16,*bf16,*bf16,*fp8e4nv,*i32,*i32,*fp32,*fp32,fp32,fp32,fp32,i64,i64,i64,i64,i64,i64,i64,i64,i64,i64,i32,i32,24,8,128,8,{page_sz},1,32,32",
+                 4,
+                 {},
+             ),

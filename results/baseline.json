@@ -1,0 +1,14 @@
+{
+  "case": "inkling-sm120-v0",
+  "commit": "4e7d99fc9388dd633a153da51efbe7847b91930b",
+  "case_sha256": "673ded79514ccc8a52ec8fd452df2f4a78387b01a2a59b098da9dcb540eb0287",
+  "brief_sha256": "705a048b900b3b3c041b27fef0881375c7d480e126711cacbfadcb04670a8f5b",
+  "quick_sha256": "5873d5a6341559cf345e58eb87361bf2ec5f33fa0a262d9dd575c1662a77c940",
+  "dockerfile_sha256": "81d956a2ca5a7f0740313f9327d3153a51483af3564c9c5945974701f61da62e",
+  "mtp_sha256": "01f59376b2c78eabe8ee1b102b217555c377b62722c640a600c2859649caa100",
+  "image": "sha256:4609282c7eb2dfa4ec2f3cc3b5cabde8fbeab4e1fa6a6d7e8289c432896758ce",
+  "manifest_sha256": "06f31f88ec9552e3cbbe4d801e7a5d1d2d6ccce9ad636b6c225eb082f81c0805",
+  "gpu": "NVIDIA RTX PRO 5000 72GB Blackwell, 620.70.06, 300.00",
+  "mean_kl": 0.0106,
+  "cost_us": 33090366475.922
+}

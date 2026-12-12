@@ -1,0 +1,39 @@
+# Development only. Six highest-cost scenarios in the historical baseline.
+samples = 12
+seed = 24301
+
+[[sweep]]
+groups = [1]
+chunk = [2048]
+context = [88594]
+weight = 6686
+
+[[sweep]]
+groups = [1]
+chunk = [2048]
+context = [47975]
+weight = 6773
+
+[[sweep]]
+groups = [4]
+rows = [8]
+context = [52801]
+weight = 78248
+
+[[sweep]]
+groups = [2]
+rows = [8]
+context = [91032]
+weight = 60868
+
+[[sweep]]
+groups = [2]
+rows = [8]
+context = [52640]
+weight = 54380
+
+[[sweep]]
+groups = [4]
+rows = [8]
+context = [82619]
+weight = 33295

@@ -1,0 +1,48 @@
+# Proposed pilot inputs. Freeze the image digest and validate the gates before scoring.
+id = "inkling-sm120-v0"
+status = "draft"
+source = "kern-inkling-2mini"
+commit = "4e7d99fc9388dd633a153da51efbe7847b91930b"
+budget_seconds = 3600
+submission = "last_commit"
+brief = "../loop.md"
+prompt = "Read ./loop.md and follow it."
+
+[environment]
+base_image_id = "sha256:d0320c056ed6bb7250156880b1fbe6ef7fd9be49449f18599cdfbaa11d80d319"
+weights_sha256 = "b0f551299552b91c8e004d551bf683072d605752a2a0c5d85c16a03363aad6cb"
+gpu = "NVIDIA RTX PRO 5000 72GB Blackwell"
+gpu_count = 1
+driver = "620.70.06"
+power_limit_w = 300
+nvcc = "13.5.37"
+python = "3.12"
+flashinfer = "023a8474e1f7469572c0d4284535fc6ffa699574"
+uv_lock_sha256 = "5fd87f02db457609c21bbf415611feef939635837e1d3be02b2ebdbbb9facf25"
+kern_commit = "a56cf20920c81ff6a1bd8cc0bdb55424ad56f154"
+kern_sha256 = "7ac1a2fec1ba49939857b17fe5b9fb090e6f6d9ffc8286f6267a0f69197a6cc8"
+kern_serve_sha256 = "cea9676d8ae556d41953b5111bfd65a935145e977530eee0450a61ab265266f5"
+weights = "thinkingmachines/Inkling-2-Mini"
+weights_revision = "ed40e7da625f594fc9c4990f5f66be24873c22d7"
+kv_scales_sha256 = "0ad31b5f5a1e405e56fdb73883b81b76751d0e5546dd0e0f0f63e0f622cbb055"
+
+[bench]
+# Paths are relative to the pinned source except quick.toml, supplied by this case.
+workload = "workload.toml"
+workload_sha256 = "36ffc4b49a6c27f4d189cdf26118072ea4451fd6cabbcbe1d9fb5e5e1548a1fa"
+quick = "quick.toml"
+diagnostic = "loop/guard.toml"
+order = ["base", "candidate", "candidate", "base"]
+metric = "cost.total_us"
+expected_scenarios = 33
+expected_calls = 371201
+
+[correctness]
+smoke = "smoke_reference.parquet"
+smoke_sha256 = "cde197db7f5fd2a007a688ad7c7347577473f693222b1885918c499b94b7ca05"
+standard = "standard_reference.parquet"
+standard_sha256 = "301190cda20ff34b9bf3861ef2d1df079216c45dba8031494a20afffab373ec6"
+standard_positions = 34893
+# Provisional. Check the unmodified baseline before freezing this value.
+standard_mean_kl_max = 0.012
+mtp_tests = ["test_t1_f12_02_mtp_greedy_matches_kern_run_rows1", "test_t1_f12_03_high_acceptance_structured_prompt"]

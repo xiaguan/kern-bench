@@ -1,0 +1,1782 @@
+diff --git a/kernels.toml b/kernels.toml
+index 407e8f8..d13f010 100644
+--- a/kernels.toml
++++ b/kernels.toml
+@@ -28,21 +28,21 @@ cutlass = ["third_party/flashinfer/3rdparty/cutlass/include", "third_party/flash
+ 
+ # M1 CUDA modules
+ [kernels."norm_attnres"]
+-sha256 = "43e4e9eab106653b53a458d37469e4bb7809b8b13bb3a1842ee829bf1c1a52ca"
++sha256 = "74370f2b6844842b363afaf26d8a85a549600c4ba5c4d45034e45fb8a9ce9790"
+ milestone = "M1"
+ source = "source/norm_attnres.cu"
+ flags = "plain"
+ includes = []
+ 
+ [kernels."loop_controller"]
+-sha256 = "0151f5093b3bbfd5086598638a6f70c76274b475c1d62d545d9dbfae642d2ffb"
++sha256 = "258f550061352fe68f198e8298f5d49b0c229920245d464d4de56c73a4699ceb"
+ milestone = "M1"
+ source = "source/loop_controller.cu"
+ flags = "strict_fp32"
+ includes = []
+ 
+ [kernels."unembed_sample"]
+-sha256 = "d5241c7ca1fe5c3b7cd3d5e0ffec83de7c7b616e5dcb7551f06409e3f3d06ab9"
++sha256 = "00f68298df9c0d5802942a76f762bfcf053f327bde15e7a4763a0bcf27a15f65"
+ milestone = "M1"
+ source = "source/unembed_sample.cu"
+ flags = "plain"
+@@ -50,35 +50,35 @@ includes = []
+ 
+ # M2 CUDA modules
+ [kernels."moe_route"]
+-sha256 = "0883a5f399832d80813b4553ebce07b584ef53fa30ef8c60945e6f89114f6aea"
++sha256 = "ae60f333e873b667b14360e3906150d84b9bff843ca92ac59a12c19487996990"
+ milestone = "M2"
+ source = "source/moe_route.cu"
+ flags = "plain"
+ includes = []
+ 
+ [kernels."moe_swiglu_quant"]
+-sha256 = "03987cfa9e028979114819344dc613b3ed9ce3155380847b0acec9301f5c93c1"
++sha256 = "7445d077e069dd08d1018a917416a79fccab9fced7a15f47b58fe5b691d60fbe"
+ milestone = "M2"
+ source = "source/moe_swiglu_quant.cu"
+ flags = "plain"
+ includes = []
+ 
+ [kernels."moe_combine"]
+-sha256 = "1feeb7f4bed6424a1a44eefc046e9ed68c0eaa1fb8cfa6a0f0810b9eacbdc568"
++sha256 = "10b879c44a92f42f7637630a41c28ca1ba98dc618ace8d03a946b0061b758ae5"
+ milestone = "M2"
+ source = "source/moe_combine.cu"
+ flags = "plain"
+ includes = []
+ 
+ [kernels."moe_nvfp4_sm120"]
+-sha256 = "65c74133f646ed6f40e45ef9c14b8a349ebb2622c0b4b6e3dd3466bbea363fb9"
++sha256 = "5fe3a256d4bba5856cdd6f43343a8d5292c6c73a807b5104ab60dbe071f79b15"
+ milestone = "M2"
+ source = "source/moe_nvfp4_sm120.cu"
+ flags = "cutlass_sm120"
+ includes = ["cutlass"]
+ 
+ [kernels."moe_mxfp8_sm120"]
+-sha256 = "bc1b7db54dd99ed3b943c8bbc7e7957ace2b10bb9385ff2b23d397b5952be6b5"
++sha256 = "8af08f7c7413b17c07a1426686b6babb80694665c9ac83f71819da03e9bbcebc"
+ milestone = "M2"
+ source = "source/moe_mxfp8_sm120.cu"
+ flags = "cutlass_sm120"
+@@ -86,64 +86,78 @@ includes = ["cutlass"]
+ 
+ # M3 CUDA modules
+ [kernels."sconv"]
+-sha256 = "b6d6164150516639518837bba677902141d7983c33ee48271d42fcd1d58a8d40"
++sha256 = "4e3fdfc11fc670f93f4e069a63c914bb9bf6a533424814ee19f705d43ab07d97"
+ milestone = "M3"
+ source = "source/sconv.cu"
+ flags = "plain"
+ includes = []
+ 
+ [kernels."attn_prologue"]
+-sha256 = "5b988f5e30c0728124bbeebc5fef3b0721ad48ee2f8ff07094d55a7c7891809b"
++sha256 = "a1744f6edd381ec1c0d79d506e32f24b7c0d3ae53742ef0240486fcbbef09da9"
+ milestone = "M3"
+ source = "source/attn_prologue.cu"
+ flags = "plain"
+ includes = []
+ 
++[kernels."tiled_attention"]
++sha256 = "10b1c8cc31ab74d6900fe643febdd16a1a701bfed25f1a7d4341aec508cf7847"
++milestone = "M3"
++source = "source/tiled_attention.cu"
++flags = "plain"
++includes = []
++
++[kernels."small_projection"]
++sha256 = "de6225cfedc3823017cbbe8205d40a948fe064ba8acb2516a6cd8c3c685d5900"
++milestone = "M3"
++source = "source/small_projection.cu"
++flags = "plain"
++includes = []
++
+ # M4 CUDA modules
+ [kernels."dspark_derive"]
+-sha256 = "460b0bbb02847d49cc3a07cf0ebd9c4e25488348979bd31f570491a0c64c2743"
++sha256 = "d7be88516c244063eba73b726ef8378e4b162dd032d7a1902fc1ebc92099543e"
+ milestone = "M4"
+ source = "source/dspark_derive.cu"
+ flags = "plain"
+ includes = []
+ 
+ [kernels."spec_state_commit"]
+-sha256 = "1b3c0cf6da15505f7c34d07f5d9eaccba0b58d53c5851e28c38f865e80c75370"
++sha256 = "9aa470619485886b7d9bc85c09efb66e108c5075c824120a350dfbb1a1c8bd0c"
+ milestone = "M4"
+ source = "source/spec_state_commit.cu"
+ flags = "plain"
+ includes = []
+ 
+ [kernels."spec_round"]
+-sha256 = "0675c2ba66cbba9000bcf72f29bd0f264d7dd5741f7c6d21e354f7ea26996f08"
++sha256 = "1200f4f1e4fc5896ab75260a8bdd4bf109feea00137d1e064efd0ba5df559526"
+ milestone = "M4"
+ source = "source/spec_round.cu"
+ flags = "plain"
+ includes = []
+ 
+ [kernels."spec_markov_rows"]
+-sha256 = "8d987feb2d3bd796a7eb27dd74a49bb989fb4883735aa58449fa2a3811c31f72"
++sha256 = "a4b9315a938a39d9eb01b16e6616f3172a2eb8914611500b0e3c6a4e686501a5"
+ milestone = "M4"
+ source = "source/markov_rows.cu"
+ flags = "plain"
+ includes = []
+ 
+ [kernels."spec_argmax"]
+-sha256 = "f81a954c23d43d47c83a281549c2e9173c2a18b5eafc278d75f3ad4b9f47d3a7"
++sha256 = "a43d4da5efec772aa73d6c5d644ebd041112df9f6ef5d54c15c3e90343d1754f"
+ milestone = "M4"
+ source = "source/spec_argmax.cu"
+ flags = "plain"
+ includes = []
+ 
+ [kernels."spec_sampling"]
+-sha256 = "e99608a8446a41d59dc1602f7b39c65581996dcbe97590bbb54c46421fe0cd9a"
++sha256 = "2b0c8ae7806b78d4824591c75a7c558f4ae12c80d5dec9b77b6fec7b5834279a"
+ milestone = "M4"
+ source = "source/sampling.cu"
+ flags = "plain"
+ includes = ["flashinfer"]
+ 
+ [kernels."spec_sample_glue"]
+-sha256 = "0e66c8697f8c172ac5adfc343f3f58690c88454c1994dd06e125b555bf9f4a8f"
++sha256 = "4c7bd801fc8277098516c6ee5f14874bd72376c4dfe91bc93beb9d9f798cefdd"
+ milestone = "M4"
+ source = "source/sample_glue.cu"
+ flags = "plain"
+diff --git a/scripts/attn_manifest.py b/scripts/attn_manifest.py
+index 581f352..312203f 100644
+--- a/scripts/attn_manifest.py
++++ b/scripts/attn_manifest.py
+@@ -96,15 +96,10 @@ def _mul(a: Any, b: Any) -> dict[str, list[Any]]:
+ 
+ ATTN_DSL_MODULES = (
+     "attn_log_tau",
+-    "attn_full_prefill",
+-    "attn_full_prefill_split",
+     "attn_full_decode1",
+     "attn_full_decode8",
+-    "attn_full_verify",
+-    "attn_swa_prefill",
+     "attn_swa_decode1",
+     "attn_swa_decode8",
+-    "attn_swa_verify",
+     "attn_combine_s8",
+     "attn_combine_s16",
+     "attn_combine_s32",
+@@ -155,7 +150,7 @@ def register_modules(
+     """Register sconv.cubin, attn_prologue.cubin, and all attn_*.cubin Triton AOT modules."""
+     if dsl is None:
+         dsl = load_dsl(kernels_dir)
+-    for mod_name in ("sconv", "attn_prologue"):
++    for mod_name in ("sconv", "attn_prologue", "tiled_attention", "small_projection"):
+         cubin_path = kernels_dir / f"{mod_name}.cubin"
+         modules[mod_name] = {
+             "source": cubin_path.name,
+@@ -749,11 +744,6 @@ def register_ops(
+         "in buffer<i32>", "in buffer<i32>", "out buffer<bf16>",
+         "i32", "i32", "i32", "f32", "f32",
+     ]
+-    full_k_params_gated = [
+-        "in buffer<bf16>", "in state", "in buffer<bf16>", "in buffer<bf16>", "in buffer<bf16>",
+-        "in buffer<i32>", "in buffer<i32>", "out buffer<bf16>", "out buffer<f32>",
+-        "i32", "i32", "i32", "i32", "f32", "f32",
+-    ]
+     full_k_params_part = [
+         "in buffer<bf16>", "in state", "in buffer<bf16>", "in buffer<bf16>", "in buffer<bf16>",
+         "in buffer<i32>", "in buffer<i32>", "out buffer<f32>", "out buffer<f32>",
+@@ -764,6 +754,22 @@ def register_ops(
+         "i32", "i32", "i32",
+     ]
+ 
++    def split_attention(entry, grid, **options):
++        return {
++            "module": "tiled_attention",
++            "entry": entry,
++            "grid": grid,
++            "block": [64, 1, 1],
++            "shared_mem": 16384,
++            "params": [full_k_params_part[i] for i in (0, 1, 2, 5, 6, 7, 8, 9, 10, 13, 14)],
++            "args": [
++                {"param": 0}, {"param": 1}, {"param": 2}, {"param": 5}, {"param": 6},
++                {"scratch": "o_part"}, {"scratch": "lse_part"},
++                {"param": 8}, _i32(page_columns), {"param": 11}, {"param": 12},
++            ],
++            **options,
++        }
++
+     # Full Prefill: split-KV (tokens <= 64) or single-split gated (tokens >= 65)
+     ops["attn_full_prefill"] = {
+         "params": full_if_params,
+@@ -771,20 +777,11 @@ def register_ops(
+             "scratch": {
+                 "o_part": {"dtype": "f32", "shape": [16, 64, HEADS, HEAD_DIM]},
+                 "lse_part": {"dtype": "f32", "shape": [16, 64, HEADS]},
+-                "dummy_lse": {"dtype": "f32", "shape": [1]},
+             },
+             "launches": [
+-                _triton_launch(
+-                    dsl,
+-                    "attn_full_prefill_split",
+-                    full_k_params_part,
+-                    [_ceil_div("tokens", 8), 8 * 16, 1],
+-                    [
+-                        {"param": 0}, {"param": 1}, {"param": 2}, {"param": 3}, {"param": 4},
+-                        {"param": 5}, {"param": 6}, {"scratch": "o_part"}, {"scratch": "lse_part"},
+-                        {"param": 8}, _i32(page_columns), {"param": 9}, {"param": 10},
+-                        {"param": 11}, {"param": 12},
+-                    ],
++                split_attention(
++                    "full_prefill_split",
++                    [_ceil_div(_mul("tokens", 3), 32), KV_HEADS * 16, 1],
+                     when={"var": "tokens", "max": 64},
+                 ),
+                 _triton_launch(
+@@ -800,19 +797,16 @@ def register_ops(
+                     pdl=True,
+                     when={"var": "tokens", "max": 64},
+                 ),
+-                _triton_launch(
+-                    dsl,
+-                    "attn_full_prefill",
+-                    full_k_params_gated,
+-                    [_ceil_div("tokens", 8), 8, 1],
+-                    [
+-                        {"param": 0}, {"param": 1}, {"param": 2}, {"param": 3}, {"param": 4},
+-                        {"param": 5}, {"param": 6}, {"param": 7}, {"scratch": "dummy_lse"},
+-                        {"param": 8}, _i32(page_columns), {"param": 9}, {"param": 10},
+-                        {"param": 11}, {"param": 12},
+-                    ],
+-                    when={"var": "tokens", "min": 65},
+-                ),
++                {
++                    "module": "tiled_attention",
++                    "entry": "full_prefill",
++                    "grid": [_ceil_div(_mul("tokens", 3), 64), KV_HEADS, 1],
++                    "block": [128, 1, 1],
++                    "shared_mem": 16384,
++                    "params": full_if_params,
++                    "args": [{"param": j} for j in range(len(full_if_params))],
++                    "when": {"var": "tokens", "min": 65},
++                },
+             ],
+         },
+     }
+@@ -890,18 +884,7 @@ def register_ops(
+                 "lse_part": {"dtype": "f32", "shape": [32, "tokens", HEADS]},
+             },
+             "launches": [
+-                _triton_launch(
+-                    dsl,
+-                    "attn_full_verify",
+-                    full_k_params_part,
+-                    [1, 8 * 32, "seqs"],
+-                    [
+-                        {"param": 0}, {"param": 1}, {"param": 2}, {"param": 3}, {"param": 4},
+-                        {"param": 5}, {"param": 6}, {"scratch": "o_part"}, {"scratch": "lse_part"},
+-                        {"param": 8}, _i32(page_columns), {"param": 9}, {"param": 10},
+-                        {"param": 11}, {"param": 12},
+-                    ],
+-                ),
++                split_attention("full_verify", [1, KV_HEADS * 32, "seqs"]),
+                 _triton_launch(
+                     dsl,
+                     "attn_combine_s32",
+@@ -925,12 +908,6 @@ def register_ops(
+         "in buffer<i32>", "in buffer<i32>", "out buffer<bf16>",
+         "i32", "i32", "i32", "f32", "f32",
+     ]
+-    swa_cur_k_params_gated = [
+-        "in buffer<bf16>", "in state", "in buffer<fp8e4m3>", "in buffer<fp8e4m3>",
+-        "in buffer<bf16>", "in buffer<bf16>", "in buffer<bf16>",
+-        "in buffer<i32>", "in buffer<i32>", "out buffer<bf16>", "out buffer<f32>",
+-        "i32", "i32", "i32", "f32", "f32",
+-    ]
+     swa_ring_if_params = [
+         "in buffer<bf16>", "in state",
+         "in buffer<bf16>", "in buffer<bf16>", "in buffer<bf16>",
+@@ -950,29 +927,34 @@ def register_ops(
+         "i32", "i32", "i32", "f32", "f32",
+     ]
+ 
+-    for op_name, mod_name, grid_x, grid_z in (
+-        ("attn_swa_prefill", "attn_swa_prefill", _ceil_div("tokens", 8), 1),
+-        ("attn_swa_verify", "attn_swa_verify", 1, "seqs"),
+-    ):
+-        ops[op_name] = {
+-            "params": swa_cur_if_params,
+-            "impl": {
+-                "scratch": {"dummy_lse": {"dtype": "f32", "shape": [1]}},
+-                "launches": [
+-                    _triton_launch(
+-                        dsl,
+-                        mod_name,
+-                        swa_cur_k_params_gated,
+-                        [grid_x, 8, grid_z],
+-                        [
+-                            *[{"param": j} for j in range(10)],
+-                            {"scratch": "dummy_lse"},
+-                            *[{"param": j} for j in range(10, 15)],
+-                        ],
+-                    )
+-                ],
+-            },
+-        }
++    ops["attn_swa_prefill"] = {
++        "params": swa_cur_if_params,
++        "impl": {
++            "launches": [{
++                "module": "tiled_attention",
++                "entry": "swa_prefill",
++                "grid": [_ceil_div(_mul("tokens", 3), 32), KV_HEADS, 1],
++                "block": [64, 1, 1],
++                "shared_mem": 16384,
++                "params": swa_cur_if_params,
++                "args": [{"param": j} for j in range(len(swa_cur_if_params))],
++            }],
++        },
++    }
++    ops["attn_swa_verify"] = {
++        "params": swa_cur_if_params,
++        "impl": {
++            "launches": [{
++                "module": "tiled_attention",
++                "entry": "swa_verify",
++                "grid": [2, KV_HEADS, "seqs"],
++                "block": [256, 1, 1],
++                "shared_mem": 75264,
++                "params": swa_cur_if_params[:10] + swa_cur_if_params[11:],
++                "args": [{"param": j} for j in range(15) if j != 10],
++            }],
++        },
++    }
+ 
+     # SWA Decode: 8 splits when seqs <= 1, single-split gated when seqs >= 2
+     ops["attn_swa_decode"] = {
+@@ -1091,6 +1073,7 @@ def emit_sconv_kv(
+     k_out: dict[str, Any],
+     v_out: dict[str, Any],
+     *,
++    projected: bool = False,
+     stride_k: int = 1024,
+     stride_v: int = 1024,
+     max_seqs: int = 8,
+@@ -1138,11 +1121,12 @@ def emit_sconv_kv(
+             dyn_buf = _b(f"sconv.dyn_{stream}")
+             w_proj = _b(f"model.llm.layers.{phys_idx}.attn.{stream}_sconv.weight_proj")
+             w_static = _b(f"model.llm.layers.{phys_idx}.attn.{stream}_sconv.static_w")
+-            calls.append({
+-                "label": f"v{visit_idx}.{stream}_sconv.dyn",
+-                "op": "m3_gemm_bf16",
+-                "args": [x_src, w_proj, dyn_buf, {"var": t_var}, _i32(32), _i32(HIDDEN_SIZE)],
+-            })
++            if not projected:
++                calls.append({
++                    "label": f"v{visit_idx}.{stream}_sconv.dyn",
++                    "op": "m3_gemm_bf16",
++                    "args": [x_src, w_proj, dyn_buf, {"var": t_var}, _i32(32), _i32(HIDDEN_SIZE)],
++                })
+             if mode == "prefill":
+                 calls.append({
+                     "label": f"v{visit_idx}.{stream}_sconv",
+diff --git a/scripts/dspark_manifest.py b/scripts/dspark_manifest.py
+index a1bec67..58a7c51 100644
+--- a/scripts/dspark_manifest.py
++++ b/scripts/dspark_manifest.py
+@@ -396,10 +396,24 @@ def build_m4_kernels(
+             else:
+                 sig[arg] = typ
+         constants.update(extra_const)
++        # The QKV views, cache pages, ring rows and output rows are all
++        # 16-byte aligned. Supply the hints normally inferred at JIT time
++        # so loads of FP8 vectors are not scalarized in the AOT cubin.
++        attrs = {}
++        stages = 2
++        if kernel in (dspark_py._dspark_attn_paged_kernel, dspark_py._dspark_attn_ring_kernel):
++            aligned = {
++                "Q", "K", "V", "Cache", "Out", "Lse", "stride_q_t", "stride_k_t",
++                "stride_v_t", "cache_seq_stride", "kv_layer_offset", "kv_page_stride",
++                "kv_slot_stride", "kv_head_stride", "kv_v_offset",
++            }
++            attrs = {(i,): [["tt.divisibility", 16]] for i, arg in enumerate(sig) if arg in aligned}
++            # The large KV tile already provides enough independent loads.
++            stages = 1
+         compiled = triton.compile(
+-            ASTSource(kernel, signature=sig, constexprs=constants, attrs={}),
++            ASTSource(kernel, signature=sig, constexprs=constants, attrs=attrs),
+             target=GPUTarget("cuda", 120, 32),
+-            options={"num_warps": warps, "num_stages": 2, "enable_fp_fusion": False},
++            options={"num_warps": warps, "num_stages": stages, "enable_fp_fusion": False},
+         )
+         if (
+             compiled.metadata.global_scratch_size
+diff --git a/scripts/gen.py b/scripts/gen.py
+index 6797172..f5e495a 100644
+--- a/scripts/gen.py
++++ b/scripts/gen.py
+@@ -102,6 +102,59 @@ def _register_attn_sconv_buffers(buffers: dict[str, Any]) -> None:
+                 weight(f"{pfx}.attn.{st}_sconv.weight", [1024, 4], f"{pfx}.attn.{st}_sconv.weight")
+ 
+ 
++def _register_projections(ops: dict[str, Any]) -> None:
++    """Use warp GEMMs in small rounds. Larger groups keep cuBLASLt."""
++    inp, out = "in buffer<bf16>", "out buffer<bf16>"
++    gemm_params = [inp, inp, out, "i32", "i32", "i32"]
++
++    def param(i):
++        return {"param": i}
++
++    def small(name, params, width):
++        return {
++            "module": "small_projection",
++            "entry": name,
++            "params": params,
++            "args": [param(i) for i in range(len(params))],
++            "grid": [width // 8, 1, 1],
++            "block": [32, 1, 1],
++            "shared_mem": 3 * (16 + 8) * 128 * 2,
++            "when": {"var": "tokens", "max": 16},
++        }
++
++    def large(args):
++        return {
++            "entry": "extern:cublaslt_bf16_tn",
++            "params": gemm_params,
++            "args": args,
++            "when": {"var": "tokens", "min": 17},
++        }
++
++    for name in ("swa_projections", "full_projections"):
++        # Each pair gives the Q/K/V input index and output width. The
++        # final two projections provide the dynamic convolution weights.
++        groups = [(0, 3072), (0, 3072), (0, 24), (1, 1024), (2, 1024)]
++        if name == "full_projections":
++            groups.extend([(1, 32), (2, 32)])
++        n = len(groups)
++        params = [inp] * (3 + n) + [out] * n + ["i32"]
++        launches = [small(name, params, sum(width for _, width in groups))]
++        for i, (x, width) in enumerate(groups):
++            launches.append(large([
++                param(x), param(3 + i), param(3 + n + i), param(3 + 2 * n), _i32(width), _i32(H),
++            ]))
++        ops[name] = {"params": params, "impl": {"launches": launches}}
++
++    params = [inp, inp, out, "i32"]
++    ops["output_projection"] = {
++        "params": params,
++        "impl": {"launches": [
++            small("output_projection", params, H),
++            large([param(0), param(1), param(2), param(3), _i32(H), _i32(3072)]),
++        ]},
++    }
++
++
+ def build_manifest(
+     kernels_dir: Path,
+     kv_scales: dict[str, dict[str, float]],
+@@ -245,6 +298,8 @@ def build_manifest(
+         axis_var="seqs",
+     )
+ 
++    _register_projections(ops)
++
+     # 5. Derive program
+     derive_calls: list[dict[str, Any]] = []
+     loop_manifest.emit_derive_calls(buffers, ops, derive_calls)
+@@ -292,40 +347,45 @@ def build_manifest(
+                 x_v = x_q
+ 
+             pfx = f"model.llm.layers.{phys}"
+-            calls.extend(
+-                [
+-                    {
+-                        "label": f"v{v}.q_proj",
+-                        "op": "m3_gemm_bf16",
+-                        "args": [x_q, _b(f"{pfx}.attn.wq_du.weight"), _b("attn.q"), {"var": t_var}, _i32(3072), _i32(H)],
+-                    },
+-                    {
+-                        "label": f"v{v}.r_proj",
+-                        "op": "m3_gemm_bf16",
+-                        "args": [x_q, _b(f"{pfx}.attn.wr_du.weight"), _b("attn.r"), {"var": t_var}, _i32(384), _i32(H)],
+-                    },
+-                    {
+-                        "label": f"v{v}.k_proj",
+-                        "op": "m3_gemm_bf16",
+-                        "args": [x_k, _b(f"{pfx}.attn.wk_dv.weight"), _b("attn.k"), {"var": t_var}, _i32(1024), _i32(H)],
+-                    },
+-                    {
+-                        "label": f"v{v}.v_proj",
+-                        "op": "m3_gemm_bf16",
+-                        "args": [x_v, _b(f"{pfx}.attn.wv_dv.weight"), _b("attn.v"), {"var": t_var}, _i32(1024), _i32(H)],
+-                    },
+-                    {
+-                        "label": f"v{v}.gate_proj",
+-                        "op": "m3_gemm_bf16",
+-                        "args": [x_q, _b(f"{pfx}.attn.gate_attn.weight"), _b("attn.gate"), {"var": t_var}, _i32(3072), _i32(H)],
+-                    },
+-                    {
+-                        "label": f"v{v}.sink_proj",
++            if mode == "round":
++                full = phys in loop_manifest.FULL_LAYERS
++                weights = ["wq_du.weight", "gate_attn.weight", "attn_sink_proj.weight",
++                           "wk_dv.weight", "wv_dv.weight"]
++                outputs = ["attn.q", "attn.gate", "attn.sink", "attn.k", "attn.v"]
++                if full:
++                    weights.extend(["k_sconv.weight_proj", "v_sconv.weight_proj"])
++                    outputs.extend(["sconv.dyn_k", "sconv.dyn_v"])
++                calls.append({
++                    "label": f"v{v}.projections",
++                    "op": "full_projections" if full else "swa_projections",
++                    "args": [
++                        x_q, x_k, x_v,
++                        *[_b(f"{pfx}.attn.{w}") for w in weights],
++                        *[_b(o) for o in outputs],
++                        {"var": t_var},
++                    ],
++                })
++                # The relative projection has its own split-K reduction.
++                calls.append({
++                    "label": f"v{v}.r_proj",
++                    "op": "m3_gemm_bf16",
++                    "args": [x_q, _b(f"{pfx}.attn.wr_du.weight"), _b("attn.r"), {"var": t_var}, _i32(384), _i32(H)],
++                })
++            else:
++                for name, x, weight, out, width in (
++                    ("q", x_q, "wq_du", "q", 3072),
++                    ("r", x_q, "wr_du", "r", 384),
++                    ("k", x_k, "wk_dv", "k", 1024),
++                    ("v", x_v, "wv_dv", "v", 1024),
++                    ("gate", x_q, "gate_attn", "gate", 3072),
++                    ("sink", x_q, "attn_sink_proj", "sink", 24),
++                ):
++                    calls.append({
++                        "label": f"v{v}.{name}_proj",
+                         "op": "m3_gemm_bf16",
+-                        "args": [x_q, _b(f"{pfx}.attn.attn_sink_proj.weight"), _b("attn.sink"), {"var": t_var}, _i32(24), _i32(H)],
+-                    },
+-                ]
+-            )
++                        "args": [x, _b(f"{pfx}.attn.{weight}.weight"), _b(f"attn.{out}"),
++                                 {"var": t_var}, _i32(width), _i32(H)],
++                    })
+ 
+             attn_manifest.emit_sconv_kv(
+                 calls,
+@@ -338,6 +398,7 @@ def build_manifest(
+                 x_v,
+                 _b("sconv.k_out"),
+                 _b("sconv.v_out"),
++                projected=mode == "round",
+                 max_seqs=max_seqs,
+             )
+ 
+@@ -359,13 +420,16 @@ def build_manifest(
+                 max_seqs=max_seqs,
+             )
+ 
+-            calls.append(
+-                {
+-                    "label": f"v{v}.o_proj",
+-                    "op": "m3_gemm_bf16",
+-                    "args": [_b("attn.out"), _b(f"{pfx}.attn.wo_ud.weight"), _b("attn.proj"), {"var": t_var}, _i32(H), _i32(3072)],
+-                }
+-            )
++            output_args = [
++                _b("attn.out"), _b(f"{pfx}.attn.wo_ud.weight"), _b("attn.proj"), {"var": t_var},
++            ]
++            if mode != "round":
++                output_args.extend([_i32(H), _i32(3072)])
++            calls.append({
++                "label": f"v{v}.o_proj",
++                "op": "output_projection" if mode == "round" else "m3_gemm_bf16",
++                "args": output_args,
++            })
+             attn_manifest.emit_sconv_attn(
+                 calls,
+                 mode,
+diff --git a/scripts/moe_manifest.py b/scripts/moe_manifest.py
+index 4abed7e..93d2bfd 100644
+--- a/scripts/moe_manifest.py
++++ b/scripts/moe_manifest.py
+@@ -839,22 +839,37 @@ def register_ops(
+         }
+ 
+     if include_nvfp4:
+-        simple_op(
+-            "moe_quant_nvfp4",
+-            "moe_swiglu_quant",
+-            "moe_quant_nvfp4",
+-            [
+-                "in buffer<bf16>",
+-                "in buffer<i32>",
+-                "in buffer<i32>",
+-                "out buffer<u8>",
+-                "out buffer<fp8e4m3>",
+-                "out buffer<f32>",
+-                "i32",
+-            ],
+-            row_grid,
+-            576,
+-        )
++        # Small batches need a CTA per route to keep the GPU busy. For
++        # larger batches, one CTA per token can share the quantized values.
++        inputs = ["in buffer<bf16>"] + ["in buffer<i32>"] * 4
++        outputs = ["out buffer<u8>", "out buffer<fp8e4m3>", "out buffer<f32>"]
++        ops["moe_quant_nvfp4"] = {
++            "params": inputs + outputs + ["i32"],
++            "impl": {
++                "launches": [
++                    {
++                        "module": "moe_swiglu_quant",
++                        "entry": "moe_quant_nvfp4",
++                        "params": inputs[:3] + outputs + ["i32"],
++                        "args": [p(i) for i in (0, 1, 4, 5, 6, 7, 8)],
++                        "grid": row_grid,
++                        "block": [576, 1, 1],
++                        "pdl": True,
++                        "when": {"var": token_axis, "max": 127},
++                    },
++                    {
++                        "module": "moe_swiglu_quant",
++                        "entry": "moe_quant_scatter_nvfp4",
++                        "params": inputs[:4] + outputs,
++                        "args": [p(i) for i in (0, 2, 3, 4, 5, 6, 7)],
++                        "grid": [token_axis, 1, 1],
++                        "block": [288, 1, 1],
++                        "pdl": True,
++                        "when": {"var": token_axis, "min": 128},
++                    },
++                ]
++            },
++        }
+         simple_op(
+             "moe_swiglu_quant_nvfp4",
+             "moe_swiglu_quant",
+@@ -1085,6 +1100,8 @@ def emit_moe_layer_calls(
+                     "args": [
+                         _b(input_buf),
+                         _b("moe.dst2src"),
++                        _b("moe.src2dst"),
++                        _b("moe.ids"),
+                         _b("moe.m_indptr"),
+                         _b("moe.xq_nvfp4"),
+                         _b("moe.xsf_nvfp4"),
+diff --git a/source/dspark_kernels.py b/source/dspark_kernels.py
+index 72c404b..75a2683 100644
+--- a/source/dspark_kernels.py
++++ b/source/dspark_kernels.py
+@@ -428,7 +428,28 @@ def _dspark_attn_paged_kernel(
+     bt = BlockTable + seq.to(tl.int64) * stride_bt
+     offs_n = tl.arange(0, BLOCK_N)
+ 
+-    for i in range(num_iters):
++    # Fast path for entire historical tiles. Keep the original grouping
++    # of keys within each split and the live BF16 block in the final tile.
++    full_iters = tl.maximum(prefix // BLOCK_N - split + num_splits - 1, 0) // num_splits
++    for i in range(full_iters):
++        n = split + i * num_splits
++        keys = n * BLOCK_N + offs_n
++        page = tl.load(bt + keys // PAGE).to(tl.int64)
++        old_at = (kv_layer_offset + page * kv_page_stride
++                  + (keys % PAGE).to(tl.int64) * kv_slot_stride + kv_head * kv_head_stride)
++        k_fp8 = tl.load(Cache + old_at[:, None] + offs_d[None, :])
++        v_fp8 = tl.load(Cache + old_at[:, None] + kv_v_offset + offs_d[None, :])
++        k = (k_fp8.to(tl.float32) * k_scale).to(tl.bfloat16)
++        v = (v_fp8.to(tl.float32) * v_scale).to(tl.bfloat16)
++        s = tl.dot(q, tl.trans(k)) * qk_scale
++        m_new = tl.maximum(m_i, tl.max(s, 1))
++        alpha = tl.exp2(m_i - m_new)
++        p = tl.exp2(s - m_new[:, None])
++        l_i = l_i * alpha + tl.sum(p, 1)
++        acc = acc * alpha[:, None] + tl.dot(p.to(tl.bfloat16), v)
++        m_i = m_new
++
++    for i in range(full_iters, num_iters):
+         n = split + i * num_splits
+         keys = n * BLOCK_N + offs_n
+         in_range = keys < seqlen_k
+diff --git a/source/loop_controller.cu b/source/loop_controller.cu
+index 4cf66e0..c4cfc18 100644
+--- a/source/loop_controller.cu
++++ b/source/loop_controller.cu
+@@ -79,6 +79,30 @@ extern "C" __global__ void kern_ctrl_rms_concat_f32_bf16(
+   const float* msg_row = msg_f32 + static_cast<long long>(t) * D;
+   __nv_bfloat16* cat_row = cat_bf16 + static_cast<long long>(t) * (2 * D);
+ 
++  // 2304 columns fit in nine registers per input and thread. Preserve
++  // the order of the strict FP32 reduction and reuse the loaded values.
++  if (D == 2304 && blockDim.x == 256) {
++    float a[9], b[9], sums[2] = {}, red[2];
++#pragma unroll
++    for (int i = 0; i < 9; ++i) {
++      int d = threadIdx.x + i * 256;
++      a[i] = in_row[d];
++      b[i] = msg_row[d];
++      sums[0] = __fadd_rn(sums[0], __fmul_rn(a[i], a[i]));
++      sums[1] = __fadd_rn(sums[1], __fmul_rn(b[i], b[i]));
++    }
++    block_reduce_sum_vec<2>(sums, red);
++    float inv_a = rsqrt_approx_f32(__fadd_rn(__fmul_rn(red[0], 1.f/2304), eps));
++    float inv_b = rsqrt_approx_f32(__fadd_rn(__fmul_rn(red[1], 1.f/2304), eps));
++#pragma unroll
++    for (int i = 0; i < 9; ++i) {
++      int d = threadIdx.x + i * 256;
++      cat_row[d] = __float2bfloat16_rn(__fmul_rn(a[i], inv_a));
++      cat_row[D + d] = __float2bfloat16_rn(__fmul_rn(b[i], inv_b));
++    }
++    return;
++  }
++
+   float sum_sq[2] = {0.0f, 0.0f};
+   for (int d = threadIdx.x; d < D; d += blockDim.x) {
+     float a = in_row[d];
+@@ -119,6 +143,27 @@ extern "C" __global__ void kern_ctrl_merge_rmsnorm_f32_bf16(
+   const float* fg_row = fg_f32 + static_cast<long long>(t) * (2 * D);
+   __nv_bfloat16* out_row = out_bf16 + static_cast<long long>(t) * D;
+ 
++  if (D == 2304 && blockDim.x == 256) {
++    float merged[9], sq[1] = {}, red[1];
++#pragma unroll
++    for (int i = 0; i < 9; ++i) {
++      int d = threadIdx.x + i * 256;
++      float keep = __fmul_rn(__fsub_rn(1.f, tanhf(fg_row[d])), in_row[d]);
++      float gain = __fmul_rn(tanhf(fg_row[2304+d]), msg_row[d]);
++      merged[i] = __fadd_rn(keep, gain);
++      sq[0] = __fadd_rn(sq[0], __fmul_rn(merged[i], merged[i]));
++    }
++    block_reduce_sum_vec<1>(sq, red);
++    float inv = rsqrt_approx_f32(__fadd_rn(__fmul_rn(red[0], 1.f/2304), eps));
++#pragma unroll
++    for (int i = 0; i < 9; ++i) {
++      int d = threadIdx.x + i * 256;
++      float w = __bfloat162float(norm_w[d]);
++      out_row[d] = __float2bfloat16_rn(__fmul_rn(__fmul_rn(merged[i], inv), w));
++    }
++    return;
++  }
++
+   constexpr int kRegCap = 16;
+   float reg_merged[kRegCap];
+   float sum_sq[1] = {0.0f};
+diff --git a/source/moe_swiglu_quant.cu b/source/moe_swiglu_quant.cu
+index 2db9739..c727246 100644
+--- a/source/moe_swiglu_quant.cu
++++ b/source/moe_swiglu_quant.cu
+@@ -99,9 +99,10 @@ __device__ __forceinline__ float block_max_reduce(float v, float* red) {
+   constexpr int kWarps = kThreads / 32;
+   if (threadIdx.x % 32 == 0) red[threadIdx.x / 32] = v;
+   __syncthreads();
+-  v = red[0];
++  int lane = threadIdx.x % 32;
++  v = lane < kWarps ? red[lane] : 0.0f;
+ #pragma unroll
+-  for (int w = 1; w < kWarps; ++w) v = fmaxf(v, red[w]);
++  for (int s = 16; s >= 1; s /= 2) v = fmaxf(v, __shfl_xor_sync(0xFFFFFFFFu, v, s));
+   return v;
+ }
+ 
+@@ -278,6 +279,69 @@ extern "C" __global__ void __launch_bounds__(576) moe_quant_nvfp4(
+ #endif
+ }
+ 
++// Quantize a source token once, then scatter the identical payload to its
++// eight expert rows. Use a full grid of tokens for the larger batches.
++extern "C" __global__ void __launch_bounds__(288) moe_quant_scatter_nvfp4(
++    const __nv_bfloat16* __restrict__ x,
++    const int* __restrict__ src2dst,
++    const int* __restrict__ ids,
++    const int* __restrict__ m_indptr,
++    uint8_t* __restrict__ values,
++    uint8_t* __restrict__ x_scales,
++    float* __restrict__ x_amax) {
++  constexpr int kThreads = 288;
++  constexpr int kE = kHidden / kThreads;
++  constexpr int kScaleK = kHidden / 16;
++  __shared__ int offsets[kNumExperts + 1];
++  __shared__ float red[kThreads / 32];
++  __shared__ int rows[kTopK], scales[kTopK];
++
++#if (__CUDA_ARCH__ >= 900)
++  asm volatile("griddepcontrol.wait;" ::: "memory");
++#endif
++  int t = threadIdx.x;
++  int token = blockIdx.x;
++  if (t < kTopK) {
++    int index = token * kTopK + t;
++    int row = src2dst[index], expert = ids[index];
++    rows[t] = row;
++    scales[t] = scale_base(m_indptr, expert, kScaleK) +
++                scale_offset(row - m_indptr[expert], 0, kScaleK);
++  }
++  if (t <= kNumExperts) offsets[t] = m_indptr[t];
++
++  uint4 raw = reinterpret_cast<const uint4*>(x + int64_t(token) * kHidden)[t];
++  const auto* h = reinterpret_cast<const __nv_bfloat16*>(&raw);
++  float v[kE];
++#pragma unroll
++  for (int i = 0; i < kE; ++i) v[i] = __bfloat162float(h[i]);
++  float block_max = part_max(v);
++  // The block barrier in the reduction also publishes the route metadata.
++  float amax = block_max_reduce<kThreads>(block_max, red);
++  uint32_t packed;
++  uint8_t scale;
++  quantize_part(v, amax, block_max, packed, scale);
++
++  // Each group of eight threads covers four consecutive scale bytes.
++  uint32_t word = scale;
++  word |= __shfl_down_sync(0xffffffffu, word, 2) << 8;
++  word |= __shfl_down_sync(0xffffffffu, word, 4) << 16;
++  if (t < kTopK) x_amax[rows[t]] = amax;
++#pragma unroll
++  for (int i = 0; i < kTopK; ++i) {
++    auto* dst = reinterpret_cast<uint32_t*>(values + int64_t(rows[i]) * (kHidden / 2));
++    dst[t] = packed;
++    if (t % 8 == 0) {
++      *reinterpret_cast<uint32_t*>(x_scales + scales[i] + (t / 8) * 512) = word;
++    }
++  }
++  zero_tails(offsets, x_scales, kScaleK);
++#if (__CUDA_ARCH__ >= 900)
++  __syncthreads();
++  asm volatile("griddepcontrol.launch_dependents;" ::: "memory");
++#endif
++}
++
+ // Softcapped SwiGLU (interleaved [gate, up]) + NVFP4 fouroversix_mae quantization (N=1152).
+ // N=1152 -> 72 blocks of 16, split=4 -> 288 threads (9 warps) per CTA, E=4 values/thread.
+ // Grid: (min(n, 2048), 1, 1), Block: (288, 1, 1)
+diff --git a/source/norm_attnres.cu b/source/norm_attnres.cu
+index db8b289..745679d 100644
+--- a/source/norm_attnres.cu
++++ b/source/norm_attnres.cu
+@@ -5,9 +5,12 @@
+ #include <cuda_bf16.h>
+ #include <math.h>
+ #include <stdint.h>
++#include <type_traits>
+ 
+ namespace {
+ 
++template <int N> using Count = std::integral_constant<int, N>;
++
+ constexpr int kMaxSources = 16;
+ constexpr int kMaxQueries = 8;
+ constexpr int kMaxWarps = 32;
+@@ -68,6 +71,111 @@ __device__ __forceinline__ float block_reduce_sum_scalar(float val) {
+   return out[0];
+ }
+ 
++// The model has 2304 columns, exactly nine values per lane. Keep each
++// source in registers across the softmax and reduce all dots together.
++// Use the same lane assignment, source order and reduction tree as the
++// general kernel. K is the number of independent dot products.
++template <int K>
++__device__ __forceinline__ void reduce_dots(float (&dots)[K], float (&sums)[K]) {
++  __shared__ float warp_sums[K][8];
++  const int lane = threadIdx.x & 31;
++  const int warp = threadIdx.x >> 5;
++#pragma unroll
++  for (int k = 0; k < K; ++k) {
++    float v = warp_reduce_sum(dots[k]);
++    if (lane == 0) warp_sums[k][warp] = v;
++  }
++  __syncthreads();
++  // Four independent 8-lane reductions in each participating warp.
++  const int k = threadIdx.x / 8;
++  if (warp * 4 < K) {
++    float v = warp_sums[k < K ? k : 0][lane & 7];
++#pragma unroll
++    for (int step = 4; step; step >>= 1)
++      v += __shfl_xor_sync(0xffffffffu, v, step);
++    if ((lane & 7) == 0 && k < K) sums[k] = v;
++  }
++  __syncthreads();
++}
++
++template <int N, int Q, bool ADD, bool NORM, bool PARTIAL>
++__device__ __forceinline__ void attn_res_fixed(
++    const __nv_bfloat16* stack, const __nv_bfloat16* partial, const __nv_bfloat16* addend,
++    const float* queries, const __nv_bfloat16* norm_w, float* out_mix, __nv_bfloat16* out_normed,
++    long long stack_stride, long long out_stride, float eps, float norm_eps) {
++  constexpr int D = 2304, ITEMS = D / 256, DOTS = N * (Q + 1);
++  const int t = blockIdx.x;
++  const int off = t * D + threadIdx.x;
++  __shared__ float sums[DOTS], weights[Q][N], squares[Q];
++  float src[N][ITEMS], dots[DOTS] = {};
++#pragma unroll
++  for (int n = 0; n < N; ++n) {
++    const auto* base = PARTIAL && n == N-1 ? partial : stack + n * stack_stride;
++#pragma unroll
++    for (int i = 0; i < ITEMS; ++i) {
++      const int d = off + 256*i;
++      float x = __bfloat162float(base[d]);
++      if (ADD && n == N-1) x = __fadd_rn(x, __bfloat162float(addend[d]));
++      src[n][i] = x;
++      dots[n] += x*x;
++#pragma unroll
++      for (int q = 0; q < Q; ++q)
++        dots[(q+1)*N+n] += x * queries[q*D + threadIdx.x + 256*i];
++    }
++  }
++  reduce_dots(dots, sums);
++  if (threadIdx.x < Q) {
++    const int q = threadIdx.x;
++    float inv[N], logits[N], max_l = -INFINITY;
++#pragma unroll
++    for (int n = 0; n < N; ++n) {
++      inv[n] = rsqrt_approx_f32(sums[n] * (1.f / D) + eps);
++      logits[n] = sums[(q+1)*N+n] * inv[n];
++      max_l = fmaxf(max_l, logits[n]);
++    }
++    float den = 0.f;
++#pragma unroll
++    for (int n = 0; n < N; ++n) {
++      logits[n] = expf(logits[n] - max_l);
++      den += logits[n];
++    }
++    float inv_sum = 1.f / den;
++#pragma unroll
++    for (int n = 0; n < N; ++n)
++      weights[q][n] = logits[n] * inv_sum * inv[n];
++  }
++  __syncthreads();
++
++  float mix[Q][ITEMS], sq[Q] = {};
++#pragma unroll
++  for (int q = 0; q < Q; ++q) {
++#pragma unroll
++    for (int i = 0; i < ITEMS; ++i) {
++      float v = 0.f;
++#pragma unroll
++      for (int n = 0; n < N; ++n) v += weights[q][n] * src[n][i];
++      if constexpr (NORM) {
++        mix[q][i] = v;
++        sq[q] += v * v;
++      } else {
++        out_mix[q * out_stride + off + i*256] = v;
++      }
++    }
++  }
++  if constexpr (NORM) {
++    reduce_dots(sq, squares);
++#pragma unroll
++    for (int q = 0; q < Q; ++q) {
++      float inv = rsqrt_approx_f32(squares[q] * (1.f / D) + norm_eps);
++#pragma unroll
++      for (int i = 0; i < ITEMS; ++i) {
++        float w = __bfloat162float(norm_w[q * D + threadIdx.x + i*256]);
++        out_normed[q * out_stride + off + i*256] = __float2bfloat16_rn(mix[q][i] * inv * w);
++      }
++    }
++  }
++}
++
+ template <bool HAS_ADDEND, bool WRITE_NORMED>
+ __device__ void attn_res_core(
+     const __nv_bfloat16* __restrict__ stack,
+@@ -94,6 +202,35 @@ __device__ void attn_res_core(
+     __trap();
+   }
+ 
++  if (D == 2304 && blockDim.x == 256) {
++    // Specialize the small source and query counts used by the block
++    // residuals and the four cross-pass messages.
++    auto dispatch = [&](auto n, auto q, auto part) {
++      attn_res_fixed<decltype(n)::value, decltype(q)::value, HAS_ADDEND,
++                     WRITE_NORMED, decltype(part)::value>(
++          stack, partial, addend, queries, norm_w, out_mix, out_normed,
++          stack_stride, out_q_stride, eps, norm_eps);
++    };
++    if constexpr (!HAS_ADDEND && !WRITE_NORMED) {
++      if (!has_partial && n_stack == 2 && num_q == 4)
++        return dispatch(Count<2>{}, Count<4>{}, std::false_type{});
++    }
++    if (has_partial && (num_q == 1 || (!HAS_ADDEND && num_q == 3))) {
++      auto by_source = [&](auto n) {
++        if constexpr (!HAS_ADDEND) {
++          if (num_q == 3) return dispatch(n, Count<3>{}, std::true_type{});
++        }
++        return dispatch(n, Count<1>{}, std::true_type{});
++      };
++      switch (n_sources) {
++        case 2: return by_source(Count<2>{});
++        case 3: return by_source(Count<3>{});
++        case 4: return by_source(Count<4>{});
++        case 5: return by_source(Count<5>{});
++      }
++    }
++  }
++
+   __shared__ float s_inv_rms[kMaxSources];
+   __shared__ float s_logits[kMaxQueries][kMaxSources];
+   __shared__ float s_weights[kMaxQueries][kMaxSources];
+diff --git a/source/small_projection.cu b/source/small_projection.cu
+new file mode 100644
+index 0000000..1e1abb5
+--- /dev/null
++++ b/source/small_projection.cu
+@@ -0,0 +1,136 @@
++// SPDX-License-Identifier: Apache-2.0
++// Small BF16 TN projections. Each warp computes 16 rows by 8 features,
++// accumulating over contiguous 16-element K slices in FP32. A single
++// launch covers all independent projections, including distinct inputs
++// for the key and value streams in the recurrent layers.
++#include <cuda_bf16.h>
++#include <cuda_runtime.h>
++
++namespace {
++using BF = __nv_bfloat16;
++constexpr int TileK = 128;
++constexpr int Stages = 3;
++constexpr int PageSize = (16 + 8) * TileK;
++
++__device__ __forceinline__ uint4 matrix(const BF* p) {
++  uint4 a;
++  asm volatile("ldmatrix.sync.aligned.m8n8.x4.shared.b16 {%0,%1,%2,%3}, [%4];"
++               : "=r"(a.x), "=r"(a.y), "=r"(a.z), "=r"(a.w)
++               : "r"((unsigned)__cvta_generic_to_shared(p)));
++  return a;
++}
++
++__device__ __forceinline__ void mma(float* d, uint4 a, unsigned b0, unsigned b1) {
++  asm("mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32 "
++      "{%0,%1,%2,%3},{%4,%5,%6,%7},{%8,%9},{%0,%1,%2,%3};"
++      : "+f"(d[0]), "+f"(d[1]), "+f"(d[2]), "+f"(d[3])
++      : "r"(a.x), "r"(a.y), "r"(a.z), "r"(a.w), "r"(b0), "r"(b1));
++}
++
++template<int K>
++__device__ __forceinline__ void fetch(BF* tile, const BF* x, const BF* w, int rows) {
++  // Two 128-wide rows per warp instruction. XOR the 16-byte segments
++  // with the row to allow a bank-conflict-free ldmatrix.
++  int col = threadIdx.x % 16;
++#pragma unroll
++  for (int i = 0; i < 12; ++i) {
++    int row = threadIdx.x / 16 + 2 * i;
++    const BF* src = i < 8 ? x + min(row, rows - 1) * K : w + (row - 16) * K;
++    BF* dst = tile + row * TileK + (col ^ (row % 8)) * 8;
++    asm volatile("cp.async.cg.shared.global [%0], [%1], 16;" ::
++                 "r"((unsigned)__cvta_generic_to_shared(dst)), "l"(src + col * 8));
++  }
++  asm volatile("cp.async.commit_group;");
++}
++
++template<int K>
++__device__ __forceinline__ void project(
++    const BF* x, const BF* w, BF* y, int rows, int width, int tile) {
++  extern __shared__ BF buf[];
++  w += tile * 8 * K;
++  y += tile * 8;
++  const int lane = threadIdx.x;
++  float d[4] = {};
++#pragma unroll
++  for (int i = 0; i < Stages - 1; ++i)
++    fetch<K>(buf + i * PageSize, x + i * TileK, w + i * TileK, rows);
++
++  int page = 0;
++#pragma unroll 1
++  for (int i = 0; i < K / TileK; ++i) {
++    int next = (page + Stages - 1) % Stages;
++    int off = (i + Stages - 1) * TileK;
++    if (off < K) fetch<K>(buf + next * PageSize, x + off, w + off, rows);
++    else asm volatile("cp.async.commit_group;");
++    asm volatile("cp.async.wait_group %0;" :: "n"(Stages - 1) : "memory");
++    __syncwarp();
++    BF* s = buf + page * PageSize;
++    const int r = lane % 16, c = lane % 8;
++#pragma unroll
++    for (int j = 0; j < TileK / 32; ++j) {
++      uint4 b = matrix(s + (16 + c) * TileK + ((4 * j + lane / 8) ^ c) * 8);
++      uint4 a0 = matrix(s + r * TileK + ((4 * j + lane / 16) ^ c) * 8);
++      uint4 a1 = matrix(s + r * TileK + ((4 * j + 2 + lane / 16) ^ c) * 8);
++      mma(d, a0, b.x, b.y);
++      mma(d, a1, b.z, b.w);
++    }
++    __syncwarp();
++    page = (page + 1) % Stages;
++  }
++#pragma unroll
++  for (int h = 0; h < 2; ++h) {
++    int row = lane / 4 + 8 * h;
++    if (row < rows) {
++      BF* out = y + row * width + lane % 4 * 2;
++      *reinterpret_cast<__nv_bfloat162*>(out) = __floats2bfloat162_rn(d[2*h], d[2*h+1]);
++    }
++  }
++}
++
++__device__ __forceinline__ void attention(
++    const BF* xq, const BF* xk, const BF* xv,
++    const BF* wq, const BF* wg, const BF* ws, const BF* wk, const BF* wv,
++    BF* q, BF* gate, BF* sink, BF* k, BF* v, int rows,
++    const BF* dk = nullptr, const BF* dv = nullptr, BF* dyn_k = nullptr, BF* dyn_v = nullptr) {
++  int tile = blockIdx.x;
++  const BF *x, *w;
++  BF* y;
++  int width;
++  if (tile < 384) {
++    x = xq; w = wq; y = q; width = 3072;
++  } else if (tile < 768) {
++    x = xq; w = wg; y = gate; width = 3072; tile -= 384;
++  } else if (tile < 771) {
++    x = xq; w = ws; y = sink; width = 24; tile -= 768;
++  } else if (tile < 899) {
++    x = xk; w = wk; y = k; width = 1024; tile -= 771;
++  } else if (tile < 1027) {
++    x = xv; w = wv; y = v; width = 1024; tile -= 899;
++  } else if (tile < 1031) {
++    x = xk; w = dk; y = dyn_k; width = 32; tile -= 1027;
++  } else {
++    x = xv; w = dv; y = dyn_v; width = 32; tile -= 1031;
++  }
++  project<2304>(x, w, y, rows, width, tile);
++}
++}  // namespace
++
++extern "C" __global__ void __launch_bounds__(32) swa_projections(
++    const BF* xq, const BF* xk, const BF* xv,
++    const BF* wq, const BF* wg, const BF* ws, const BF* wk, const BF* wv,
++    BF* q, BF* gate, BF* sink, BF* k, BF* v, int rows) {
++  attention(xq, xk, xv, wq, wg, ws, wk, wv, q, gate, sink, k, v, rows);
++}
++
++extern "C" __global__ void __launch_bounds__(32) full_projections(
++    const BF* xq, const BF* xk, const BF* xv,
++    const BF* wq, const BF* wg, const BF* ws, const BF* wk, const BF* wv,
++    const BF* dk, const BF* dv, BF* q, BF* gate, BF* sink, BF* k, BF* v,
++    BF* dyn_k, BF* dyn_v, int rows) {
++  attention(xq, xk, xv, wq, wg, ws, wk, wv, q, gate, sink, k, v, rows, dk, dv, dyn_k, dyn_v);
++}
++
++extern "C" __global__ void __launch_bounds__(32) output_projection(
++    const BF* x, const BF* w, BF* out, int rows) {
++  project<3072>(x, w, out, rows, 2304, blockIdx.x);
++}
+diff --git a/source/tiled_attention.cu b/source/tiled_attention.cu
+new file mode 100644
+index 0000000..dfcfa0a
+--- /dev/null
++++ b/source/tiled_attention.cu
+@@ -0,0 +1,610 @@
++// SPDX-License-Identifier: Apache-2.0
++// SM120 grouped-query attention with FP8 KV, BF16 tensor products and FP32
++// online softmax. The bias is indexed by query head and backward distance.
++// All paths use 32-key tiles and preserve the order of the original MMA
++// reductions. This includes the four-wide packing along the K dimension.
++#include <cuda_bf16.h>
++#include <cuda_runtime.h>
++#include <math.h>
++#include <stdint.h>
++
++namespace {
++using BF = __nv_bfloat16;
++using U32 = unsigned int;
++constexpr int W = 8;  // Warps per verification CTA.
++constexpr int D = 128;
++constexpr int N = 32;
++constexpr int S = 1024;
++constexpr int H = 24;
++constexpr float LOG2E = 1.4426950408889634f;
++
++__device__ __forceinline__ float exp2_fast(float x) {
++  float z;
++  asm("ex2.approx.ftz.f32 %0, %1;" : "=f"(z) : "f"(x));
++  return z;
++}
++
++__device__ __forceinline__ float divide(float x, float y) {
++  float z;
++  asm("div.full.f32 %0,%1,%2;" : "=f"(z) : "f"(x), "f"(y));
++  return z;
++}
++
++__device__ __forceinline__ float sigmoid(float x) {
++  return divide(1.f, 1.f + exp2_fast(-x * LOG2E));
++}
++
++__device__ __forceinline__ U32 expand(uint16_t x) {
++  U32 y;
++  asm("cvt.rn.bf16x2.e4m3x2 %0, %1;" : "=r"(y) : "h"(x));
++  return y;
++}
++
++__device__ __forceinline__ U32 pack(float a, float b) {
++  U32 y;
++  asm("cvt.rn.bf16x2.f32 %0, %2,%1;" : "=r"(y) : "f"(a), "f"(b));
++  return y;
++}
++
++__device__ __forceinline__ void mma(float* d, uint4 a, U32 b0, U32 b1) {
++  asm("mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32 "
++      "{%0,%1,%2,%3},{%4,%5,%6,%7},{%8,%9},{%0,%1,%2,%3};"
++      : "+f"(d[0]), "+f"(d[1]), "+f"(d[2]), "+f"(d[3])
++      : "r"(a.x), "r"(a.y), "r"(a.z), "r"(a.w), "r"(b0), "r"(b1));
++}
++
++struct Tile {
++  alignas(16) uint8_t k[W][N][D];
++  alignas(16) uint8_t v[W][N][D];
++  float maximum[W][16];
++  float alpha[W][16];
++  float sum[W][16];
++  uint4 p[W][2][32];
++};
++static_assert(sizeof(Tile) == 75264, "Match shared_mem in attn_manifest.py");
++
++__device__ __forceinline__ void copy_async(uint8_t* dest, const uint8_t* src, bool valid) {
++  asm volatile("cp.async.cg.shared.global [%0], [%1], 16, %2;" ::
++               "r"((unsigned)__cvta_generic_to_shared(dest)), "l"(src), "r"(valid ? 16 : 0));
++}
++
++template<bool K, bool V>
++__device__ __forceinline__ void load_tile(Tile &tile, int key, int end,
++    const uint8_t* ring, const uint8_t* cur_k, const uint8_t* cur_v) {
++  const int w = threadIdx.x / 32, lane = threadIdx.x % 32;
++  const int col = (lane & 7) * 16;
++#pragma unroll
++  for (int i = 0; i < 8; ++i) {
++    int row = (lane >> 3) + 4 * i;
++    int k = key + row;
++    int slot = (k & (S - 1)) * D + col;
++    int c = ((k - end + 8) & 7) * 8 * D + col;
++    bool current = k >= end - 8;
++    const uint8_t* pk = current ? cur_k + c : ring + slot;
++    const uint8_t* pv = current ? cur_v + c : ring + (8 * S * D) + slot;
++    int swz = col ^ ((row & 7) * 16);
++    if (K) copy_async(&tile.k[w][row][swz], pk, k < end);
++    if (V) copy_async(&tile.v[w][row][swz], pv, k < end);
++  }
++  asm volatile("cp.async.commit_group;");
++}
++
++template <bool TRANS>
++__device__ __forceinline__ uint4 matrix(const void* ptr) {
++  uint4 a;
++  if constexpr (TRANS)
++    asm volatile("ldmatrix.sync.aligned.m16n16.x2.trans.shared.b8 {%0,%1,%2,%3}, [%4];"
++        : "=r"(a.x),"=r"(a.y),"=r"(a.z),"=r"(a.w) : "r"((U32)__cvta_generic_to_shared(ptr)));
++  else
++    asm volatile("ldmatrix.sync.aligned.m8n8.x4.shared.b16 {%0,%1,%2,%3}, [%4];"
++        : "=r"(a.x),"=r"(a.y),"=r"(a.z),"=r"(a.w) : "r"((U32)__cvta_generic_to_shared(ptr)));
++  return a;
++}
++
++// Each warp owns a 16-query by 32-key score tile. Each lane produces
++// two pairs of query rows and key columns per m16n8 fragment.
++__device__ __forceinline__ int key_column(int j, int c, int pair) {
++  return (j / 2) * 16 + (j % 2) * 2 + c * 4 + pair;
++}
++
++__device__ __forceinline__ int value_row(int lane) {
++  return (lane / 4 % 4) * 4 + lane % 2 + (lane % 4 / 2) * 16 + (lane / 16) * 2;
++}
++
++__device__ __forceinline__ void score_tile(
++    const uint8_t keys[N][D], const uint4* q, float s[4][4], int lane) {
++  int y = (lane % 8) / 2 * 4 + lane % 2 + (lane / 8 % 2) * 2 + lane / 16 * 16;
++#pragma unroll
++  for (int k = 0; k < 4; ++k) {
++    uint4 x = matrix<false>(keys[y] + ((y & 7) ^ (2 * k)) * 16);
++    uint4 z = matrix<false>(keys[y] + ((y & 7) ^ (2 * k + 1)) * 16);
++#pragma unroll
++    for (int j = 0; j < 4; ++j) {
++      U32 u = reinterpret_cast<U32*>(&x)[j];
++      U32 v = reinterpret_cast<U32*>(&z)[j];
++      mma(s[j], q[k * 2], expand(u), expand(v));
++      mma(s[j], q[k * 2 + 1], expand(u >> 16), expand(v >> 16));
++    }
++  }
++}
++
++__device__ __forceinline__ float probabilities(float s[4][4], int a, float safe) {
++  // Butterfly sum over offsets 16, 8, 4, 2 and 1 in key order.
++  float pair[2];
++#pragma unroll
++  for (int b = 0; b < 2; ++b) {
++    int e = 2 * a + b;
++#pragma unroll
++    for (int j = 0; j < 4; ++j) s[j][e] = exp2_fast(s[j][e] - safe);
++    float sum[2];
++#pragma unroll
++    for (int j = 0; j < 2; ++j) {
++      float v = s[j][e] + s[j + 2][e];
++      v += __shfl_xor_sync(0xffffffff, v, 2);
++      v += __shfl_xor_sync(0xffffffff, v, 1);
++      sum[j] = v;
++    }
++    pair[b] = sum[0] + sum[1];
++  }
++  return pair[0] + pair[1];
++}
++
++__device__ __forceinline__ U32 load_q(const BF* q, int d) {
++  return *reinterpret_cast<const U32*>(q + d);
++}
++
++__device__ __forceinline__ int token(int row) { return row / 3; }
++__device__ __forceinline__ int head(int row, int kv) { return 3 * kv + row % 3; }
++} // namespace
++
++extern "C" __global__ void __launch_bounds__(256) swa_verify(
++    const BF* __restrict__ Q, const uint8_t* __restrict__ SeqState, const uint8_t* __restrict__ KCur,
++    const uint8_t* __restrict__ VCur, const BF* __restrict__ Rel, const BF* __restrict__ Gate,
++    const BF* __restrict__ Sink, const int* __restrict__ Lines, const int* __restrict__ SeqLens,
++    BF* __restrict__ Out, int stride_gate, int stride_sink, float sm_scale,
++    float v_scale) {
++  extern __shared__ Tile tile[];
++  Tile &t = tile[0];
++  // Two CTAs cover the 8 tokens x 3 grouped heads, padding the last
++  // CTA by eight rows. Every lane participates in the same collectives.
++  const int req = blockIdx.z, kv = blockIdx.y;
++  const int w = threadIdx.x / 32, lane = threadIdx.x % 32;
++  const int r = lane / 4, c = lane % 4;
++  const int row = blockIdx.x * 16 + r;
++  const int end = SeqLens[req], past = end - 8;
++  const int line = Lines[req];
++  const int start = max(past - (S - 1), 0) / N * N;
++  int tok[2], h[2], idx[2];
++#pragma unroll
++  for (int i = 0; i < 2; ++i) {
++    int a = min(row + i * 8, 23);
++    tok[i] = req * 8 + token(a);
++    h[i] = head(a, kv);
++    idx[i] = tok[i] * H + h[i];
++  }
++
++  const int d = w * 16 + c * 4;
++  if (line <= 0) {
++#pragma unroll
++    for (int i = 0; i < 2; ++i)
++      if (row + 8 * i < 24) *reinterpret_cast<uint2*>(Out + idx[i] * D + d) = make_uint2(0, 0);
++    return;
++  }
++  const uint8_t *ring = SeqState + (long long)line * 90005376 + kv * S * D;
++  int cur = (req * 8 * 8 + kv) * D;
++  asm volatile("griddepcontrol.wait;" ::: "memory");
++  KCur += cur;
++  VCur += cur;
++  load_tile<true, true>(t, start + w * N, end, ring, KCur, VCur);
++
++  // Keep the four-wide K packing of the original BF16 MMA. Each
++  // pair of instructions consumes 32 columns, taking even and odd
++  // pairs respectively from the two 16-column halves.
++  uint4 q[8];
++#pragma unroll
++  for (int k = 0; k < 8; k++) {
++    int col = (k / 2) * 32 + k % 2 * 2 + c * 4;
++    q[k] = make_uint4(load_q(Q + idx[0] * D, col), load_q(Q + idx[1] * D, col),
++                      load_q(Q + idx[0] * D, col + 16), load_q(Q + idx[1] * D, col + 16));
++  }
++  const float scale = sm_scale * LOG2E;
++  float m[2] = {-INFINITY, -INFINITY}, l[2] = {};
++  float o[2][4] = {};
++
++  // Each warp computes one score tile. Share prefix maxima so that the
++  // subsequent value products use exactly the sequential online scales.
++  for (int base = start; base < end; base += W * N) {
++    const int first = base + w * N;
++    float s[4][4] = {};
++    float bias[4][4];
++#pragma unroll
++    for (int j = 0; j < 4; j++) {
++#pragma unroll
++      for (int i = 0; i < 4; i++) {
++        int dist = past + (tok[i / 2] & 7) - (first + key_column(j, c, i % 2));
++        bias[j][i] = (unsigned)dist < S ?
++            __bfloat162float(Rel[idx[i / 2] * S + dist]) * LOG2E : -INFINITY;
++      }
++    }
++    asm volatile("cp.async.wait_group 0;" ::: "memory");
++    __syncwarp();
++    score_tile(t.k[w], q, s, lane);
++#pragma unroll
++    for (int j = 0; j < 4; j++) {
++#pragma unroll
++      for (int i = 0; i < 4; i++) s[j][i] = fmaf(s[j][i], scale, bias[j][i]);
++    }
++#pragma unroll
++    for (int a = 0; a < 2; a++) {
++      float v = -INFINITY;
++#pragma unroll
++      for (int j = 0; j < 4; j++) v = fmaxf(v, fmaxf(s[j][2 * a], s[j][2 * a + 1]));
++      v = fmaxf(v, __shfl_xor_sync(0xffffffff, v, 2));
++      v = fmaxf(v, __shfl_xor_sync(0xffffffff, v, 1));
++      if (c == 0) t.maximum[w][r + 8 * a] = v;
++    }
++    __syncthreads();
++    // K can be reused as soon as all score tiles are ready. Overlap
++    // the next key load with normalization and the current V product.
++    if (base + W * N < end)
++      load_tile<true, false>(t, first + W * N, end, ring, KCur, VCur);
++#pragma unroll
++    for (int a = 0; a < 2; a++) {
++      float old = m[a];
++#pragma unroll
++      for (int j = 0; j < W; j++) {
++        float v = t.maximum[j][r + 8 * a];
++        if (j < w) old = fmaxf(old, v);
++        m[a] = fmaxf(m[a], v);
++      }
++      float next = fmaxf(old, t.maximum[w][r + 8 * a]);
++      float safe = next == -INFINITY ? 0.f : next;
++      if (c == 0) t.alpha[w][r + 8 * a] = exp2_fast(old - safe);
++      float sum = probabilities(s, a, safe);
++      if (c == 0) t.sum[w][r + 8 * a] = sum;
++    }
++#pragma unroll
++    for (int j = 0; j < 2; j++) {
++      t.p[w][j][lane] = make_uint4(pack(s[j][0], s[j][1]), pack(s[j][2], s[j][3]),
++          pack(s[j + 2][0], s[j + 2][1]), pack(s[j + 2][2], s[j + 2][3]));
++    }
++    __syncthreads();
++
++    // Warps now own disjoint columns of the output. Accumulate in tile
++    // order and preserve the 32-key butterfly sum and BF16 probabilities.
++#pragma unroll
++    for (int j = 0; j < W; j++) {
++#pragma unroll
++      for (int a = 0; a < 2; a++) {
++        float alpha = t.alpha[j][r + 8 * a];
++        l[a] = fmaf(l[a], alpha, t.sum[j][r + 8 * a]);
++#pragma unroll
++        for (int i = 0; i < 2; i++) {
++          o[i][2 * a] *= alpha;
++          o[i][2 * a + 1] *= alpha;
++        }
++      }
++      int yv = value_row(lane);
++      uint4 x = matrix<true>(t.v[j][yv] + (w ^ (yv & 7)) * 16);
++      uint4 p0 = t.p[j][0][lane], p1 = t.p[j][1][lane];
++      mma(o[0], p0, expand(x.x), expand(x.x >> 16));
++      mma(o[1], p0, expand(x.y), expand(x.y >> 16));
++      mma(o[0], p1, expand(x.z), expand(x.z >> 16));
++      mma(o[1], p1, expand(x.w), expand(x.w >> 16));
++    }
++    if (base + W * N < end) {
++      __syncthreads();
++      load_tile<false, true>(t, first + W * N, end, ring, KCur, VCur);
++    }
++  }
++
++  asm volatile("griddepcontrol.launch_dependents;" ::: "memory");
++#pragma unroll
++  for (int a = 0; a < 2; a++) {
++    if (row + 8 * a < 24) {
++      float sink = __bfloat162float(Sink[tok[a] * stride_sink + h[a]]);
++      float lse = (m[a] + log2f(l[a])) * 0.6931471805599453f;
++      float factor = sigmoid(__fsub_rn(lse, sink));
++#pragma unroll
++      for (int i = 0; i < 2; ++i) {
++        int col = w * 16 + 8 * i + 2 * c;
++        float y[2];
++#pragma unroll
++        for (int f = 0; f < 2; ++f) {
++          float gate = __bfloat162float(Gate[tok[a] * stride_gate + h[a] * D + col + f]);
++          float v = divide(o[i][2 * a + f], l[a] == 0.f ? 1.f : l[a]) * v_scale;
++          y[f] = v * sigmoid(gate) * factor;
++        }
++        *reinterpret_cast<U32*>(Out + idx[a] * D + col) = pack(y[0], y[1]);
++      }
++    }
++  }
++}
++
++namespace {
++// Each warp owns a 16 x 128 output tile. The warps in a CTA
++// consume the same double-buffered KV.
++struct Page {
++  alignas(16) uint8_t k[N][D];
++  alignas(16) uint8_t v[N][D];
++};
++
++static_assert(sizeof(Page) == 8192);
++
++// The paged layout stores nine visits per page. The ring is private
++// to the sequence and visit. For SWA, read the current chunk directly
++// because committing it to the ring would overwrite still-visible keys.
++struct KV {
++  const uint8_t *base, *ck, *cv;
++  const int *bt;
++  int kv, past, end;
++  template<bool SWA, int Warps>
++  __device__ __forceinline__ bool fetch(Page &page, int start) {
++    int id = SWA ? 0 : __ldg(bt + start / 64);
++    const uint8_t* addr = base;
++    if (!SWA) addr += (long long)max(0, id) * 1179648 + (start % 64) * D;
++#pragma unroll
++    for (int j = 0; j < 8 / Warps; ++j) {
++      int row = threadIdx.x / 8 + 4 * Warps * j;
++      int seg = threadIdx.x % 8;
++      int swz = (seg ^ (row & 7)) * 16;
++      const uint8_t *k, *v;
++      if (SWA) {
++        int key = start + row;
++        int slot = (key % S) * D + seg * 16;
++        int cur = max(0, min(key, end - 1) - past) * 1024 + seg * 16;
++        k = key >= past ? ck + cur : addr + slot;
++        v = key >= past ? cv + cur : addr + 8 * S * D + slot;
++      } else {
++        k = addr + row * D + seg * 16;
++        v = k + 65536;
++      }
++      bool valid = (id >= 0) && start + row < end;
++      copy_async(page.k[row] + swz, k, valid);
++      copy_async(page.v[row] + swz, v, valid);
++    }
++    asm volatile("cp.async.commit_group;");
++    return id >= 0;
++  }
++};
++
++struct Warp {
++  uint4 q[8];
++  float m[2], l[2];
++  float o[8][2][4];
++  int idx[2], pos[2];
++  const BF *rel;
++  float scale;
++  __device__ __forceinline__ void init(
++      int first, int m_tokens, int kv, int past, const BF* Q, const BF* Rel, float sm_scale) {
++    int r = threadIdx.x % 32 / 4;
++    int c = threadIdx.x % 4;
++    int row = first + 16 * (threadIdx.x / 32) + r;
++    rel = Rel;
++    scale = sm_scale * LOG2E;
++#pragma unroll
++    for (int a = 0; a < 2; a++) {
++      int x = row + 8 * a;
++      idx[a] = min(x / 3, m_tokens - 1) * 24 + kv * 3 + x % 3;
++      pos[a] = past + x / 3;
++      m[a] = -INFINITY;
++      l[a] = 0;
++    }
++#pragma unroll
++    for (int k = 0; k < 8; k++) {
++      int col = k / 2 * 32 + k % 2 * 2 + c * 4;
++      q[k] = make_uint4(load_q(Q + idx[0] * D, col), load_q(Q + idx[1] * D, col),
++                      load_q(Q + idx[0] * D, col + 16), load_q(Q + idx[1] * D, col + 16));
++    }
++#pragma unroll
++    for (int i = 0; i < 64; i++) reinterpret_cast<float*>(o)[i] = 0.f;
++  }
++
++  template<bool BIAS, bool SWA>
++  __device__ __forceinline__ void step(Page &page, int start, bool valid) {
++    int lane = threadIdx.x % 32;
++    int c = lane % 4;
++    float s[4][4] = {};
++    float bias[4][4];
++    if (BIAS) {
++#pragma unroll
++      for (int j = 0; j < 4; j++) {
++#pragma unroll
++        for (int i = 0; i < 4; i++) {
++          int dist = pos[i / 2] - (start + key_column(j, c, i % 2));
++          bool visible = dist >= 0 && (!SWA || dist < S) && valid;
++          bias[j][i] = visible
++              ? (dist < S ? __bfloat162float(rel[idx[i / 2] * S + dist]) * LOG2E : 0.f)
++              : -INFINITY;
++        }
++      }
++    }
++    // K rows map directly to the packed probabilities used for P @ V.
++    score_tile(page.k, q, s, lane);
++#pragma unroll
++    for (int j = 0; j < 4; j++) {
++#pragma unroll
++      for (int i = 0; i < 4; i++)
++        s[j][i] = BIAS ? fmaf(s[j][i], scale, bias[j][i]) : (valid ? s[j][i] * scale : -INFINITY);
++    }
++    // The key permutation is 4*c + 16*(j/2) + 2*(j%2) + i.
++    float alpha[2];
++#pragma unroll
++    for (int a = 0; a < 2; a++) {
++      float v = -INFINITY;
++#pragma unroll
++      for (int j = 0; j < 4; j++) v = fmaxf(v, fmaxf(s[j][2 * a], s[j][2 * a + 1]));
++      v = fmaxf(v, __shfl_xor_sync(0xffffffff, v, 2));
++      v = fmaxf(v, __shfl_xor_sync(0xffffffff, v, 1));
++      float mn = fmaxf(v, m[a]);
++      float safe = mn == -INFINITY ? 0.f : mn;
++      alpha[a] = exp2_fast(m[a] - safe);
++      m[a] = mn;
++      l[a] = fmaf(l[a], alpha[a], probabilities(s, a, safe));
++    }
++    uint4 p[2];
++#pragma unroll
++    for (int k = 0; k < 2; k++) p[k] = make_uint4(pack(s[k][0], s[k][1]), pack(s[k][2], s[k][3]),
++        pack(s[k + 2][0], s[k + 2][1]), pack(s[k + 2][2], s[k + 2][3]));
++    // SM120's byte transpose delivers two sets of 16 FP8 keys.
++    // Permute rows on load so each 32-bit register contains the two
++    // pairs for one MMA. Output fragments cover columns 0..7 and 8..15.
++    int t = value_row(lane);
++#pragma unroll
++    for (int d = 0; d < 8; d++) {
++      uint4 x = matrix<true>(page.v[t] + (d ^ (t & 7)) * 16);
++#pragma unroll
++      for (int i = 0; i < 2; i++) {
++#pragma unroll
++        for (int f = 0; f < 4; f++) o[d][i][f] *= alpha[f / 2];
++        U32 a = i ? x.y : x.x;
++        U32 b = i ? x.w : x.z;
++        mma(o[d][i], p[0], expand(a), expand(a >> 16));
++        mma(o[d][i], p[1], expand(b), expand(b >> 16));
++      }
++    }
++  }
++  __device__ __forceinline__ void store(
++      int end, BF* Out, const BF* Gate, const BF* Sink, int stride_gate, int stride_sink, float v_scale) {
++#pragma unroll
++    for (int a = 0; a < 2; a++) {
++      if (pos[a] < end) {
++        int tok = idx[a] / H, h = idx[a] % H;
++        float sink = __bfloat162float(Sink[tok * stride_sink + h]);
++        float lse = (m[a] + log2f(l[a])) * 0.6931471805599453f;
++        float factor = sigmoid(__fsub_rn(lse, sink));
++#pragma unroll
++        for (int d = 0; d < 8; d++) {
++#pragma unroll
++          for (int i = 0; i < 2; ++i) {
++            int col = d * 16 + i * 8 + (threadIdx.x % 4) * 2;
++            float y[2];
++#pragma unroll
++            for (int f = 0; f < 2; ++f) {
++              float gate = __bfloat162float(Gate[tok * stride_gate + h * D + col + f]);
++              float v = divide(o[d][i][2 * a + f], l[a] == 0.f ? 1.f : l[a]) * v_scale;
++              y[f] = v * sigmoid(gate) * factor;
++            }
++            *reinterpret_cast<U32*>(Out + idx[a] * D + col) = pack(y[0], y[1]);
++          }
++        }
++      }
++    }
++  }
++
++  __device__ __forceinline__ void partial(int end, float* Out, float* Lse, float v_scale) {
++#pragma unroll
++    for (int a = 0; a < 2; ++a) {
++      if (pos[a] < end) {
++        int row = idx[a];
++        float denom = l[a] == 0.f ? 1.f : l[a];
++        if (threadIdx.x % 4 == 0) Lse[row] = m[a] + log2f(denom);
++#pragma unroll
++        for (int d = 0; d < 8; ++d) {
++#pragma unroll
++          for (int i = 0; i < 2; ++i) {
++            int col = d * 16 + i * 8 + (threadIdx.x % 4) * 2;
++            float x = divide(o[d][i][2 * a], denom) * v_scale;
++            float y = divide(o[d][i][2 * a + 1], denom) * v_scale;
++            *reinterpret_cast<float2*>(Out + row * D + col) = make_float2(x, y);
++          }
++        }
++      }
++    }
++  }
++};
++
++// A split processes every SPLITS-th key tile. Unsplit prefill also
++// applies the gate and sink, while split calls feed the FP32 combiner.
++template<bool SWA, int SPLITS = 1, int Warps = 2>
++__device__ __forceinline__ void attend(
++    KV kv, int tokens, const BF* Q, const BF* Rel, const BF* Gate, const BF* Sink,
++    BF* Out, int stride_gate, int stride_sink, float sm_scale, float v_scale,
++    int split = 0, float* part_out = nullptr, float* part_lse = nullptr) {
++  extern __shared__ Page pages[];
++  // Flatten the three query heads per KV head so no lanes go unused
++  // between adjacent CTAs even when the tile cuts through a token.
++  constexpr int rows = Warps * 16;
++  const int first = blockIdx.x * rows;
++  const int hi = min(kv.past + (first + rows - 1) / 3 + 1, kv.end);
++  const int threshold = kv.past + first / 3 + 1 - S;
++  const int lo = SWA ? max(0, threshold) / N * N : split * N;
++  constexpr int stride = N * SPLITS;
++  const int iters = (hi - lo + stride - 1) / stride;
++  asm volatile("griddepcontrol.wait;" ::: "memory");
++  bool valid = iters > 0 && kv.fetch<SWA, Warps>(pages[0], lo);
++  Warp warp;
++  warp.init(first, tokens, kv.kv, kv.past, Q, Rel, sm_scale);
++#pragma unroll 1
++  for (int i = 0; i < iters; ++i) {
++    asm volatile("cp.async.wait_group 0;" ::: "memory");
++    __syncthreads();
++    // Reuse the previous buffer only after all warps have consumed it.
++    const int start = lo + stride * i;
++    bool next = i + 1 < iters && kv.fetch<SWA, Warps>(pages[(i + 1) & 1], start + stride);
++    if (!SWA && start + N <= threshold)
++      warp.step<false, SWA>(pages[i & 1], start, valid);
++    else
++      warp.step<true, SWA>(pages[i & 1], start, valid);
++    valid = next;
++  }
++  asm volatile("griddepcontrol.launch_dependents;" ::: "memory");
++  if constexpr (SPLITS == 1)
++    warp.store(kv.end, Out, Gate, Sink, stride_gate, stride_sink, v_scale);
++  else
++    warp.partial(kv.end, part_out, part_lse, v_scale);
++}
++
++template<int SPLITS>
++__device__ __forceinline__ void paged_split(
++    const BF* Q, const uint8_t* Cache, const BF* Rel, const int* bt, const int* lengths,
++    float* Out, float* Lse, int tokens, int table_width, float sm_scale, float v_scale) {
++  const int req = blockIdx.z, kv = blockIdx.y / SPLITS, split = blockIdx.y % SPLITS;
++  const int qlen = SPLITS == 32 ? 8 : tokens;
++  const int offset = req * qlen * H;
++  const int part = split * tokens * H + offset;
++  const int end = lengths[req];
++  KV cache = {Cache + kv * 64 * D, nullptr, nullptr, bt + req * table_width, kv, end - qlen, end};
++  attend<false, SPLITS>(cache, qlen, Q + offset * D, Rel + offset * S, nullptr, nullptr,
++                        nullptr, 0, 0, sm_scale, v_scale, split, Out + part * D, Lse + part);
++}
++}  // namespace
++
++extern "C" __global__ void __launch_bounds__(128, 3) full_prefill(
++    const BF* Q, const uint8_t* Cache, const BF* Rel, const BF* Gate, const BF* Sink,
++    const int* bt, const int* lengths, BF* Out, int tokens,
++    int stride_gate, int stride_sink, float sm_scale, float v_scale) {
++  const int kv = blockIdx.y, end = lengths[0];
++  KV cache = {Cache + kv * 64 * D, nullptr, nullptr, bt, kv, end - tokens, end};
++  attend<false, 1, 4>(cache, tokens, Q, Rel, Gate, Sink, Out, stride_gate, stride_sink, sm_scale, v_scale);
++}
++
++extern "C" __global__ void __launch_bounds__(64, 6) swa_prefill(
++    const BF* Q, const uint8_t* Cache, const uint8_t* ck, const uint8_t* cv,
++    const BF* Rel, const BF* Gate, const BF* Sink,
++    const int* lines, const int* lengths, BF* Out, int tokens,
++    int stride_gate, int stride_sink, float sm_scale, float v_scale) {
++  const int kv = blockIdx.y, end = lengths[0], line = lines[0];
++  if (line <= 0) {
++    for (int i = threadIdx.x; i < 32 * D; i += 64) {
++      int row = blockIdx.x * 32 + i / D;
++      if (row < tokens * 3) Out[(token(row) * H + head(row, kv)) * D + i % D] = __float2bfloat16(0.f);
++    }
++    return;
++  }
++  KV cache = {Cache + (long long)line * 90005376 + kv * S * D, ck + kv * D, cv + kv * D,
++              nullptr, kv, end - tokens, end};
++  attend<true>(cache, tokens, Q, Rel, Gate, Sink, Out, stride_gate, stride_sink, sm_scale, v_scale);
++}
++
++extern "C" __global__ void __launch_bounds__(64) full_prefill_split(
++    const BF* Q, const uint8_t* Cache, const BF* Rel, const int* bt, const int* lengths,
++    float* Out, float* Lse, int tokens, int table_width, float sm_scale, float v_scale) {
++  paged_split < 16>(Q, Cache, Rel, bt, lengths, Out, Lse, tokens, table_width, sm_scale, v_scale);
++}
++
++extern "C" __global__ void __launch_bounds__(64) full_verify(
++    const BF* Q, const uint8_t* Cache, const BF* Rel, const int* bt, const int* lengths,
++    float* Out, float* Lse, int tokens, int table_width, float sm_scale, float v_scale) {
++  paged_split < 32>(Q, Cache, Rel, bt, lengths, Out, Lse, tokens, table_width, sm_scale, v_scale);
++}

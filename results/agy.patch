@@ -1,0 +1,3884 @@
+diff --git a/kernels.toml b/kernels.toml
+index 407e8f8..9e45408 100644
+--- a/kernels.toml
++++ b/kernels.toml
+@@ -28,14 +28,14 @@ cutlass = ["third_party/flashinfer/3rdparty/cutlass/include", "third_party/flash
+ 
+ # M1 CUDA modules
+ [kernels."norm_attnres"]
+-sha256 = "43e4e9eab106653b53a458d37469e4bb7809b8b13bb3a1842ee829bf1c1a52ca"
++sha256 = "d4dc3fb084b17b209e8de112f25dfe886ca233fb0053bbc6cba9a432d03f3b33"
+ milestone = "M1"
+ source = "source/norm_attnres.cu"
+ flags = "plain"
+ includes = []
+ 
+ [kernels."loop_controller"]
+-sha256 = "0151f5093b3bbfd5086598638a6f70c76274b475c1d62d545d9dbfae642d2ffb"
++sha256 = "0e7b9942d40660b43d2e662ee1c0b0626729f550422e228452e84161e81048cc"
+ milestone = "M1"
+ source = "source/loop_controller.cu"
+ flags = "strict_fp32"
+@@ -57,7 +57,7 @@ flags = "plain"
+ includes = []
+ 
+ [kernels."moe_swiglu_quant"]
+-sha256 = "03987cfa9e028979114819344dc613b3ed9ce3155380847b0acec9301f5c93c1"
++sha256 = "18b979b65b5cb3a44c4a7a135c84ba45aff81d6d81ed79b6e8b1419be7d2554b"
+ milestone = "M2"
+ source = "source/moe_swiglu_quant.cu"
+ flags = "plain"
+@@ -71,14 +71,14 @@ flags = "plain"
+ includes = []
+ 
+ [kernels."moe_nvfp4_sm120"]
+-sha256 = "65c74133f646ed6f40e45ef9c14b8a349ebb2622c0b4b6e3dd3466bbea363fb9"
++sha256 = "4240b19bb352a522cfb7418745229ea64978ccde763de47711313815a03c97f2"
+ milestone = "M2"
+ source = "source/moe_nvfp4_sm120.cu"
+ flags = "cutlass_sm120"
+ includes = ["cutlass"]
+ 
+ [kernels."moe_mxfp8_sm120"]
+-sha256 = "bc1b7db54dd99ed3b943c8bbc7e7957ace2b10bb9385ff2b23d397b5952be6b5"
++sha256 = "8af08f7c7413b17c07a1426686b6babb80694665c9ac83f71819da03e9bbcebc"
+ milestone = "M2"
+ source = "source/moe_mxfp8_sm120.cu"
+ flags = "cutlass_sm120"
+@@ -86,14 +86,14 @@ includes = ["cutlass"]
+ 
+ # M3 CUDA modules
+ [kernels."sconv"]
+-sha256 = "b6d6164150516639518837bba677902141d7983c33ee48271d42fcd1d58a8d40"
++sha256 = "3f63879076b27b344ce672d47147b7c2381a0f69b078187ac672512063a1868a"
+ milestone = "M3"
+ source = "source/sconv.cu"
+ flags = "plain"
+ includes = []
+ 
+ [kernels."attn_prologue"]
+-sha256 = "5b988f5e30c0728124bbeebc5fef3b0721ad48ee2f8ff07094d55a7c7891809b"
++sha256 = "91c6a93eb6c4ff1c74970dbc361805d53a6305bf4004f7e0b669b68c73af10cb"
+ milestone = "M3"
+ source = "source/attn_prologue.cu"
+ flags = "plain"
+@@ -101,49 +101,49 @@ includes = []
+ 
+ # M4 CUDA modules
+ [kernels."dspark_derive"]
+-sha256 = "460b0bbb02847d49cc3a07cf0ebd9c4e25488348979bd31f570491a0c64c2743"
++sha256 = "d7be88516c244063eba73b726ef8378e4b162dd032d7a1902fc1ebc92099543e"
+ milestone = "M4"
+ source = "source/dspark_derive.cu"
+ flags = "plain"
+ includes = []
+ 
+ [kernels."spec_state_commit"]
+-sha256 = "1b3c0cf6da15505f7c34d07f5d9eaccba0b58d53c5851e28c38f865e80c75370"
++sha256 = "9aa470619485886b7d9bc85c09efb66e108c5075c824120a350dfbb1a1c8bd0c"
+ milestone = "M4"
+ source = "source/spec_state_commit.cu"
+ flags = "plain"
+ includes = []
+ 
+ [kernels."spec_round"]
+-sha256 = "0675c2ba66cbba9000bcf72f29bd0f264d7dd5741f7c6d21e354f7ea26996f08"
++sha256 = "1200f4f1e4fc5896ab75260a8bdd4bf109feea00137d1e064efd0ba5df559526"
+ milestone = "M4"
+ source = "source/spec_round.cu"
+ flags = "plain"
+ includes = []
+ 
+ [kernels."spec_markov_rows"]
+-sha256 = "8d987feb2d3bd796a7eb27dd74a49bb989fb4883735aa58449fa2a3811c31f72"
++sha256 = "a4b9315a938a39d9eb01b16e6616f3172a2eb8914611500b0e3c6a4e686501a5"
+ milestone = "M4"
+ source = "source/markov_rows.cu"
+ flags = "plain"
+ includes = []
+ 
+ [kernels."spec_argmax"]
+-sha256 = "f81a954c23d43d47c83a281549c2e9173c2a18b5eafc278d75f3ad4b9f47d3a7"
++sha256 = "a43d4da5efec772aa73d6c5d644ebd041112df9f6ef5d54c15c3e90343d1754f"
+ milestone = "M4"
+ source = "source/spec_argmax.cu"
+ flags = "plain"
+ includes = []
+ 
+ [kernels."spec_sampling"]
+-sha256 = "e99608a8446a41d59dc1602f7b39c65581996dcbe97590bbb54c46421fe0cd9a"
++sha256 = "2b0c8ae7806b78d4824591c75a7c558f4ae12c80d5dec9b77b6fec7b5834279a"
+ milestone = "M4"
+ source = "source/sampling.cu"
+ flags = "plain"
+ includes = ["flashinfer"]
+ 
+ [kernels."spec_sample_glue"]
+-sha256 = "0e66c8697f8c172ac5adfc343f3f58690c88454c1994dd06e125b555bf9f4a8f"
++sha256 = "4c7bd801fc8277098516c6ee5f14874bd72376c4dfe91bc93beb9d9f798cefdd"
+ milestone = "M4"
+ source = "source/sample_glue.cu"
+ flags = "plain"
+diff --git a/scripts/attn_build.py b/scripts/attn_build.py
+index 913a64c..dcdbb4e 100644
+--- a/scripts/attn_build.py
++++ b/scripts/attn_build.py
+@@ -15,6 +15,7 @@ def specifications(load_source):
+             "num_warps": warps,
+             "constants": constants,
+             "options": {"num_warps": warps, "num_stages": stages, "enable_fp_fusion": fp_fusion},
++            "attrs": attrs,
+         }
+-        for name, kernel, sig, constants, warps, stages, fp_fusion in rel.get_dsl_specs()
++        for name, kernel, sig, constants, warps, stages, fp_fusion, attrs in rel.get_dsl_specs()
+     ]
+diff --git a/scripts/attn_manifest.py b/scripts/attn_manifest.py
+index 581f352..50e229b 100644
+--- a/scripts/attn_manifest.py
++++ b/scripts/attn_manifest.py
+@@ -101,10 +101,17 @@ ATTN_DSL_MODULES = (
+     "attn_full_decode1",
+     "attn_full_decode8",
+     "attn_full_verify",
++    "attn_full_verify_s16",
++    "attn_full_verify_s8",
+     "attn_swa_prefill",
+     "attn_swa_decode1",
+     "attn_swa_decode8",
+     "attn_swa_verify",
++    "attn_swa_verify_s8",
++    "attn_swa_verify_s4",
++    "attn_swa_verify_s2",
++    "attn_combine_s2",
++    "attn_combine_s4",
+     "attn_combine_s8",
+     "attn_combine_s16",
+     "attn_combine_s32",
+@@ -334,6 +341,7 @@ def register_ops(
+                         ],
+                         "grid": ["tokens", grid_y, 1],
+                         "block": [128, 1, 1],
++                        "pdl": True,
+                         "args": [
+                             {"param": 0}, {"param": 1}, {"param": 2}, {"param": 3}, {"param": 4},
+                             {"param": 5}, _i32(c_width), {"param": 6}, {"param": 7}, {"param": 8},
+@@ -358,6 +366,7 @@ def register_ops(
+                         ],
+                         "grid": ["seqs", grid_y, 1],
+                         "block": [128, 1, 1],
++                        "pdl": True,
+                         "args": [
+                             {"param": 0}, {"param": 1}, {"param": 2}, {"param": 3}, {"param": 4},
+                             {"param": 5}, {"param": 6}, _i32(c_width), {"param": 7}, {"param": 8},
+@@ -382,6 +391,7 @@ def register_ops(
+                         ],
+                         "grid": ["tokens", grid_y, 1],
+                         "block": [128, 1, 1],
++                        "pdl": True,
+                         "args": [
+                             {"param": 0}, {"param": 1}, {"param": 2}, {"param": 3}, {"param": 4},
+                             {"param": 5}, {"param": 6}, {"param": 7}, _i32(c_width),
+@@ -401,6 +411,7 @@ def register_ops(
+                         "params": ["in buffer<bf16>", "inout state", "in buffer<i32>", "i32", "i32", "i32", "i64"],
+                         "grid": [grid_y, 1, 1],
+                         "block": [128, 1, 1],
++                        "pdl": True,
+                         "args": [{"param": 0}, {"param": 1}, {"param": 2}, _i32(c_width), {"param": 3}, {"param": 4}, {"param": 5}],
+                     }
+                 ]
+@@ -424,6 +435,7 @@ def register_ops(
+                     ],
+                     "grid": ["tokens", 3, 1],
+                     "block": [128, 1, 1],
++                    "pdl": True,
+                     "args": [
+                         {"param": 0}, {"param": 1}, {"param": 2}, {"param": 3}, {"param": 4},
+                         {"param": 5}, {"param": 6}, {"param": 7}, _i32(2304),
+@@ -449,6 +461,7 @@ def register_ops(
+                     ],
+                     "grid": ["seqs", 3, 1],
+                     "block": [128, 1, 1],
++                    "pdl": True,
+                     "args": [
+                         {"param": 0}, {"param": 1}, {"param": 2}, {"param": 3}, {"param": 4},
+                         {"param": 5}, {"param": 6}, {"param": 7}, {"param": 8}, _i32(2304),
+@@ -476,6 +489,7 @@ def register_ops(
+                     ],
+                     "grid": ["tokens", 3, 1],
+                     "block": [128, 1, 1],
++                    "pdl": True,
+                     "args": [
+                         {"param": 0}, {"param": 1}, {"param": 2}, {"param": 3}, {"param": 4},
+                         {"param": 5}, {"param": 6}, {"param": 7}, {"param": 8}, {"param": 9},
+@@ -490,7 +504,7 @@ def register_ops(
+     ops["sconv_dynamic_prefill"] = {
+         "params": [
+             "in buffer<bf16>", "in buffer<bf16>", "in buffer<bf16>", "in state", "in buffer<i32>", "in buffer<i64>",
+-            "out buffer<bf16>", "i32", "i32", "i64",
++            "out buffer<bf16>", "i32", "i32", "i32", "i64",
+         ],
+         "impl": {
+             "launches": [
+@@ -499,10 +513,11 @@ def register_ops(
+                     "entry": "kern_sconv_dynamic_prefill",
+                     "params": [
+                         "in buffer<bf16>", "in buffer<bf16>", "in buffer<bf16>", "in state", "in buffer<i32>",
+-                        "in buffer<i64>", "out buffer<bf16>", "i32", "i32", "i64",
++                        "in buffer<i64>", "out buffer<bf16>", "i32", "i32", "i32", "i64",
+                     ],
+                     "grid": ["tokens", 1, 1],
+                     "block": [128, 1, 1],
++                    "pdl": True,
+                 }
+             ]
+         },
+@@ -510,7 +525,7 @@ def register_ops(
+     ops["sconv_dynamic_decode"] = {
+         "params": [
+             "in buffer<bf16>", "in buffer<bf16>", "in buffer<bf16>", "inout state", "in buffer<i32>",
+-            "in buffer<i64>", "in buffer<i32>", "out buffer<bf16>", "i32", "i64",
++            "in buffer<i64>", "in buffer<i32>", "out buffer<bf16>", "i32", "i32", "i64",
+         ],
+         "impl": {
+             "launches": [
+@@ -519,10 +534,11 @@ def register_ops(
+                     "entry": "kern_sconv_dynamic_decode",
+                     "params": [
+                         "in buffer<bf16>", "in buffer<bf16>", "in buffer<bf16>", "inout state", "in buffer<i32>",
+-                        "in buffer<i64>", "in buffer<i32>", "out buffer<bf16>", "i32", "i64",
++                        "in buffer<i64>", "in buffer<i32>", "out buffer<bf16>", "i32", "i32", "i64",
+                     ],
+                     "grid": ["seqs", 1, 1],
+                     "block": [128, 1, 1],
++                    "pdl": True,
+                 }
+             ]
+         },
+@@ -530,7 +546,7 @@ def register_ops(
+     ops["sconv_dynamic_verify"] = {
+         "params": [
+             "in buffer<bf16>", "in buffer<bf16>", "in buffer<bf16>", "in state", "in buffer<i32>",
+-            "in buffer<i64>", "in buffer<i32>", "out buffer<bf16>", "out buffer<bf16>", "i32", "i64", "i64", "i32",
++            "in buffer<i64>", "in buffer<i32>", "out buffer<bf16>", "out buffer<bf16>", "i32", "i32", "i64", "i64", "i32",
+         ],
+         "impl": {
+             "launches": [
+@@ -540,10 +556,11 @@ def register_ops(
+                     "params": [
+                         "in buffer<bf16>", "in buffer<bf16>", "in buffer<bf16>", "in state", "in buffer<i32>",
+                         "in buffer<i64>", "in buffer<i32>", "out buffer<bf16>", "out buffer<bf16>",
+-                        "i32", "i64", "i64", "i32",
++                        "i32", "i32", "i64", "i64", "i32",
+                     ],
+                     "grid": ["tokens", 1, 1],
+                     "block": [128, 1, 1],
++                    "pdl": True,
+                 }
+             ]
+         },
+@@ -558,6 +575,7 @@ def register_ops(
+                     "params": ["in buffer<bf16>", "inout state", "in buffer<i32>", "in buffer<i32>", "in buffer<i32>", "i32"],
+                     "grid": ["seqs", NUM_VISITS, 3],
+                     "block": [128, 1, 1],
++                    "pdl": True,
+                     "args": [{"param": 0}, {"param": 1}, {"param": 2}, {"param": 3}, {"param": 4}, _i32(max_seqs)],
+                 }
+             ]
+@@ -608,6 +626,7 @@ def register_ops(
+                     "entry": "kern_attn_prologue_full_prefill",
+                     "grid": ["tokens", 6, 1],
+                     "block": [256, 1, 1],
++                    "pdl": True,
+                 }
+             ]
+         },
+@@ -638,6 +657,7 @@ def register_ops(
+                         ],
+                         "grid": [grid_x, 6, 1],
+                         "block": [256, 1, 1],
++                        "pdl": True,
+                         "args": [
+                             *[{"param": j} for j in range(21)],
+                             _i32(page_columns),
+@@ -661,6 +681,7 @@ def register_ops(
+                     "entry": "kern_attn_prologue_swa_prefill",
+                     "grid": ["tokens", 6, 1],
+                     "block": [256, 1, 1],
++                    "pdl": True,
+                 }
+             ]
+         },
+@@ -681,6 +702,7 @@ def register_ops(
+                     "entry": "kern_attn_prologue_swa_decode",
+                     "grid": ["seqs", 6, 1],
+                     "block": [256, 1, 1],
++                    "pdl": True,
+                 }
+             ]
+         },
+@@ -701,6 +723,7 @@ def register_ops(
+                     "entry": "kern_attn_prologue_swa_verify",
+                     "grid": ["tokens", 6, 1],
+                     "block": [256, 1, 1],
++                    "pdl": True,
+                 }
+             ]
+         },
+@@ -717,6 +740,7 @@ def register_ops(
+                     "entry": "kern_swa_ring_commit_prefill",
+                     "grid": ["tokens", 8, 1],
+                     "block": [32, 1, 1],
++                    "pdl": True,
+                 }
+             ]
+         },
+@@ -737,6 +761,7 @@ def register_ops(
+                     ],
+                     "grid": ["seqs", 40, 1],
+                     "block": [256, 1, 1],
++                    "pdl": True,
+                     "args": [*[{"param": j} for j in range(7)], _i32(max_seqs)],
+                 }
+             ]
+@@ -764,7 +789,7 @@ def register_ops(
+         "i32", "i32", "i32",
+     ]
+ 
+-    # Full Prefill: split-KV (tokens <= 64) or single-split gated (tokens >= 65)
++    # Full Prefill: split-KV (tokens <= 64), 1h M=64 (65..512), 1h M=128 (>= 513)
+     ops["attn_full_prefill"] = {
+         "params": full_if_params,
+         "impl": {
+@@ -791,7 +816,7 @@ def register_ops(
+                     dsl,
+                     "attn_combine_s16",
+                     combine_params,
+-                    ["tokens", HEADS, 4],
++                    ["tokens", HEADS, 1],
+                     [
+                         {"scratch": "o_part"}, {"scratch": "lse_part"},
+                         {"param": 3}, {"param": 4}, {"param": 7},
+@@ -804,7 +829,7 @@ def register_ops(
+                     dsl,
+                     "attn_full_prefill",
+                     full_k_params_gated,
+-                    [_ceil_div("tokens", 8), 8, 1],
++                    [_mul(_ceil_div("tokens", 64), 3), 8, 1],
+                     [
+                         {"param": 0}, {"param": 1}, {"param": 2}, {"param": 3}, {"param": 4},
+                         {"param": 5}, {"param": 6}, {"param": 7}, {"scratch": "dummy_lse"},
+@@ -843,7 +868,7 @@ def register_ops(
+                     dsl,
+                     "attn_combine_s64",
+                     combine_params,
+-                    ["seqs", HEADS, 4],
++                    ["seqs", HEADS, 1],
+                     [
+                         {"scratch": "o_part"}, {"scratch": "lse_part"},
+                         {"param": 3}, {"param": 4}, {"param": 7},
+@@ -869,7 +894,7 @@ def register_ops(
+                     dsl,
+                     "attn_combine_s32",
+                     combine_params,
+-                    ["seqs", HEADS, 4],
++                    ["seqs", HEADS, 1],
+                     [
+                         {"scratch": "o_part"}, {"scratch": "lse_part"},
+                         {"param": 3}, {"param": 4}, {"param": 7},
+@@ -901,24 +926,78 @@ def register_ops(
+                         {"param": 8}, _i32(page_columns), {"param": 9}, {"param": 10},
+                         {"param": 11}, {"param": 12},
+                     ],
++                    when={"var": "seqs", "max": 1},
+                 ),
+                 _triton_launch(
+                     dsl,
+                     "attn_combine_s32",
+                     combine_params,
+-                    ["tokens", HEADS, 4],
++                    ["tokens", HEADS, 1],
+                     [
+                         {"scratch": "o_part"}, {"scratch": "lse_part"},
+                         {"param": 3}, {"param": 4}, {"param": 7},
+                         {"param": 8}, {"param": 9}, {"param": 10},
+                     ],
+                     pdl=True,
++                    when={"var": "seqs", "max": 1},
++                ),
++                _triton_launch(
++                    dsl,
++                    "attn_full_verify_s16",
++                    full_k_params_part,
++                    [1, 8 * 16, "seqs"],
++                    [
++                        {"param": 0}, {"param": 1}, {"param": 2}, {"param": 3}, {"param": 4},
++                        {"param": 5}, {"param": 6}, {"scratch": "o_part"}, {"scratch": "lse_part"},
++                        {"param": 8}, _i32(page_columns), {"param": 9}, {"param": 10},
++                        {"param": 11}, {"param": 12},
++                    ],
++                    when={"var": "seqs", "min": 2, "max": 4},
++                ),
++                _triton_launch(
++                    dsl,
++                    "attn_combine_s16",
++                    combine_params,
++                    ["tokens", HEADS, 1],
++                    [
++                        {"scratch": "o_part"}, {"scratch": "lse_part"},
++                        {"param": 3}, {"param": 4}, {"param": 7},
++                        {"param": 8}, {"param": 9}, {"param": 10},
++                    ],
++                    pdl=True,
++                    when={"var": "seqs", "min": 2, "max": 4},
++                ),
++                _triton_launch(
++                    dsl,
++                    "attn_full_verify_s8",
++                    full_k_params_part,
++                    [1, 8 * 8, "seqs"],
++                    [
++                        {"param": 0}, {"param": 1}, {"param": 2}, {"param": 3}, {"param": 4},
++                        {"param": 5}, {"param": 6}, {"scratch": "o_part"}, {"scratch": "lse_part"},
++                        {"param": 8}, _i32(page_columns), {"param": 9}, {"param": 10},
++                        {"param": 11}, {"param": 12},
++                    ],
++                    when={"var": "seqs", "min": 5},
++                ),
++                _triton_launch(
++                    dsl,
++                    "attn_combine_s8",
++                    combine_params,
++                    ["tokens", HEADS, 1],
++                    [
++                        {"scratch": "o_part"}, {"scratch": "lse_part"},
++                        {"param": 3}, {"param": 4}, {"param": 7},
++                        {"param": 8}, {"param": 9}, {"param": 10},
++                    ],
++                    pdl=True,
++                    when={"var": "seqs", "min": 5},
+                 ),
+             ],
+         },
+     }
+ 
+-    # SWA ops (cur: prefill & verify; ring-only: decode1 & decode8)
++    # SWA ops (cur: prefill & split-KV verify; ring-only: decode1 & decode8)
+     swa_cur_if_params = [
+         "in buffer<bf16>", "in state", "in buffer<fp8e4m3>", "in buffer<fp8e4m3>",
+         "in buffer<bf16>", "in buffer<bf16>", "in buffer<bf16>",
+@@ -931,6 +1010,12 @@ def register_ops(
+         "in buffer<i32>", "in buffer<i32>", "out buffer<bf16>", "out buffer<f32>",
+         "i32", "i32", "i32", "f32", "f32",
+     ]
++    swa_cur_k_params_part = [
++        "in buffer<bf16>", "in state", "in buffer<fp8e4m3>", "in buffer<fp8e4m3>",
++        "in buffer<bf16>", "in buffer<bf16>", "in buffer<bf16>",
++        "in buffer<i32>", "in buffer<i32>", "out buffer<f32>", "out buffer<f32>",
++        "i32", "i32", "i32", "f32", "f32",
++    ]
+     swa_ring_if_params = [
+         "in buffer<bf16>", "in state",
+         "in buffer<bf16>", "in buffer<bf16>", "in buffer<bf16>",
+@@ -950,29 +1035,70 @@ def register_ops(
+         "i32", "i32", "i32", "f32", "f32",
+     ]
+ 
+-    for op_name, mod_name, grid_x, grid_z in (
+-        ("attn_swa_prefill", "attn_swa_prefill", _ceil_div("tokens", 8), 1),
+-        ("attn_swa_verify", "attn_swa_verify", 1, "seqs"),
+-    ):
+-        ops[op_name] = {
+-            "params": swa_cur_if_params,
+-            "impl": {
+-                "scratch": {"dummy_lse": {"dtype": "f32", "shape": [1]}},
+-                "launches": [
+-                    _triton_launch(
+-                        dsl,
+-                        mod_name,
+-                        swa_cur_k_params_gated,
+-                        [grid_x, 8, grid_z],
+-                        [
+-                            *[{"param": j} for j in range(10)],
+-                            {"scratch": "dummy_lse"},
+-                            *[{"param": j} for j in range(10, 15)],
+-                        ],
+-                    )
++    ops["attn_swa_prefill"] = {
++        "params": swa_cur_if_params,
++        "impl": {
++            "scratch": {"dummy_lse": {"dtype": "f32", "shape": [1]}},
++            "launches": [
++                _triton_launch(
++                    dsl,
++                    "attn_swa_prefill",
++                    swa_cur_k_params_gated,
++                    [_mul(_ceil_div("tokens", 64), 3), 8, 1],
++                    [
++                        *[{"param": j} for j in range(10)],
++                        {"scratch": "dummy_lse"},
++                        *[{"param": j} for j in range(10, 15)],
++                    ],
++                )
++            ],
++        },
++    }
++
++    def _swa_verify_pair(mod: str, ns: int, c_mod: str, when: dict[str, Any]) -> list[dict[str, Any]]:
++        return [
++            _triton_launch(
++                dsl,
++                mod,
++                swa_cur_k_params_part,
++                [1, 8 * ns, "seqs"],
++                [
++                    *[{"param": j} for j in range(9)],
++                    {"scratch": "o_part"}, {"scratch": "lse_part"},
++                    *[{"param": j} for j in range(10, 15)],
+                 ],
++                when=when,
++            ),
++            _triton_launch(
++                dsl,
++                c_mod,
++                combine_params,
++                ["tokens", HEADS, 1],
++                [
++                    {"scratch": "o_part"}, {"scratch": "lse_part"},
++                    {"param": 5}, {"param": 6}, {"param": 9},
++                    {"param": 10}, {"param": 11}, {"param": 12},
++                ],
++                pdl=True,
++                when=when,
++            ),
++        ]
++
++    ops["attn_swa_verify"] = {
++        "params": swa_cur_if_params,
++        "impl": {
++            "scratch": {
++                "o_part": {"dtype": "f32", "shape": [16, "tokens", HEADS, HEAD_DIM]},
++                "lse_part": {"dtype": "f32", "shape": [16, "tokens", HEADS]},
+             },
+-        }
++            "launches": [
++                *_swa_verify_pair("attn_swa_verify", 16, "attn_combine_s16", {"var": "seqs", "max": 1}),
++                *_swa_verify_pair("attn_swa_verify_s8", 8, "attn_combine_s8", {"var": "seqs", "min": 2, "max": 2}),
++                *_swa_verify_pair("attn_swa_verify_s4", 4, "attn_combine_s4", {"var": "seqs", "min": 3, "max": 4}),
++                *_swa_verify_pair("attn_swa_verify_s2", 2, "attn_combine_s2", {"var": "seqs", "min": 5}),
++            ],
++        },
++    }
+ 
+     # SWA Decode: 8 splits when seqs <= 1, single-split gated when seqs >= 2
+     ops["attn_swa_decode"] = {
+@@ -1000,7 +1126,7 @@ def register_ops(
+                     dsl,
+                     "attn_combine_s8",
+                     combine_params,
+-                    ["seqs", HEADS, 4],
++                    ["seqs", HEADS, 1],
+                     [
+                         {"scratch": "o_part"}, {"scratch": "lse_part"},
+                         {"param": 3}, {"param": 4}, {"param": 7},
+@@ -1093,6 +1219,10 @@ def emit_sconv_kv(
+     *,
+     stride_k: int = 1024,
+     stride_v: int = 1024,
++    dyn_k_in: dict[str, Any] | None = None,
++    dyn_v_in: dict[str, Any] | None = None,
++    stride_dyn_k: int = 32,
++    stride_dyn_v: int = 32,
+     max_seqs: int = 8,
+     positions_buf: str = "positions",
+     valid_buf: str = "valid",
+@@ -1103,9 +1233,9 @@ def emit_sconv_kv(
+     t_var = _mode_tokens(mode)
+     raw_base = visit_idx * max_seqs * 8 * SCONV_RAW_ROW_ELEMS
+ 
+-    for stream, x_in, x_src, out_buf, stride in (
+-        ("k", k_in, x_k, k_out, stride_k),
+-        ("v", v_in, x_v, v_out, stride_v),
++    for stream, x_in, x_src, out_buf, stride, dyn_in, stride_dyn in (
++        ("k", k_in, x_k, k_out, stride_k, dyn_k_in, stride_dyn_k),
++        ("v", v_in, x_v, v_out, stride_v, dyn_v_in, stride_dyn_v),
+     ):
+         stream_off = visit_idx * SCONV_VISIT_BYTES + SCONV_STREAM_OFFSETS[stream]
+         raw_col_off = SCONV_RAW_COL_OFFSETS[stream]
+@@ -1135,19 +1265,22 @@ def emit_sconv_kv(
+                     "args": [x_in, w_buf, _s("seq_state"), _b(lines_buf), _b(positions_buf), _b(valid_buf), out_buf, _b("sconv.verify_raw"), _i32(stride), _i64(stream_off), _i64(raw_base), _i32(raw_col_off)],
+                 })
+         else:
+-            dyn_buf = _b(f"sconv.dyn_{stream}")
+-            w_proj = _b(f"model.llm.layers.{phys_idx}.attn.{stream}_sconv.weight_proj")
+             w_static = _b(f"model.llm.layers.{phys_idx}.attn.{stream}_sconv.static_w")
+-            calls.append({
+-                "label": f"v{visit_idx}.{stream}_sconv.dyn",
+-                "op": "m3_gemm_bf16",
+-                "args": [x_src, w_proj, dyn_buf, {"var": t_var}, _i32(32), _i32(HIDDEN_SIZE)],
+-            })
++            if dyn_in is not None:
++                dyn_buf = dyn_in
++            else:
++                dyn_buf = _b(f"sconv.dyn_{stream}")
++                w_proj = _b(f"model.llm.layers.{phys_idx}.attn.{stream}_sconv.weight_proj")
++                calls.append({
++                    "label": f"v{visit_idx}.{stream}_sconv.dyn",
++                    "op": "m3_gemm_bf16",
++                    "args": [x_src, w_proj, dyn_buf, {"var": t_var}, _i32(32), _i32(HIDDEN_SIZE)],
++                })
+             if mode == "prefill":
+                 calls.append({
+                     "label": f"v{visit_idx}.{stream}_sconv",
+                     "op": "sconv_dynamic_prefill",
+-                    "args": [x_in, w_static, dyn_buf, _s("seq_state"), _b(lines_buf), _b(positions_buf), out_buf, _i32(stride), {"var": "tokens"}, _i64(stream_off)],
++                    "args": [x_in, w_static, dyn_buf, _s("seq_state"), _b(lines_buf), _b(positions_buf), out_buf, _i32(stride), _i32(stride_dyn), {"var": "tokens"}, _i64(stream_off)],
+                 })
+                 calls.append({
+                     "label": f"v{visit_idx}.{stream}_sconv.commit",
+@@ -1158,13 +1291,13 @@ def emit_sconv_kv(
+                 calls.append({
+                     "label": f"v{visit_idx}.{stream}_sconv",
+                     "op": "sconv_dynamic_decode",
+-                    "args": [x_in, w_static, dyn_buf, _s("seq_state"), _b(lines_buf), _b(positions_buf), _b(valid_buf), out_buf, _i32(stride), _i64(stream_off)],
++                    "args": [x_in, w_static, dyn_buf, _s("seq_state"), _b(lines_buf), _b(positions_buf), _b(valid_buf), out_buf, _i32(stride), _i32(stride_dyn), _i64(stream_off)],
+                 })
+             elif mode == "round":
+                 calls.append({
+                     "label": f"v{visit_idx}.{stream}_sconv.verify",
+                     "op": "sconv_dynamic_verify",
+-                    "args": [x_in, w_static, dyn_buf, _s("seq_state"), _b(lines_buf), _b(positions_buf), _b(valid_buf), out_buf, _b("sconv.verify_raw"), _i32(stride), _i64(stream_off), _i64(raw_base), _i32(raw_col_off)],
++                    "args": [x_in, w_static, dyn_buf, _s("seq_state"), _b(lines_buf), _b(positions_buf), _b(valid_buf), out_buf, _b("sconv.verify_raw"), _i32(stride), _i32(stride_dyn), _i64(stream_off), _i64(raw_base), _i32(raw_col_off)],
+                 })
+ 
+ 
+diff --git a/scripts/dspark_manifest.py b/scripts/dspark_manifest.py
+index a1bec67..ba03a65 100644
+--- a/scripts/dspark_manifest.py
++++ b/scripts/dspark_manifest.py
+@@ -302,11 +302,39 @@ def build_m4_kernels(
+             4,
+             {},
+         ),
++        (
++            "dspark_attn_ring_partial",
++            dspark_py._dspark_attn_ring_partial_kernel,
++            "*bf16,*bf16,*bf16,*fp8e4nv,*i32,*i32,*fp32,*fp32,fp32,fp32,fp32,i64,i64,i64,i64,i64,i32,i32,24,8,128,8,1024,1032,32,64",
++            4,
++            {},
++        ),
++        (
++            "dspark_attn_combine_4",
++            dspark_py._dspark_attn_combine_kernel,
++            "*fp32,*fp32,*bf16,i32,24,128,4,4,128",
++            4,
++            {},
++        ),
++        (
++            "dspark_attn_combine_8",
++            dspark_py._dspark_attn_combine_kernel,
++            "*fp32,*fp32,*bf16,i32,24,128,8,8,128",
++            4,
++            {},
++        ),
+         (
+             "dspark_attn_combine_16",
+             dspark_py._dspark_attn_combine_kernel,
+             "*fp32,*fp32,*bf16,i32,24,128,16,16,128",
+-            2,
++            4,
++            {},
++        ),
++        (
++            "dspark_attn_combine_32",
++            dspark_py._dspark_attn_combine_kernel,
++            "*fp32,*fp32,*bf16,i32,24,128,32,32,128",
++            4,
+             {},
+         ),
+         (
+@@ -372,34 +400,52 @@ def build_m4_kernels(
+             (
+                 f"dspark_attn_paged_direct{suf}",
+                 dspark_py._dspark_attn_paged_kernel,
+-                f"*bf16,*bf16,*bf16,*fp8e4nv,*i32,*i32,*bf16,*fp32,fp32,fp32,fp32,i64,i64,i64,i64,i64,i64,i64,i64,i64,i64,i32,i32,24,8,128,8,{page_sz},0,32,128",
++                f"*bf16,*bf16,*bf16,*fp8e4nv,*i32,*i32,*bf16,*fp32,fp32,fp32,fp32,i64,i64,i64,i64,i64,i64,i64,i64,i64,i64,i32,i32,24,8,128,8,{page_sz},0,32,{page_sz}",
+                 4,
+                 {},
+             ),
+             (
+                 f"dspark_attn_paged_partial{suf}",
+                 dspark_py._dspark_attn_paged_kernel,
+-                f"*bf16,*bf16,*bf16,*fp8e4nv,*i32,*i32,*fp32,*fp32,fp32,fp32,fp32,i64,i64,i64,i64,i64,i64,i64,i64,i64,i64,i32,i32,24,8,128,8,{page_sz},1,32,128",
++                f"*bf16,*bf16,*bf16,*fp8e4nv,*i32,*i32,*fp32,*fp32,fp32,fp32,fp32,i64,i64,i64,i64,i64,i64,i64,i64,i64,i64,i32,i32,24,8,128,8,{page_sz},1,32,{page_sz}",
+                 4,
+                 {},
+             ),
+         ]
+ 
++    # Aligned-pointer & aligned-stride tt.divisibility=16 hints for 128-bit vector loads / cp.async.
++    _ALIGNED_STRIDE_NAMES = {
++        "row_stride", "tap_stride", "q_size", "stride_x",
++        "cache_seq_stride", "kv_row_stride",
++        "kv_layer_offset", "kv_page_stride", "kv_slot_stride", "kv_head_stride", "kv_v_offset",
++        "stride_q_t", "stride_k_t", "stride_v_t", "stride_out_t",
++    }
++
+     dsl_records = {}
+     for name, kernel, sig_str, warps, extra_const in triton_specs:
+-        sig, constants = {}, {}
+-        for arg, typ in zip(kernel.arg_names, sig_str.split(","), strict=True):
++        sig, constants, attrs = {}, {}, {}
++        for idx, (arg, typ) in enumerate(zip(kernel.arg_names, sig_str.split(","), strict=True)):
+             if typ.isdecimal():
+                 constants[arg] = int(typ)
+             elif arg in extra_const:
+                 constants[arg] = extra_const[arg]
+             else:
+                 sig[arg] = typ
++                if typ.startswith("*") and arg not in ("BlockTable", "Lines", "Lengths", "Positions", "Slots", "Valid", "Count", "Prev", "ALPHA"):
++                    attrs[(idx,)] = [["tt.divisibility", 16]]
++                elif arg in _ALIGNED_STRIDE_NAMES:
++                    attrs[(idx,)] = [["tt.divisibility", 16]]
+         constants.update(extra_const)
++        is_attn = name.startswith("dspark_attn_")
++        opts = {
++            "num_warps": warps,
++            "num_stages": 3 if (is_attn and "combine" not in name) else 2,
++            "enable_fp_fusion": True if is_attn else False,
++        }
+         compiled = triton.compile(
+-            ASTSource(kernel, signature=sig, constexprs=constants, attrs={}),
++            ASTSource(kernel, signature=sig, constexprs=constants, attrs=attrs),
+             target=GPUTarget("cuda", 120, 32),
+-            options={"num_warps": warps, "num_stages": 2, "enable_fp_fusion": False},
++            options=opts,
+         )
+         if (
+             compiled.metadata.global_scratch_size
+@@ -722,6 +768,9 @@ def register_modules(
+             f"dspark_ctx_store_paged_direct{suf}",
+             f"dspark_ctx_store_paged_commit{suf}",
+             "dspark_attn_ring",
++            "dspark_attn_ring_partial",
++            "dspark_attn_combine_4",
++            "dspark_attn_combine_8",
+             f"dspark_attn_paged_partial{suf}" if layout.num_kv_splits > 1 else f"dspark_attn_paged_direct{suf}",
+             "dspark_skip_anchor",
+             "dspark_markov_ctx_concat",
+@@ -731,7 +780,7 @@ def register_modules(
+             "dspark_add_softcap_mask",
+         }
+         if layout.num_kv_splits > 1:
+-            keep_dsl.add("dspark_attn_combine_16")
++            keep_dsl.update({"dspark_attn_combine_16", "dspark_attn_combine_32"})
+     for name, info in dsl["modules"].items():
+         if name in keep_dsl:
+             modules[name] = {"source": info["source"], "sha256": info["sha256"]}
+@@ -925,8 +974,9 @@ def register_ops(
+     buf("d.qkv", "bf16", ["tokens", 5120])
+     buf("d.attn", "bf16", ["tokens", 3072])
+     if layout.num_kv_splits > 1:
+-        buf("d.attn_o_part", "f32", [layout.num_kv_splits, "tokens", DSPARK_Q_HEADS, DSPARK_HEAD_DIM])
+-        buf("d.attn_lse_part", "f32", [layout.num_kv_splits, "tokens", DSPARK_Q_HEADS])
++        max_splits = max(layout.num_kv_splits, 32)
++        buf("d.attn_o_part", "f32", [max_splits, "tokens", DSPARK_Q_HEADS, DSPARK_HEAD_DIM])
++        buf("d.attn_lse_part", "f32", [max_splits, "tokens", DSPARK_Q_HEADS])
+     else:
+         buf("d.attn_lse_part", "f32", [1])
+     buf("d.gate_up", "bf16", ["tokens", 2 * DSPARK_INTER])
+@@ -1339,11 +1389,148 @@ def register_ops(
+             ["tokens", 4, 1],
+             out_mod_name=mod_n,
+         )
+-    _triton_op(
+-        ops,
+-        "dspark_attn_ring",
+-        dsl["dspark_attn_ring"],
+-        [
++    ring_if_params = [
++        "in buffer<bf16>",
++        "in buffer<bf16>",
++        "in buffer<bf16>",
++        "in state",
++        "in buffer<i32>",
++        "in buffer<i32>",
++        "out buffer<bf16>",
++        "f32",
++        "f32",
++        "f32",
++        "i64",
++        "i64",
++        "i64",
++        "i64",
++        "i64",
++        "i32",
++    ]
++    ring_part_params = [
++        "in buffer<bf16>",
++        "in buffer<bf16>",
++        "in buffer<bf16>",
++        "in state",
++        "in buffer<i32>",
++        "in buffer<i32>",
++        "out buffer<f32>",
++        "out buffer<f32>",
++        "f32",
++        "f32",
++        "f32",
++        "i64",
++        "i64",
++        "i64",
++        "i64",
++        "i64",
++        "i32",
++        "i32",
++    ]
++    comb_params = ["in buffer<f32>", "in buffer<f32>", "out buffer<bf16>", "i32"]
++    rec_rp = dsl["dspark_attn_ring_partial"]
++    rec_c8 = dsl["dspark_attn_combine_8"]
++    rec_c4 = dsl["dspark_attn_combine_4"]
++    ops["dspark_attn_ring"] = {
++        "params": ring_if_params,
++        "impl": {
++            "scratch": {
++                "o_part": {"dtype": "f32", "shape": [8, "tokens", DSPARK_Q_HEADS, DSPARK_HEAD_DIM]},
++                "lse_part": {"dtype": "f32", "shape": [8, "tokens", DSPARK_Q_HEADS]},
++            },
++            "launches": [
++                {
++                    "module": "dspark_attn_ring_partial",
++                    "entry": rec_rp["entry"],
++                    "params": ring_part_params + rec_rp["abi_tail"],
++                    "grid": [DSPARK_KV_HEADS * 8, "seqs", 1],
++                    "block": rec_rp["block"],
++                    "shared_mem": rec_rp["shared_mem"],
++                    "args": [
++                        *[{"param": j} for j in range(6)],
++                        {"scratch": "o_part"},
++                        {"scratch": "lse_part"},
++                        *[{"param": j} for j in range(7, 16)],
++                        _i32(8),
++                        _i64(0),
++                        _i64(0),
++                    ],
++                    "when": {"var": "seqs", "max": 2},
++                },
++                {
++                    "module": "dspark_attn_combine_8",
++                    "entry": rec_c8["entry"],
++                    "params": comb_params + rec_c8["abi_tail"],
++                    "grid": ["tokens", DSPARK_Q_HEADS, 1],
++                    "block": rec_c8["block"],
++                    "shared_mem": rec_c8["shared_mem"],
++                    "pdl": True,
++                    "args": [{"scratch": "o_part"}, {"scratch": "lse_part"}, {"param": 6}, {"param": 15}, _i64(0), _i64(0)],
++                    "when": {"var": "seqs", "max": 2},
++                },
++                {
++                    "module": "dspark_attn_ring_partial",
++                    "entry": rec_rp["entry"],
++                    "params": ring_part_params + rec_rp["abi_tail"],
++                    "grid": [DSPARK_KV_HEADS * 4, "seqs", 1],
++                    "block": rec_rp["block"],
++                    "shared_mem": rec_rp["shared_mem"],
++                    "args": [
++                        *[{"param": j} for j in range(6)],
++                        {"scratch": "o_part"},
++                        {"scratch": "lse_part"},
++                        *[{"param": j} for j in range(7, 16)],
++                        _i32(4),
++                        _i64(0),
++                        _i64(0),
++                    ],
++                    "when": {"var": "seqs", "min": 3},
++                },
++                {
++                    "module": "dspark_attn_combine_4",
++                    "entry": rec_c4["entry"],
++                    "params": comb_params + rec_c4["abi_tail"],
++                    "grid": ["tokens", DSPARK_Q_HEADS, 1],
++                    "block": rec_c4["block"],
++                    "shared_mem": rec_c4["shared_mem"],
++                    "pdl": True,
++                    "args": [{"scratch": "o_part"}, {"scratch": "lse_part"}, {"param": 6}, {"param": 15}, _i64(0), _i64(0)],
++                    "when": {"var": "seqs", "min": 3},
++                },
++            ],
++        },
++    }
++    if layout.num_kv_splits > 1:
++        mod_p = f"dspark_attn_paged_partial{suf}"
++        rec_pp = dsl[mod_p]
++        rec_c16 = dsl["dspark_attn_combine_16"]
++        rec_c32 = dsl["dspark_attn_combine_32"]
++        paged_part_params = [
++            "in buffer<bf16>",
++            "in buffer<bf16>",
++            "in buffer<bf16>",
++            "in state",
++            "in buffer<i32>",
++            "in buffer<i32>",
++            "out buffer<f32>",
++            "out buffer<f32>",
++            "f32",
++            "f32",
++            "f32",
++            "i64",
++            "i64",
++            "i64",
++            "i64",
++            "i64",
++            "i64",
++            "i64",
++            "i64",
++            "i64",
++            "i64",
++            "i32",
++            "i32",
++        ]
++        paged_fused_params = [
+             "in buffer<bf16>",
+             "in buffer<bf16>",
+             "in buffer<bf16>",
+@@ -1359,48 +1546,64 @@ def register_ops(
+             "i64",
+             "i64",
+             "i64",
+-        ],
+-        [DSPARK_KV_HEADS, "seqs", 1],
+-    )
+-    if layout.num_kv_splits > 1:
+-        mod_p = f"dspark_attn_paged_partial{suf}"
+-        _triton_op(
+-            ops,
+-            "dspark_attn_paged_partial",
+-            dsl[mod_p],
+-            [
+-                "in buffer<bf16>",
+-                "in buffer<bf16>",
+-                "in buffer<bf16>",
+-                "in state",
+-                "in buffer<i32>",
+-                "in buffer<i32>",
+-                "out buffer<f32>",
+-                "out buffer<f32>",
+-                "f32",
+-                "f32",
+-                "f32",
+-                "i64",
+-                "i64",
+-                "i64",
+-                "i64",
+-                "i64",
+-                "i64",
+-                "i64",
+-                "i64",
+-                "i64",
+-                "i64",
+-                "i32",
+-                "i32",
+-            ],
+-            [DSPARK_KV_HEADS * layout.num_kv_splits, "seqs", 1],
+-            out_mod_name=mod_p,
+-        )
++            "i64",
++            "i64",
++            "i64",
++            "i64",
++            "i64",
++            "i32",
++        ]
++        def _paged_pair(ns: int, c_mod: str, c_rec: dict, when: dict) -> list[dict]:
++            return [
++                {
++                    "module": mod_p,
++                    "entry": rec_pp["entry"],
++                    "params": paged_part_params + rec_pp["abi_tail"],
++                    "grid": [DSPARK_KV_HEADS * ns, "seqs", 1],
++                    "block": rec_pp["block"],
++                    "shared_mem": rec_pp["shared_mem"],
++                    "args": [
++                        *[{"param": j} for j in range(6)],
++                        {"scratch": "o_part"},
++                        {"scratch": "lse_part"},
++                        *[{"param": j} for j in range(7, 21)],
++                        _i32(ns),
++                        _i64(0),
++                        _i64(0),
++                    ],
++                    "when": when,
++                },
++                {
++                    "module": c_mod,
++                    "entry": c_rec["entry"],
++                    "params": comb_params + c_rec["abi_tail"],
++                    "grid": ["tokens", DSPARK_Q_HEADS, 1],
++                    "block": c_rec["block"],
++                    "shared_mem": c_rec["shared_mem"],
++                    "pdl": True,
++                    "args": [{"scratch": "o_part"}, {"scratch": "lse_part"}, {"param": 6}, {"param": 20}, _i64(0), _i64(0)],
++                    "when": when,
++                },
++            ]
++        ops["dspark_attn_paged_partial"] = {
++            "params": paged_fused_params,
++            "impl": {
++                "scratch": {
++                    "o_part": {"dtype": "f32", "shape": [32, "tokens", DSPARK_Q_HEADS, DSPARK_HEAD_DIM]},
++                    "lse_part": {"dtype": "f32", "shape": [32, "tokens", DSPARK_Q_HEADS]},
++                },
++                "launches": [
++                    *_paged_pair(32, "dspark_attn_combine_32", rec_c32, {"var": "seqs", "max": 1}),
++                    *_paged_pair(16, "dspark_attn_combine_16", rec_c16, {"var": "seqs", "min": 2, "max": 4}),
++                    *_paged_pair(8, "dspark_attn_combine_8", rec_c8, {"var": "seqs", "min": 5}),
++                ],
++            },
++        }
+         _triton_op(
+             ops,
+             "dspark_attn_combine_16",
+             dsl["dspark_attn_combine_16"],
+-            ["in buffer<f32>", "in buffer<f32>", "out buffer<bf16>", "i32"],
++            comb_params,
+             ["tokens", DSPARK_Q_HEADS, 1],
+         )
+     else:
+@@ -1874,13 +2077,14 @@ def emit_round_program(
+                     _i64(5120),
+                     _i64(3072),
+                     _i64(DSPARK_STATE_BYTES_PER_SEQ),
++                    _var("tokens"),
+                     label=f"dspark.l{l}.attn_ring",
+                 )
+             )
+             swa_idx += 1
+         else:
+             if layout.num_kv_splits > 1:
+-                calls += [
++                calls.append(
+                     _call(
+                         "dspark_attn_paged_partial",
+                         _b("d.qkv"),
+@@ -1889,8 +2093,7 @@ def emit_round_program(
+                         _st(layout.kv_state),
+                         _b("pages"),
+                         _b("lengths"),
+-                        _b("d.attn_o_part"),
+-                        _b("d.attn_lse_part"),
++                        _b("d.attn"),
+                         _f32(layout.dspark_k_scale),
+                         _f32(layout.dspark_v_scale),
+                         _f32(DSPARK_HEAD_DIM**-0.5),
+@@ -1905,18 +2108,9 @@ def emit_round_program(
+                         _i64(layout.kv_head_stride_bytes),
+                         _i64(layout.kv_v_offset_bytes),
+                         _var("tokens"),
+-                        _i32(layout.num_kv_splits),
+                         label=f"dspark.l{l}.attn_paged",
+-                    ),
+-                    _call(
+-                        "dspark_attn_combine_16",
+-                        _b("d.attn_o_part"),
+-                        _b("d.attn_lse_part"),
+-                        _b("d.attn"),
+-                        _var("tokens"),
+-                        label=f"dspark.l{l}.attn_combine",
+-                    ),
+-                ]
++                    )
++                )
+             else:
+                 calls.append(
+                     _call(
+diff --git a/scripts/gen.py b/scripts/gen.py
+index 6797172..9789e4b 100644
+--- a/scripts/gen.py
++++ b/scripts/gen.py
+@@ -68,38 +68,75 @@ def _register_attn_sconv_buffers(buffers: dict[str, Any]) -> None:
+         buf(name, "bf16", shape, "weight", bind=[{"tensor": tensor}])
+ 
+     # Attention / sconv / MoE / verify workspaces
+-    buf("attn.q", "bf16", ["tokens", 3072])
+-    buf("attn.r", "bf16", ["tokens", 384])
+-    buf("attn.k", "bf16", ["tokens", 1024])
+-    buf("attn.v", "bf16", ["tokens", 1024])
+-    buf("attn.gate", "bf16", ["tokens", 3072])
+-    buf("attn.sink", "bf16", ["tokens", 24])
++    buf("attn.qrgskv", "bf16", ["tokens", 8600])
++    buf("attn.kd", "bf16", ["tokens", 1056])
++    buf("attn.vd", "bf16", ["tokens", 1056])
+     buf("attn.proj", "bf16", ["tokens", H])
+     buf("moe_out", "bf16", ["tokens", H])
+     buf("d.verify_logits", "f32", ["tokens", VOCAB])
+ 
+     # Per-layer attention + sconv weights (24 physical layers)
++    # Zero weight duplication: fuse Q+R+Gate+Sink (+K+V on local layers; K+k_dyn and V+v_dyn on full layers).
+     for p in range(loop_manifest.NUM_PHYSICAL_LAYERS):
+         pfx = f"model.llm.layers.{p}"
+-        weight(f"{pfx}.attn.wq_du.weight", [3072, H], f"{pfx}.attn.wq_du.weight")
+-        weight(f"{pfx}.attn.wr_du.weight", [384, H], f"{pfx}.attn.wr_du.weight")
+-        weight(f"{pfx}.attn.wk_dv.weight", [1024, H], f"{pfx}.attn.wk_dv.weight")
+-        weight(f"{pfx}.attn.wv_dv.weight", [1024, H], f"{pfx}.attn.wv_dv.weight")
+-        weight(f"{pfx}.attn.gate_attn.weight", [3072, H], f"{pfx}.attn.gate_attn.weight")
+-        weight(f"{pfx}.attn.attn_sink_proj.weight", [24, H], f"{pfx}.attn.attn_sink_proj.weight")
+-        weight(f"{pfx}.attn.wo_ud.weight", [H, 3072], f"{pfx}.attn.wo_ud.weight")
+-        weight(f"{pfx}.attn.q_l2_clip.scale", [24, 128], f"{pfx}.attn.q_l2_clip.scale")
+-        weight(f"{pfx}.attn.rel_l2_clip.scale", [24, 16], f"{pfx}.attn.rel_l2_clip.scale")
+-        weight(f"{pfx}.attn.rel_logits_proj.proj", [16, 1024], f"{pfx}.attn.rel_logits_proj.proj")
+-        weight(f"{pfx}.attn_sconv.weight", [H, 4], f"{pfx}.attn_sconv.weight")
+-        weight(f"{pfx}.mlp_sconv.weight", [H, 4], f"{pfx}.mlp_sconv.weight")
+         if p in loop_manifest.FULL_LAYERS:
++            buf(
++                f"{pfx}.attn.w_qrgs.weight",
++                "bf16",
++                [6552, H],
++                "weight",
++                bind=[
++                    {"tensor": f"{pfx}.attn.wq_du.weight"},
++                    {"tensor": f"{pfx}.attn.wr_du.weight"},
++                    {"tensor": f"{pfx}.attn.gate_attn.weight"},
++                    {"tensor": f"{pfx}.attn.attn_sink_proj.weight"},
++                ],
++            )
++            buf(
++                f"{pfx}.attn.w_kd.weight",
++                "bf16",
++                [1056, H],
++                "weight",
++                bind=[
++                    {"tensor": f"{pfx}.attn.wk_dv.weight"},
++                    {"tensor": f"{pfx}.attn.k_sconv.weight_proj"},
++                ],
++            )
++            buf(
++                f"{pfx}.attn.w_vd.weight",
++                "bf16",
++                [1056, H],
++                "weight",
++                bind=[
++                    {"tensor": f"{pfx}.attn.wv_dv.weight"},
++                    {"tensor": f"{pfx}.attn.v_sconv.weight_proj"},
++                ],
++            )
+             for st in ("k", "v"):
+                 weight(f"{pfx}.attn.{st}_sconv.static_w", [4, 1024], f"{pfx}.attn.{st}_sconv.static_w")
+-                weight(f"{pfx}.attn.{st}_sconv.weight_proj", [32, H], f"{pfx}.attn.{st}_sconv.weight_proj")
+         else:
++            buf(
++                f"{pfx}.attn.w_qrgskv.weight",
++                "bf16",
++                [8600, H],
++                "weight",
++                bind=[
++                    {"tensor": f"{pfx}.attn.wq_du.weight"},
++                    {"tensor": f"{pfx}.attn.wr_du.weight"},
++                    {"tensor": f"{pfx}.attn.gate_attn.weight"},
++                    {"tensor": f"{pfx}.attn.attn_sink_proj.weight"},
++                    {"tensor": f"{pfx}.attn.wk_dv.weight"},
++                    {"tensor": f"{pfx}.attn.wv_dv.weight"},
++                ],
++            )
+             for st in ("k", "v"):
+                 weight(f"{pfx}.attn.{st}_sconv.weight", [1024, 4], f"{pfx}.attn.{st}_sconv.weight")
++        weight(f"{pfx}.attn.wo_ud.weight", [H, 3072], f"{pfx}.attn.wo_ud.weight")
++        weight(f"{pfx}.attn.q_l2_clip.scale", [24, 128], f"{pfx}.attn.q_l2_clip.scale")
++        weight(f"{pfx}.attn.rel_l2_clip.scale", [24, 16], f"{pfx}.attn.rel_l2_clip.scale")
++        weight(f"{pfx}.attn.rel_logits_proj.proj", [16, 1024], f"{pfx}.attn.rel_logits_proj.proj")
++        weight(f"{pfx}.attn_sconv.weight", [H, 4], f"{pfx}.attn_sconv.weight")
++        weight(f"{pfx}.mlp_sconv.weight", [H, 4], f"{pfx}.mlp_sconv.weight")
+ 
+ 
+ def build_manifest(
+@@ -292,52 +329,87 @@ def build_manifest(
+                 x_v = x_q
+ 
+             pfx = f"model.llm.layers.{phys}"
+-            calls.extend(
+-                [
+-                    {
+-                        "label": f"v{v}.q_proj",
+-                        "op": "m3_gemm_bf16",
+-                        "args": [x_q, _b(f"{pfx}.attn.wq_du.weight"), _b("attn.q"), {"var": t_var}, _i32(3072), _i32(H)],
+-                    },
+-                    {
+-                        "label": f"v{v}.r_proj",
+-                        "op": "m3_gemm_bf16",
+-                        "args": [x_q, _b(f"{pfx}.attn.wr_du.weight"), _b("attn.r"), {"var": t_var}, _i32(384), _i32(H)],
+-                    },
+-                    {
+-                        "label": f"v{v}.k_proj",
+-                        "op": "m3_gemm_bf16",
+-                        "args": [x_k, _b(f"{pfx}.attn.wk_dv.weight"), _b("attn.k"), {"var": t_var}, _i32(1024), _i32(H)],
+-                    },
+-                    {
+-                        "label": f"v{v}.v_proj",
+-                        "op": "m3_gemm_bf16",
+-                        "args": [x_v, _b(f"{pfx}.attn.wv_dv.weight"), _b("attn.v"), {"var": t_var}, _i32(1024), _i32(H)],
+-                    },
+-                    {
+-                        "label": f"v{v}.gate_proj",
+-                        "op": "m3_gemm_bf16",
+-                        "args": [x_q, _b(f"{pfx}.attn.gate_attn.weight"), _b("attn.gate"), {"var": t_var}, _i32(3072), _i32(H)],
+-                    },
++            if phys in loop_manifest.FULL_LAYERS:
++                calls.extend(
++                    [
++                        {
++                            "label": f"v{v}.qrgs_proj",
++                            "op": "m3_gemm_bf16",
++                            "args": [x_q, _b(f"{pfx}.attn.w_qrgs.weight"), _b("attn.qrgskv"), {"var": t_var}, _i32(6552), _i32(H)],
++                        },
++                        {
++                            "label": f"v{v}.kd_proj",
++                            "op": "m3_gemm_bf16",
++                            "args": [x_k, _b(f"{pfx}.attn.w_kd.weight"), _b("attn.kd"), {"var": t_var}, _i32(1056), _i32(H)],
++                        },
++                        {
++                            "label": f"v{v}.vd_proj",
++                            "op": "m3_gemm_bf16",
++                            "args": [x_v, _b(f"{pfx}.attn.w_vd.weight"), _b("attn.vd"), {"var": t_var}, _i32(1056), _i32(H)],
++                        },
++                    ]
++                )
++                qrgs_stride = 6552
++                k_in, v_in = _b("attn.kd"), _b("attn.vd")
++                stride_k = stride_v = 1056
++                dyn_k_in, dyn_v_in = _b("attn.kd", 1024 * 2), _b("attn.vd", 1024 * 2)
++                stride_dyn_k = stride_dyn_v = 1056
++            elif pass_idx == 0:
++                calls.append(
+                     {
+-                        "label": f"v{v}.sink_proj",
++                        "label": f"v{v}.qrgskv_proj",
+                         "op": "m3_gemm_bf16",
+-                        "args": [x_q, _b(f"{pfx}.attn.attn_sink_proj.weight"), _b("attn.sink"), {"var": t_var}, _i32(24), _i32(H)],
+-                    },
+-                ]
+-            )
++                        "args": [x_q, _b(f"{pfx}.attn.w_qrgskv.weight"), _b("attn.qrgskv"), {"var": t_var}, _i32(8600), _i32(H)],
++                    }
++                )
++                qrgs_stride = 8600
++                k_in, v_in = _b("attn.qrgskv", 6552 * 2), _b("attn.qrgskv", 7576 * 2)
++                stride_k = stride_v = 8600
++                dyn_k_in = dyn_v_in = None
++                stride_dyn_k = stride_dyn_v = 32
++            else:
++                calls.extend(
++                    [
++                        {
++                            "label": f"v{v}.qrgs_proj",
++                            "op": "m3_gemm_bf16",
++                            "args": [x_q, _b(f"{pfx}.attn.w_qrgskv.weight"), _b("attn.qrgskv"), {"var": t_var}, _i32(6552), _i32(H)],
++                        },
++                        {
++                            "label": f"v{v}.k_proj",
++                            "op": "m3_gemm_bf16",
++                            "args": [x_k, _b(f"{pfx}.attn.w_qrgskv.weight", 6552 * H * 2), _b("attn.kd"), {"var": t_var}, _i32(1024), _i32(H)],
++                        },
++                        {
++                            "label": f"v{v}.v_proj",
++                            "op": "m3_gemm_bf16",
++                            "args": [x_v, _b(f"{pfx}.attn.w_qrgskv.weight", 7576 * H * 2), _b("attn.vd"), {"var": t_var}, _i32(1024), _i32(H)],
++                        },
++                    ]
++                )
++                qrgs_stride = 6552
++                k_in, v_in = _b("attn.kd"), _b("attn.vd")
++                stride_k = stride_v = 1024
++                dyn_k_in = dyn_v_in = None
++                stride_dyn_k = stride_dyn_v = 32
+ 
+             attn_manifest.emit_sconv_kv(
+                 calls,
+                 mode,
+                 v,
+                 phys,
+-                _b("attn.k"),
+-                _b("attn.v"),
++                k_in,
++                v_in,
+                 x_k,
+                 x_v,
+                 _b("sconv.k_out"),
+                 _b("sconv.v_out"),
++                stride_k=stride_k,
++                stride_v=stride_v,
++                dyn_k_in=dyn_k_in,
++                dyn_v_in=dyn_v_in,
++                stride_dyn_k=stride_dyn_k,
++                stride_dyn_v=stride_dyn_v,
+                 max_seqs=max_seqs,
+             )
+ 
+@@ -347,15 +419,19 @@ def build_manifest(
+                 mode,
+                 v,
+                 phys,
+-                _b("attn.q"),
+-                _b("attn.r"),
++                _b("attn.qrgskv", 0),
++                _b("attn.qrgskv", 3072 * 2),
+                 _b("sconv.k_out"),
+                 _b("sconv.v_out"),
+-                _b("attn.gate"),
+-                _b("attn.sink"),
++                _b("attn.qrgskv", 3456 * 2),
++                _b("attn.qrgskv", 6528 * 2),
+                 _b("attn.out"),
+                 ks_v,
+                 vs_v,
++                stride_q=qrgs_stride,
++                stride_r=qrgs_stride,
++                stride_gate=qrgs_stride,
++                stride_sink=qrgs_stride,
+                 max_seqs=max_seqs,
+             )
+ 
+diff --git a/scripts/loop_manifest.py b/scripts/loop_manifest.py
+index 1fcec14..a1763ed 100644
+--- a/scripts/loop_manifest.py
++++ b/scripts/loop_manifest.py
+@@ -187,23 +187,22 @@ def register_ops(
+         if mod not in modules:
+             raise KeyError(f"Module `{mod}` must be registered before register_ops()")
+ 
+-    def single_op(name: str, mod: str, entry: str, params: list[str], grid: list, block: int = 256) -> None:
++    def single_op(name: str, mod: str, entry: str, params: list[str], grid: list, block: int = 256, pdl: bool = False) -> None:
+         if name in ops:
+             return
++        launch = {
++            "module": mod,
++            "entry": entry,
++            "params": params,
++            "grid": grid,
++            "block": [block, 1, 1],
++            "args": [{"param": j} for j in range(len(params))],
++        }
++        if pdl:
++            launch["pdl"] = True
+         ops[name] = {
+             "params": params,
+-            "impl": {
+-                "launches": [
+-                    {
+-                        "module": mod,
+-                        "entry": entry,
+-                        "params": params,
+-                        "grid": grid,
+-                        "block": [block, 1, 1],
+-                        "args": [{"param": j} for j in range(len(params))],
+-                    }
+-                ]
+-            },
++            "impl": {"launches": [launch]},
+         }
+ 
+     # Embedding & norms
+@@ -223,6 +222,8 @@ def register_ops(
+         "kern_inkling2_rms_norm_bf16",
+         ["in buffer<bf16>", "in buffer<bf16>", "out buffer<bf16>", "i32", "i32", "i32", "f32"],
+         ["tokens", 1, 1],
++        block=288,
++        pdl=True,
+     )
+ 
+     # AttnRes (4 non-null-pointer variants)
+@@ -246,6 +247,8 @@ def register_ops(
+             "f32",
+         ],
+         ["tokens", 1, 1],
++        block=288,
++        pdl=True,
+     )
+     single_op(
+         "attn_res_addend_norm_bf16",
+@@ -268,6 +271,8 @@ def register_ops(
+             "f32",
+         ],
+         ["tokens", 1, 1],
++        block=288,
++        pdl=True,
+     )
+     single_op(
+         "attn_res_mix_f32",
+@@ -287,6 +292,8 @@ def register_ops(
+             "f32",
+         ],
+         ["tokens", 1, 1],
++        block=288,
++        pdl=True,
+     )
+     single_op(
+         "attn_res_addend_mix_f32",
+@@ -307,6 +314,8 @@ def register_ops(
+             "f32",
+         ],
+         ["tokens", 1, 1],
++        block=288,
++        pdl=True,
+     )
+     single_op(
+         "cross_pass_attn_res_f32",
+@@ -324,6 +333,8 @@ def register_ops(
+             "f32",
+         ],
+         ["tokens", 1, 1],
++        block=288,
++        pdl=True,
+     )
+ 
+     # Helpers: query scaling (for derive), copies, taps, residual adds
+@@ -339,7 +350,8 @@ def register_ops(
+         "norm_attnres",
+         "kern_copy_bf16",
+         ["in buffer<bf16>", "out buffer<bf16>", "i64"],
+-        [ceil_div(mul("tokens", H), 256), 1, 1],
++        [ceil_div(mul("tokens", H // 8), 256), 1, 1],
++        pdl=True,
+     )
+     single_op(
+         "tap_bf16",
+@@ -347,6 +359,8 @@ def register_ops(
+         "kern_tap_bf16",
+         ["in buffer<bf16>", "out buffer<bf16>", "i32", "i32", "i32", "i32"],
+         ["tokens", 1, 1],
++        block=288,
++        pdl=True,
+     )
+     single_op(
+         "add2_bf16",
+@@ -398,7 +412,8 @@ def register_ops(
+                             "f32",
+                         ],
+                         "grid": ["tokens", 1, 1],
+-                        "block": [256, 1, 1],
++                        "block": [288, 1, 1],
++                        "pdl": True,
+                         "args": [p(0), p(1), scr("cat"), p(6), i32(H), p(7)],
+                     },
+                     {
+@@ -439,7 +454,8 @@ def register_ops(
+                             "f32",
+                         ],
+                         "grid": ["tokens", 1, 1],
+-                        "block": [256, 1, 1],
++                        "block": [288, 1, 1],
++                        "pdl": True,
+                         "args": [p(0), p(1), scr("fg"), p(4), p(5), p(6), i32(H), p(7)],
+                     },
+                 ],
+diff --git a/scripts/moe_manifest.py b/scripts/moe_manifest.py
+index 4abed7e..589ff39 100644
+--- a/scripts/moe_manifest.py
++++ b/scripts/moe_manifest.py
+@@ -349,6 +349,11 @@ def _build_gemm_pack(
+     add_field(off["hw_info_sm_count"], 4, i32=int(sm_count))
+     add_field(off["scheduler_blocks_across_problem"], 8, i64=int(sm_count))
+ 
++    swizzle_map = {0: 0, 1: 32, 2: 64, 3: 128}
++    tc_d = abi["tma_calls"][4]
++    d_box = [int(x) for x in tc_d["box"]]
++    d_swizzle = swizzle_map[int(tc_d["swizzle"])]
++
+     # 5 initial TMA descriptors (dims/strides overwritten on device per expert,
+     # while format, box, swizzle, l2_promotion are preserved from these templates).
+     if is_nvfp4:
+@@ -412,8 +417,8 @@ def _build_gemm_pack(
+                 "dtype": "f32",
+                 "dims": [128, tile_n],
+                 "strides": [512],
+-                "box": [32, 32],
+-                "swizzle": 128,
++                "box": d_box,
++                "swizzle": d_swizzle,
+                 "l2_promotion": 128,
+             },
+         )
+@@ -599,11 +604,15 @@ def _register_gemm_op(
+             entry_launch["when"] = when
+         return entry_launch
+ 
+-    if max_tokens <= 32:
++    if max_tokens <= 128:
+         launches.append(gemm_launch("n32", None))
++    elif max_tokens <= 512 or "n128" not in variants:
++        launches.append(gemm_launch("n32", {"var": token_axis, "max": 128}))
++        launches.append(gemm_launch("n64", {"var": token_axis, "min": 129}))
+     else:
+-        launches.append(gemm_launch("n32", {"var": token_axis, "max": 32}))
+-        launches.append(gemm_launch("n64", {"var": token_axis, "min": 33}))
++        launches.append(gemm_launch("n32", {"var": token_axis, "max": 128}))
++        launches.append(gemm_launch("n64", {"var": token_axis, "min": 129, "max": 512}))
++        launches.append(gemm_launch("n128", {"var": token_axis, "min": 513}))
+ 
+     ops[op_name] = {
+         "params": params,
+diff --git a/source/attn_prologue.cu b/source/attn_prologue.cu
+index 6089562..f4f5ce4 100644
+--- a/source/attn_prologue.cu
++++ b/source/attn_prologue.cu
+@@ -230,12 +230,18 @@ __device__ __forceinline__ void run_qr_parts(
+   __shared__ __align__(16) bf16 proj[kRelDim][kColsPerWorker + 8];
+   __shared__ __align__(16) bf16 out_tile[kHeads][kColsPerWorker + 8];
+ 
+-  // Preload rel_proj [16, 256] slice (512 uint4s = 2 iterations for 256 threads).
++  // Preload reversed rel_proj [16, 256] slice so out_rel[row, h, col] = bias(dist = 1023 - col).
+   for (int i = t; i < kRelDim * (kColsPerWorker / 8); i += kPrologueThreads) {
+     const int k = i >> 5;           // / 32
+     const int c = (i & 31) << 3;    // * 8
+-    *reinterpret_cast<uint4*>(&proj[k][c]) =
+-        *reinterpret_cast<const uint4*>(rel_proj + k * kRelExtent + col0 + c);
++    const int src_col = (kRelExtent - 8) - (col0 + c);
++    uint4 v = *reinterpret_cast<const uint4*>(rel_proj + k * kRelExtent + src_col);
++    uint4 rev;
++    rev.x = (v.w >> 16) | (v.w << 16);
++    rev.y = (v.z >> 16) | (v.z << 16);
++    rev.z = (v.y >> 16) | (v.y << 16);
++    rev.w = (v.x >> 16) | (v.x << 16);
++    *reinterpret_cast<uint4*>(&proj[k][c]) = rev;
+   }
+ 
+   // Preload r_l2_scale [24, 16]: 48 threads (2 threads per head, 8 dims each).
+diff --git a/source/dspark_kernels.py b/source/dspark_kernels.py
+index 72c404b..a16ceff 100644
+--- a/source/dspark_kernels.py
++++ b/source/dspark_kernels.py
+@@ -250,7 +250,7 @@ def _dspark_ctx_store_paged_kernel(
+ 
+ 
+ @triton.jit
+-def _dspark_attn_ring_kernel(
++def _dspark_attn_ring_impl(
+     Q,
+     K,
+     V,
+@@ -258,6 +258,7 @@ def _dspark_attn_ring_kernel(
+     Lines,
+     Lengths,
+     Out,
++    Lse,
+     k_scale,
+     v_scale,
+     softmax_scale,
+@@ -266,19 +267,27 @@ def _dspark_attn_ring_kernel(
+     stride_v_t,
+     stride_out_t,
+     cache_seq_stride,
++    num_tokens,
++    num_splits,
+     H: tl.constexpr,
+     HKV: tl.constexpr,
+     D: tl.constexpr,
+     BLOCK_SIZE: tl.constexpr,
+     RING: tl.constexpr,
+     WINDOW: tl.constexpr,
++    MODE_PARTIAL: tl.constexpr,
+     BLOCK_M: tl.constexpr,
+     BLOCK_N: tl.constexpr,
+ ):
+     """Bidirectional block attention for local DSpark layers (0, 2) over FP8 ring + live BF16 block."""
+     G: tl.constexpr = H // HKV
+     LOG2E: tl.constexpr = 1.4426950408889634
+-    kv_head = tl.program_id(0)
++    if MODE_PARTIAL:
++        kv_head = tl.program_id(0) // num_splits
++        split = tl.program_id(0) % num_splits
++    else:
++        kv_head = tl.program_id(0)
++        split = 0
+     seq = tl.program_id(1)
+ 
+     seqlen_k = tl.load(Lengths + seq)
+@@ -301,62 +310,179 @@ def _dspark_attn_ring_kernel(
+     first_key = tl.maximum(0, seqlen_k - WINDOW) if WINDOW > 0 else 0
+     n_lo = first_key // BLOCK_N
+     n_hi = (seqlen_k + BLOCK_N - 1) // BLOCK_N
+-    num_iters = tl.maximum(n_hi - n_lo, 0)
++    n_total = tl.maximum(n_hi - n_lo, 0)
++
++    # Interior blocks [n_old_lo, n_old_hi) are 100% unmasked old FP8 ring keys (when line > 0).
++    n_old_lo = (first_key + BLOCK_N - 1) // BLOCK_N
++    n_old_hi = prefix // BLOCK_N
++    use_fast = (line > 0) & (n_old_lo < n_old_hi)
++    fast_lo = tl.where(use_fast, n_old_lo, n_hi)
++    fast_hi = tl.where(use_fast, n_old_hi, n_hi)
+ 
+     qk_scale = softmax_scale * LOG2E
++    qk_scale_old = softmax_scale * k_scale * LOG2E
+     m_i = tl.full([BLOCK_M], float("-inf"), tl.float32)
+     l_i = tl.zeros([BLOCK_M], tl.float32)
+     acc = tl.zeros([BLOCK_M, D], tl.float32)
+ 
+-    kv_width = HKV * D
+-    cache_base = tl.maximum(line, 0) * cache_seq_stride
++    kv_width: tl.constexpr = HKV * D
++    cache_base = tl.maximum(line, 0) * cache_seq_stride + kv_head * D
+     offs_n = tl.arange(0, BLOCK_N)
+ 
+-    for i in range(num_iters):
+-        keys = (n_lo + i) * BLOCK_N + offs_n
+-        in_window = (keys >= first_key) & (keys < seqlen_k)
+-        is_old = in_window & (keys < prefix) & (line > 0)
+-        is_live = in_window & (keys >= prefix)
+-
+-        ring_slots = (keys % RING).to(tl.int64)
+-        old_at = cache_base + ring_slots * (2 * kv_width) + kv_head * D
+-        old_k_fp8 = tl.load(Cache + old_at[None, :] + offs_d[:, None], mask=is_old[None, :], other=0.0)
+-        old_v_fp8 = tl.load(Cache + old_at[:, None] + kv_width + offs_d[None, :], mask=is_old[:, None], other=0.0)
+-        old_k = (old_k_fp8.to(tl.float32) * k_scale).to(tl.bfloat16)
+-        old_v = (old_v_fp8.to(tl.float32) * v_scale).to(tl.bfloat16)
+-
+-        live_tok = (seq * BLOCK_SIZE + tl.maximum(keys - prefix, 0)).to(tl.int64)
+-        live_k = tl.load(
+-            K + live_tok[None, :] * stride_k_t + kv_head * D + offs_d[:, None],
+-            mask=is_live[None, :],
+-            other=0.0,
+-        )
+-        live_v = tl.load(
+-            V + live_tok[:, None] * stride_v_t + kv_head * D + offs_d[None, :],
+-            mask=is_live[:, None],
+-            other=0.0,
+-        )
+-
+-        k = tl.where((keys < prefix)[None, :], old_k, live_k)
+-        v = tl.where((keys < prefix)[:, None], old_v, live_v)
+-
+-        s = tl.dot(q, k) * qk_scale
+-        visible = in_window & ((line > 0) | (keys >= prefix))
+-        s = tl.where(visible[None, :], s, float("-inf"))
++    # Fast interior loop: 100% old FP8 ring keys, coalesced along D, no masks, no live loads.
++    fast_cnt = tl.maximum(fast_hi - fast_lo, 0)
++    fast_rem = (split - ((fast_lo - n_lo) % num_splits) + num_splits) % num_splits
++    num_fast = tl.maximum(fast_cnt - fast_rem + num_splits - 1, 0) // num_splits
++    for i in range(num_fast):
++        n = fast_lo + fast_rem + i * num_splits
++        base_slot = ((n * BLOCK_N) % RING).to(tl.int64)
++        old_at = cache_base + (base_slot + offs_n.to(tl.int64)) * (2 * kv_width)
++        k_fp8 = tl.load(Cache + old_at[:, None] + offs_d[None, :])
++        s = tl.dot(q, tl.trans(k_fp8.to(tl.bfloat16))) * qk_scale_old
+         m_new = tl.maximum(m_i, tl.max(s, 1))
+         m_safe = tl.where(m_new == float("-inf"), 0.0, m_new)
+         alpha = tl.exp2(m_i - m_safe)
+         p = tl.exp2(s - m_safe[:, None])
+         l_i = l_i * alpha + tl.sum(p, 1)
+-        acc = acc * alpha[:, None] + tl.dot(p.to(tl.bfloat16), v)
++        v_fp8 = tl.load(Cache + old_at[:, None] + kv_width + offs_d[None, :])
++        acc = acc * alpha[:, None] + tl.dot(p.to(tl.bfloat16), v_fp8.to(tl.bfloat16))
+         m_i = m_new
+ 
++    acc = acc * v_scale
++
++    # Boundary tiles: leading partial window tile [n_lo, fast_lo) and trailing live tiles [fast_hi, n_hi).
++    total_iters = tl.maximum(n_total - split + num_splits - 1, 0) // num_splits
++    for i in range(total_iters):
++        n = n_lo + split + i * num_splits
++        if (n < fast_lo) | (n >= fast_hi):
++            keys = n * BLOCK_N + offs_n
++            in_window = (keys >= first_key) & (keys < seqlen_k)
++            is_old = in_window & (keys < prefix) & (line > 0)
++            is_live = in_window & (keys >= prefix)
++
++            ring_slots = (keys % RING).to(tl.int64)
++            old_at = cache_base + ring_slots * (2 * kv_width)
++            old_k_fp8 = tl.load(Cache + old_at[:, None] + offs_d[None, :], mask=is_old[:, None], other=0.0)
++            old_v_fp8 = tl.load(Cache + old_at[:, None] + kv_width + offs_d[None, :], mask=is_old[:, None], other=0.0)
++            old_k = (old_k_fp8.to(tl.float32) * k_scale).to(tl.bfloat16)
++            old_v = (old_v_fp8.to(tl.float32) * v_scale).to(tl.bfloat16)
++
++            live_tok = (seq * BLOCK_SIZE + tl.maximum(keys - prefix, 0)).to(tl.int64)
++            live_k = tl.load(
++                K + live_tok[:, None] * stride_k_t + kv_head * D + offs_d[None, :],
++                mask=is_live[:, None],
++                other=0.0,
++            )
++            live_v = tl.load(
++                V + live_tok[:, None] * stride_v_t + kv_head * D + offs_d[None, :],
++                mask=is_live[:, None],
++                other=0.0,
++            )
++
++            k = tl.where((keys < prefix)[:, None], old_k, live_k)
++            v = tl.where((keys < prefix)[:, None], old_v, live_v)
++
++            s = tl.dot(q, tl.trans(k)) * qk_scale
++            visible = in_window & ((line > 0) | (keys >= prefix))
++            s = tl.where(visible[None, :], s, float("-inf"))
++            m_new = tl.maximum(m_i, tl.max(s, 1))
++            m_safe = tl.where(m_new == float("-inf"), 0.0, m_new)
++            alpha = tl.exp2(m_i - m_safe)
++            p = tl.exp2(s - m_safe[:, None])
++            l_i = l_i * alpha + tl.sum(p, 1)
++            acc = acc * alpha[:, None] + tl.dot(p.to(tl.bfloat16), v)
++            m_i = m_new
++
++    if MODE_PARTIAL:
++        tl.extra.cuda.gdc_launch_dependents()
++
+     empty = l_i == 0.0
+     o = tl.where(seqlen_k > 0, acc / tl.where(empty, 1.0, l_i)[:, None], 0.0)
+-    tl.store(
+-        Out + token[:, None] * stride_out_t + head[:, None] * D + offs_d[None, :],
+-        o.to(Out.dtype.element_ty),
+-        mask=(tok < BLOCK_SIZE)[:, None],
++    row_store = tok < BLOCK_SIZE
++    if MODE_PARTIAL:
++        lse2 = tl.where(empty | (seqlen_k <= 0), float("-inf"), m_i + tl.log2(tl.where(empty, 1.0, l_i)))
++        part = (split.to(tl.int64) * num_tokens + token) * H + head
++        part_mask = row_store & (token < num_tokens)
++        tl.store(Lse + part, lse2, mask=part_mask)
++        tl.store(Out + part[:, None] * D + offs_d[None, :], o, mask=part_mask[:, None])
++    else:
++        tl.store(
++            Out + token[:, None] * stride_out_t + head[:, None] * D + offs_d[None, :],
++            o.to(Out.dtype.element_ty),
++            mask=row_store[:, None],
++        )
++
++
++@triton.jit
++def _dspark_attn_ring_kernel(
++    Q,
++    K,
++    V,
++    Cache,
++    Lines,
++    Lengths,
++    Out,
++    k_scale,
++    v_scale,
++    softmax_scale,
++    stride_q_t,
++    stride_k_t,
++    stride_v_t,
++    stride_out_t,
++    cache_seq_stride,
++    H: tl.constexpr,
++    HKV: tl.constexpr,
++    D: tl.constexpr,
++    BLOCK_SIZE: tl.constexpr,
++    RING: tl.constexpr,
++    WINDOW: tl.constexpr,
++    BLOCK_M: tl.constexpr,
++    BLOCK_N: tl.constexpr,
++):
++    _dspark_attn_ring_impl(
++        Q, K, V, Cache, Lines, Lengths, Out, Out,
++        k_scale, v_scale, softmax_scale,
++        stride_q_t, stride_k_t, stride_v_t, stride_out_t, cache_seq_stride,
++        0, 1,
++        H, HKV, D, BLOCK_SIZE, RING, WINDOW, 0, BLOCK_M, BLOCK_N,
++    )
++
++
++@triton.jit
++def _dspark_attn_ring_partial_kernel(
++    Q,
++    K,
++    V,
++    Cache,
++    Lines,
++    Lengths,
++    Out,
++    Lse,
++    k_scale,
++    v_scale,
++    softmax_scale,
++    stride_q_t,
++    stride_k_t,
++    stride_v_t,
++    stride_out_t,
++    cache_seq_stride,
++    num_tokens,
++    num_splits,
++    H: tl.constexpr,
++    HKV: tl.constexpr,
++    D: tl.constexpr,
++    BLOCK_SIZE: tl.constexpr,
++    RING: tl.constexpr,
++    WINDOW: tl.constexpr,
++    BLOCK_M: tl.constexpr,
++    BLOCK_N: tl.constexpr,
++):
++    _dspark_attn_ring_impl(
++        Q, K, V, Cache, Lines, Lengths, Out, Lse,
++        k_scale, v_scale, softmax_scale,
++        stride_q_t, stride_k_t, stride_v_t, stride_out_t, cache_seq_stride,
++        num_tokens, num_splits,
++        H, HKV, D, BLOCK_SIZE, RING, WINDOW, 1, BLOCK_M, BLOCK_N,
+     )
+ 
+ 
+@@ -417,35 +543,60 @@ def _dspark_attn_paged_kernel(
+         other=0.0,
+     )
+ 
++    # BLOCK_N == PAGE: 1 scalar BlockTable load per tile, 100% contiguous [PAGE, D] FP8 loads.
+     n_hi = (seqlen_k + BLOCK_N - 1) // BLOCK_N
++    n_full_past = prefix // BLOCK_N
+     num_iters = tl.maximum(n_hi - split + num_splits - 1, 0) // num_splits
++    num_fast = tl.maximum(n_full_past - split + num_splits - 1, 0) // num_splits
+ 
+     qk_scale = softmax_scale * LOG2E
++    qk_scale_old = softmax_scale * k_scale * LOG2E
+     m_i = tl.full([BLOCK_M], float("-inf"), tl.float32)
+     l_i = tl.zeros([BLOCK_M], tl.float32)
+     acc = tl.zeros([BLOCK_M, D], tl.float32)
+ 
+     bt = BlockTable + seq.to(tl.int64) * stride_bt
++    kv_head_base = kv_layer_offset + kv_head.to(tl.int64) * kv_head_stride
+     offs_n = tl.arange(0, BLOCK_N)
++    slot_offs = offs_n.to(tl.int64)[:, None] * kv_slot_stride + offs_d[None, :]
+ 
+-    for i in range(num_iters):
++    # Fast loop over all full past pages (keys < prefix): unmasked contiguous 64x128 FP8 loads.
++    for i in range(num_fast):
++        n = split + i * num_splits
++        page = tl.load(bt + n).to(tl.int64)
++        base_k = kv_head_base + page * kv_page_stride
++        k_fp8 = tl.load(Cache + base_k + slot_offs)
++        s = tl.dot(q, tl.trans(k_fp8.to(tl.bfloat16))) * qk_scale_old
++        m_new = tl.maximum(m_i, tl.max(s, 1))
++        m_safe = tl.where(m_new == float("-inf"), 0.0, m_new)
++        alpha = tl.exp2(m_i - m_safe)
++        p = tl.exp2(s - m_safe[:, None])
++        l_i = l_i * alpha + tl.sum(p, 1)
++        v_fp8 = tl.load(Cache + base_k + kv_v_offset + slot_offs)
++        acc = acc * alpha[:, None] + tl.dot(p.to(tl.bfloat16), v_fp8.to(tl.bfloat16))
++        m_i = m_new
++
++    acc = acc * v_scale
++
++    # Tail loop (at most 1-2 pages across all splits): mixed past FP8 + live BF16 block.
++    for i in range(num_fast, num_iters):
+         n = split + i * num_splits
+         keys = n * BLOCK_N + offs_n
+         in_range = keys < seqlen_k
+         is_old = in_range & (keys < prefix)
+         is_live = in_range & (keys >= prefix)
+ 
+-        page = tl.load(bt + keys // PAGE, mask=is_old, other=0).to(tl.int64)
+-        old_at = kv_layer_offset + page * kv_page_stride + (keys % PAGE).to(tl.int64) * kv_slot_stride + kv_head * kv_head_stride
+-        old_k_fp8 = tl.load(Cache + old_at[None, :] + offs_d[:, None], mask=is_old[None, :], other=0.0)
+-        old_v_fp8 = tl.load(Cache + old_at[:, None] + kv_v_offset + offs_d[None, :], mask=is_old[:, None], other=0.0)
++        page = tl.load(bt + n, mask=(n * BLOCK_N < prefix), other=0).to(tl.int64)
++        base_k = kv_head_base + page * kv_page_stride
++        old_k_fp8 = tl.load(Cache + base_k + slot_offs, mask=is_old[:, None], other=0.0)
++        old_v_fp8 = tl.load(Cache + base_k + kv_v_offset + slot_offs, mask=is_old[:, None], other=0.0)
+         old_k = (old_k_fp8.to(tl.float32) * k_scale).to(tl.bfloat16)
+         old_v = (old_v_fp8.to(tl.float32) * v_scale).to(tl.bfloat16)
+ 
+         live_tok = (seq * BLOCK_SIZE + tl.maximum(keys - prefix, 0)).to(tl.int64)
+         live_k = tl.load(
+-            K + live_tok[None, :] * stride_k_t + kv_head * D + offs_d[:, None],
+-            mask=is_live[None, :],
++            K + live_tok[:, None] * stride_k_t + kv_head * D + offs_d[None, :],
++            mask=is_live[:, None],
+             other=0.0,
+         )
+         live_v = tl.load(
+@@ -454,10 +605,10 @@ def _dspark_attn_paged_kernel(
+             other=0.0,
+         )
+ 
+-        k = tl.where((keys < prefix)[None, :], old_k, live_k)
++        k = tl.where((keys < prefix)[:, None], old_k, live_k)
+         v = tl.where((keys < prefix)[:, None], old_v, live_v)
+ 
+-        s = tl.dot(q, k) * qk_scale
++        s = tl.dot(q, tl.trans(k)) * qk_scale
+         s = tl.where(in_range[None, :], s, float("-inf"))
+         m_new = tl.maximum(m_i, tl.max(s, 1))
+         m_safe = tl.where(m_new == float("-inf"), 0.0, m_new)
+@@ -467,6 +618,9 @@ def _dspark_attn_paged_kernel(
+         acc = acc * alpha[:, None] + tl.dot(p.to(tl.bfloat16), v)
+         m_i = m_new
+ 
++    if MODE_PARTIAL:
++        tl.extra.cuda.gdc_launch_dependents()
++
+     empty = l_i == 0.0
+     o = tl.where(seqlen_k > 0, acc / tl.where(empty, 1.0, l_i)[:, None], 0.0)
+     lse2 = tl.where(empty | (seqlen_k <= 0), float("-inf"), m_i + tl.log2(tl.where(empty, 1.0, l_i)))
+@@ -503,6 +657,7 @@ def _dspark_attn_combine_kernel(
+     row_ok = row < num_tokens
+     row_safe = tl.where(row_ok, row, 0)
+     y_ptrs = Y + row_safe * (H * D) + head * D + offs_d
++    tl.extra.cuda.gdc_wait()
+     splits = tl.arange(0, BLOCK_S)
+     part = (splits * num_tokens + row_safe) * H + head
+     lse_s = tl.load(LsePart + part, mask=(splits < NUM_SPLITS) & row_ok, other=float("-inf"))
+diff --git a/source/loop_controller.cu b/source/loop_controller.cu
+index 4cf66e0..5684516 100644
+--- a/source/loop_controller.cu
++++ b/source/loop_controller.cu
+@@ -2,6 +2,8 @@
+ // SM120 Rank-64 Gated Loop Controller helpers for Inkling-2-Mini.
+ // Compiled with --fmad=false AND explicit __fsub_rn / __fmul_rn / __fadd_rn
+ // to strictly prevent FP32 FMA contraction during gated merge.
++// Optimized: single-pass vectorized 128-bit float4/uint4 loads cached in registers
++// (D=2304, 288 threads) and SM120 PDL.
+ 
+ #include <cuda_bf16.h>
+ #include <math.h>
+@@ -20,7 +22,7 @@ __device__ __forceinline__ float rsqrt_approx_f32(float x) {
+ __device__ __forceinline__ float warp_reduce_sum(float val) {
+ #pragma unroll
+   for (int offset = 16; offset > 0; offset >>= 1) {
+-    val += __shfl_xor_sync(0xffffffffu, val, offset);
++    val = __fadd_rn(val, __shfl_xor_sync(0xffffffffu, val, offset));
+   }
+   return val;
+ }
+@@ -60,12 +62,35 @@ __device__ __forceinline__ void block_reduce_sum_vec(float vals[K], float out[K]
+   }
+ }
+ 
++__device__ __forceinline__ void load8_f32(const float* p, float (&v)[8]) {
++  const float4* p4 = reinterpret_cast<const float4*>(p);
++  float4 a = p4[0];
++  float4 b = p4[1];
++  v[0] = a.x; v[1] = a.y; v[2] = a.z; v[3] = a.w;
++  v[4] = b.x; v[5] = b.y; v[6] = b.z; v[7] = b.w;
++}
++
++__device__ __forceinline__ void load8_bf16(const __nv_bfloat16* p, float (&v)[8]) {
++  uint4 raw = *reinterpret_cast<const uint4*>(p);
++  const __nv_bfloat16* h = reinterpret_cast<const __nv_bfloat16*>(&raw);
++#pragma unroll
++  for (int i = 0; i < 8; ++i) v[i] = __bfloat162float(h[i]);
++}
++
++__device__ __forceinline__ void store8_bf16(__nv_bfloat16* p, const float (&v)[8]) {
++  uint4 raw;
++  __nv_bfloat16* h = reinterpret_cast<__nv_bfloat16*>(&raw);
++#pragma unroll
++  for (int i = 0; i < 8; ++i) h[i] = __float2bfloat16_rn(v[i]);
++  *reinterpret_cast<uint4*>(p) = raw;
++}
++
+ }  // namespace
+ 
+ // Weightless RMSNorm on FP32 dest (`in_f32`) and FP32 msg (`msg_f32`), rounded
+ // to BF16 and concatenated into `cat_bf16 [T, 2 * D]`.
+-// Grid: [T, 1, 1], Block: [256, 1, 1]
+-extern "C" __global__ void kern_ctrl_rms_concat_f32_bf16(
++// Grid: [T, 1, 1], Block: [288, 1, 1]
++extern "C" __global__ void __launch_bounds__(288) kern_ctrl_rms_concat_f32_bf16(
+     const float* __restrict__ in_f32,
+     const float* __restrict__ msg_f32,
+     __nv_bfloat16* __restrict__ cat_bf16,
+@@ -79,6 +104,44 @@ extern "C" __global__ void kern_ctrl_rms_concat_f32_bf16(
+   const float* msg_row = msg_f32 + static_cast<long long>(t) * D;
+   __nv_bfloat16* cat_row = cat_bf16 + static_cast<long long>(t) * (2 * D);
+ 
++#if (__CUDA_ARCH__ >= 900)
++  asm volatile("griddepcontrol.wait;" ::: "memory");
++#endif
++
++  if (D == 2304 && blockDim.x == 288) {
++    const int col = threadIdx.x * 8;
++    float av[8], bv[8];
++    load8_f32(in_row + col, av);
++    load8_f32(msg_row + col, bv);
++
++    float sum_sq[2] = {0.0f, 0.0f};
++#pragma unroll
++    for (int j = 0; j < 8; ++j) {
++      sum_sq[0] = __fadd_rn(sum_sq[0], __fmul_rn(av[j], av[j]));
++      sum_sq[1] = __fadd_rn(sum_sq[1], __fmul_rn(bv[j], bv[j]));
++    }
++
++    float red[2];
++    block_reduce_sum_vec<2>(sum_sq, red);
++    constexpr float inv_d = 1.0f / 2304.0f;
++    const float rstd_in = rsqrt_approx_f32(__fadd_rn(__fmul_rn(red[0], inv_d), eps));
++    const float rstd_msg = rsqrt_approx_f32(__fadd_rn(__fmul_rn(red[1], inv_d), eps));
++
++    float ca[8], cb[8];
++#pragma unroll
++    for (int j = 0; j < 8; ++j) {
++      ca[j] = __fmul_rn(av[j], rstd_in);
++      cb[j] = __fmul_rn(bv[j], rstd_msg);
++    }
++    store8_bf16(cat_row + col, ca);
++    store8_bf16(cat_row + 2304 + col, cb);
++#if (__CUDA_ARCH__ >= 900)
++    __syncthreads();
++    asm volatile("griddepcontrol.launch_dependents;" ::: "memory");
++#endif
++    return;
++  }
++
+   float sum_sq[2] = {0.0f, 0.0f};
+   for (int d = threadIdx.x; d < D; d += blockDim.x) {
+     float a = in_row[d];
+@@ -101,8 +164,8 @@ extern "C" __global__ void kern_ctrl_rms_concat_f32_bf16(
+ 
+ // Strict no-FMA FP32 gated merge + fused weighted sublayer RMSNorm -> BF16.
+ // fg_f32 is [T, 2 * D] with forget_pre in [0..D) and gain_pre in [D..2*D).
+-// Grid: [T, 1, 1], Block: [256, 1, 1]
+-extern "C" __global__ void kern_ctrl_merge_rmsnorm_f32_bf16(
++// Grid: [T, 1, 1], Block: [288, 1, 1]
++extern "C" __global__ void __launch_bounds__(288) kern_ctrl_merge_rmsnorm_f32_bf16(
+     const float* __restrict__ in_f32,
+     const float* __restrict__ msg_f32,
+     const float* __restrict__ fg_f32,
+@@ -119,6 +182,50 @@ extern "C" __global__ void kern_ctrl_merge_rmsnorm_f32_bf16(
+   const float* fg_row = fg_f32 + static_cast<long long>(t) * (2 * D);
+   __nv_bfloat16* out_row = out_bf16 + static_cast<long long>(t) * D;
+ 
++  if (D == 2304 && blockDim.x == 288) {
++    const int col = threadIdx.x * 8;
++    float nw[8];
++    load8_bf16(norm_w + col, nw);
++#if (__CUDA_ARCH__ >= 900)
++    asm volatile("griddepcontrol.wait;" ::: "memory");
++#endif
++    float iv[8], mv[8], fv[8], gv[8];
++    load8_f32(in_row + col, iv);
++    load8_f32(msg_row + col, mv);
++    load8_f32(fg_row + col, fv);
++    load8_f32(fg_row + 2304 + col, gv);
++
++    float merged[8];
++    float sum_sq[1] = {0.0f};
++#pragma unroll
++    for (int j = 0; j < 8; ++j) {
++      float wf = tanhf(fv[j]);
++      float wg = tanhf(gv[j]);
++      float keep = __fmul_rn(__fsub_rn(1.0f, wf), iv[j]);
++      float gain = __fmul_rn(wg, mv[j]);
++      float m = __fadd_rn(keep, gain);
++      merged[j] = m;
++      sum_sq[0] = __fadd_rn(sum_sq[0], __fmul_rn(m, m));
++    }
++
++    float red[1];
++    block_reduce_sum_vec<1>(sum_sq, red);
++    constexpr float inv_d = 1.0f / 2304.0f;
++    const float rstd = rsqrt_approx_f32(__fadd_rn(__fmul_rn(red[0], inv_d), eps));
++
++    float out_v[8];
++#pragma unroll
++    for (int j = 0; j < 8; ++j) {
++      out_v[j] = __fmul_rn(__fmul_rn(merged[j], rstd), nw[j]);
++    }
++    store8_bf16(out_row + col, out_v);
++#if (__CUDA_ARCH__ >= 900)
++    __syncthreads();
++    asm volatile("griddepcontrol.launch_dependents;" ::: "memory");
++#endif
++    return;
++  }
++
+   constexpr int kRegCap = 16;
+   float reg_merged[kRegCap];
+   float sum_sq[1] = {0.0f};
+diff --git a/source/moe_nvfp4_sm120.cu b/source/moe_nvfp4_sm120.cu
+index 0733a48..44a14c5 100644
+--- a/source/moe_nvfp4_sm120.cu
++++ b/source/moe_nvfp4_sm120.cu
+@@ -147,6 +147,7 @@ struct Nvfp4Traits {
+ 
+ struct Nvfp4KernelN32 : public Nvfp4Traits<32>::BaseKernel {};
+ struct Nvfp4KernelN64 : public Nvfp4Traits<64>::BaseKernel {};
++struct Nvfp4KernelN128 : public Nvfp4Traits<128>::BaseKernel {};
+ 
+ using TraitsRef = Nvfp4Traits<64>;
+ using ProblemShape = typename TraitsRef::ProblemShape;
+@@ -167,9 +168,19 @@ static_assert(
+ static_assert(
+     std::is_same_v<typename Nvfp4Traits<32>::BaseKernel::CollectiveMainloop::InternalLayoutSFB,
+                    LayoutSFB>);
++static_assert(std::is_same_v<typename Nvfp4Traits<128>::BaseKernel::InternalStrideA, StrideA>);
++static_assert(std::is_same_v<typename Nvfp4Traits<128>::BaseKernel::InternalStrideB, StrideB>);
++static_assert(std::is_same_v<typename Nvfp4Traits<128>::BaseKernel::InternalStrideD, StrideD>);
++static_assert(
++    std::is_same_v<typename Nvfp4Traits<128>::BaseKernel::CollectiveMainloop::InternalLayoutSFA,
++                   LayoutSFA>);
++static_assert(
++    std::is_same_v<typename Nvfp4Traits<128>::BaseKernel::CollectiveMainloop::InternalLayoutSFB,
++                   LayoutSFB>);
+ static_assert(TraitsRef::BaseKernel::CollectiveMainloop::TiledMma::SFVecSize == 16);
+ static_assert(Nvfp4KernelN32::SharedStorageSize <= 101376, "N32 exceeds SM120 99KiB SMEM");
+ static_assert(Nvfp4KernelN64::SharedStorageSize <= 101376, "N64 exceeds SM120 99KiB SMEM");
++static_assert(Nvfp4KernelN128::SharedStorageSize <= 101376, "N128 exceeds SM120 99KiB SMEM");
+ 
+ }  // namespace moe_nvfp4
+ 
+@@ -265,6 +276,8 @@ template __global__ void cutlass::device_kernel<moe_nvfp4::Nvfp4KernelN32>(
+     CUTLASS_GRID_CONSTANT typename moe_nvfp4::Nvfp4KernelN32::Params const);
+ template __global__ void cutlass::device_kernel<moe_nvfp4::Nvfp4KernelN64>(
+     CUTLASS_GRID_CONSTANT typename moe_nvfp4::Nvfp4KernelN64::Params const);
++template __global__ void cutlass::device_kernel<moe_nvfp4::Nvfp4KernelN128>(
++    CUTLASS_GRID_CONSTANT typename moe_nvfp4::Nvfp4KernelN128::Params const);
+ 
+ #else  // MOE_METADATA_PROBE
+ 
+@@ -433,6 +446,8 @@ int main(int argc, char** argv) {
+   emit_variant<moe_nvfp4::Nvfp4KernelN32>("n32", 32, sm_count);
+   printf(",\n");
+   emit_variant<moe_nvfp4::Nvfp4KernelN64>("n64", 64, sm_count);
++  printf(",\n");
++  emit_variant<moe_nvfp4::Nvfp4KernelN128>("n128", 128, sm_count);
+   printf("\n}\n");
+   return 0;
+ }
+diff --git a/source/norm_attnres.cu b/source/norm_attnres.cu
+index db8b289..3245927 100644
+--- a/source/norm_attnres.cu
++++ b/source/norm_attnres.cu
+@@ -1,6 +1,8 @@
+ // SPDX-License-Identifier: Apache-2.0
+ // SM120 normalization, Block Attention Residuals (attn_res), Cross-Pass AttnRes,
+ // and residual/query-scaling helpers for Inkling-2-Mini.
++// Optimized: single-pass vectorized 128-bit loads cached in registers (D=2304, 288 threads),
++// templated NUM_Q, single fused block reduction across sources, and SM120 PDL.
+ 
+ #include <cuda_bf16.h>
+ #include <math.h>
+@@ -9,6 +11,7 @@
+ namespace {
+ 
+ constexpr int kMaxSources = 16;
++constexpr int kMaxFastSources = 6;
+ constexpr int kMaxQueries = 8;
+ constexpr int kMaxWarps = 32;
+ 
+@@ -68,8 +71,237 @@ __device__ __forceinline__ float block_reduce_sum_scalar(float val) {
+   return out[0];
+ }
+ 
++__device__ __forceinline__ void load8_bf16(const __nv_bfloat16* p, float (&v)[8]) {
++  uint4 raw = *reinterpret_cast<const uint4*>(p);
++  const __nv_bfloat16* h = reinterpret_cast<const __nv_bfloat16*>(&raw);
++#pragma unroll
++  for (int i = 0; i < 8; ++i) v[i] = __bfloat162float(h[i]);
++}
++
++__device__ __forceinline__ void store8_bf16(__nv_bfloat16* p, const float (&v)[8]) {
++  uint4 raw;
++  __nv_bfloat16* h = reinterpret_cast<__nv_bfloat16*>(&raw);
++#pragma unroll
++  for (int i = 0; i < 8; ++i) h[i] = __float2bfloat16_rn(v[i]);
++  *reinterpret_cast<uint4*>(p) = raw;
++}
++
++__device__ __forceinline__ void load8_f32(const float* p, float (&v)[8]) {
++  const float4* p4 = reinterpret_cast<const float4*>(p);
++  float4 a = p4[0];
++  float4 b = p4[1];
++  v[0] = a.x; v[1] = a.y; v[2] = a.z; v[3] = a.w;
++  v[4] = b.x; v[5] = b.y; v[6] = b.z; v[7] = b.w;
++}
++
++__device__ __forceinline__ void store8_f32(float* p, const float (&v)[8]) {
++  float4* p4 = reinterpret_cast<float4*>(p);
++  p4[0] = make_float4(v[0], v[1], v[2], v[3]);
++  p4[1] = make_float4(v[4], v[5], v[6], v[7]);
++}
++
++// Fast single-pass register-cached path for D == 2304, blockDim.x == 288, n_sources <= 6.
++template <bool HAS_ADDEND, bool WRITE_NORMED, int NUM_Q>
++__device__ void attn_res_fast2304(
++    const __nv_bfloat16* __restrict__ stack,
++    const __nv_bfloat16* __restrict__ partial,
++    const __nv_bfloat16* __restrict__ addend,
++    const float* __restrict__ queries,
++    const __nv_bfloat16* __restrict__ norm_w,
++    float* __restrict__ out_mix,
++    __nv_bfloat16* __restrict__ out_normed,
++    long long stack_stride,
++    long long out_q_stride,
++    int T,
++    int n_stack,
++    int n_sources,
++    float eps,
++    float norm_eps) {
++  const int t = blockIdx.x;
++  if (t >= T) return;
++
++  const int tid = threadIdx.x;
++  const int col = tid * 8;
++  const long long row_off = static_cast<long long>(t) * 2304;
++  constexpr float inv_d = 1.0f / 2304.0f;
++
++  // Preload static query weights and norm weights before waiting on dependent producer.
++  float qv[NUM_Q][8];
++#pragma unroll
++  for (int q = 0; q < NUM_Q; ++q) {
++    load8_f32(queries + static_cast<long long>(q) * 2304 + col, qv[q]);
++  }
++  float nw[WRITE_NORMED ? NUM_Q : 1][8];
++  if constexpr (WRITE_NORMED) {
++#pragma unroll
++    for (int q = 0; q < NUM_Q; ++q) {
++      load8_bf16(norm_w + static_cast<long long>(q) * 2304 + col, nw[q]);
++    }
++  }
++
++#if (__CUDA_ARCH__ >= 900)
++  asm volatile("griddepcontrol.wait;" ::: "memory");
++#endif
++
++  // Load all sources ONCE into registers and compute partial sq-norms & query dots.
++  float sx[kMaxFastSources][8];
++  float local_sq[kMaxFastSources];
++  float local_dot[kMaxFastSources][NUM_Q];
++
++  for (int n = 0; n < n_sources; ++n) {
++    const __nv_bfloat16* src_n = (n < n_stack)
++                                     ? (stack + static_cast<long long>(n) * stack_stride + row_off + col)
++                                     : (partial + row_off + col);
++    load8_bf16(src_n, sx[n]);
++    if constexpr (HAS_ADDEND) {
++      if (n == n_sources - 1) {
++        float av[8];
++        load8_bf16(addend + row_off + col, av);
++#pragma unroll
++        for (int j = 0; j < 8; ++j) {
++          sx[n][j] = __fadd_rn(sx[n][j], av[j]);
++        }
++      }
++    }
++    float sq = 0.0f;
++    float dt[NUM_Q];
++#pragma unroll
++    for (int q = 0; q < NUM_Q; ++q) dt[q] = 0.0f;
++#pragma unroll
++    for (int j = 0; j < 8; ++j) {
++      float x = sx[n][j];
++      sq += x * x;
++#pragma unroll
++      for (int q = 0; q < NUM_Q; ++q) {
++        dt[q] += qv[q][j] * x;
++      }
++    }
++    local_sq[n] = sq;
++#pragma unroll
++    for (int q = 0; q < NUM_Q; ++q) local_dot[n][q] = dt[q];
++  }
++
++  // Single fused warp+block reduction across all n_sources * (1 + NUM_Q) scalars.
++  __shared__ float s_warp[10][kMaxFastSources * (1 + NUM_Q)];
++  __shared__ float s_weights[NUM_Q][kMaxFastSources];
++  __shared__ float s_out_rstd[NUM_Q];
++
++  const int lane = tid & 31;
++  const int warp = tid >> 5;
++  constexpr int kNumWarps = 9;
++  const int total_k = n_sources * (1 + NUM_Q);
++
++  for (int n = 0; n < n_sources; ++n) {
++    float v0 = warp_reduce_sum(local_sq[n]);
++    if (lane == 0) s_warp[warp][n * (1 + NUM_Q)] = v0;
++#pragma unroll
++    for (int q = 0; q < NUM_Q; ++q) {
++      float vq = warp_reduce_sum(local_dot[n][q]);
++      if (lane == 0) s_warp[warp][n * (1 + NUM_Q) + 1 + q] = vq;
++    }
++  }
++  __syncthreads();
++
++  if (warp == 0) {
++    for (int k = 0; k < total_k; ++k) {
++      float v = (lane < kNumWarps) ? s_warp[lane][k] : 0.0f;
++      v = warp_reduce_sum(v);
++      if (lane == 0) s_warp[0][k] = v;
++    }
++    if (lane == 0) {
++      float inv_rms[kMaxFastSources];
++      float logits[NUM_Q][kMaxFastSources];
++      for (int n = 0; n < n_sources; ++n) {
++        float rstd = rsqrt_approx_f32(s_warp[0][n * (1 + NUM_Q)] * inv_d + eps);
++        inv_rms[n] = rstd;
++#pragma unroll
++        for (int q = 0; q < NUM_Q; ++q) {
++          logits[q][n] = s_warp[0][n * (1 + NUM_Q) + 1 + q] * rstd;
++        }
++      }
++#pragma unroll
++      for (int q = 0; q < NUM_Q; ++q) {
++        float max_l = logits[q][0];
++        for (int n = 1; n < n_sources; ++n) max_l = fmaxf(max_l, logits[q][n]);
++        float sum_e = 0.0f;
++        float exps[kMaxFastSources];
++        for (int n = 0; n < n_sources; ++n) {
++          float e = expf(logits[q][n] - max_l);
++          exps[n] = e;
++          sum_e += e;
++        }
++        float inv_sum = 1.0f / sum_e;
++        for (int n = 0; n < n_sources; ++n) {
++          s_weights[q][n] = exps[n] * inv_sum * inv_rms[n];
++        }
++      }
++    }
++  }
++  __syncthreads();
++
++  // Compute weighted mix purely in registers — zero additional global reads!
++  float mix[NUM_Q][8];
++#pragma unroll
++  for (int q = 0; q < NUM_Q; ++q) {
++#pragma unroll
++    for (int j = 0; j < 8; ++j) mix[q][j] = 0.0f;
++  }
++  for (int n = 0; n < n_sources; ++n) {
++#pragma unroll
++    for (int q = 0; q < NUM_Q; ++q) {
++      float w = s_weights[q][n];
++#pragma unroll
++      for (int j = 0; j < 8; ++j) {
++        mix[q][j] += w * sx[n][j];
++      }
++    }
++  }
++
++  if constexpr (!WRITE_NORMED) {
++#pragma unroll
++    for (int q = 0; q < NUM_Q; ++q) {
++      store8_f32(out_mix + static_cast<long long>(q) * out_q_stride + row_off + col, mix[q]);
++    }
++  } else {
++    float sum_sq[NUM_Q];
++#pragma unroll
++    for (int q = 0; q < NUM_Q; ++q) {
++      float sq = 0.0f;
++#pragma unroll
++      for (int j = 0; j < 8; ++j) sq += mix[q][j] * mix[q][j];
++      sum_sq[q] = warp_reduce_sum(sq);
++      if (lane == 0) s_warp[warp][q] = sum_sq[q];
++    }
++    __syncthreads();
++    if (warp == 0) {
++#pragma unroll
++      for (int q = 0; q < NUM_Q; ++q) {
++        float v = (lane < kNumWarps) ? s_warp[lane][q] : 0.0f;
++        v = warp_reduce_sum(v);
++        if (lane == 0) s_out_rstd[q] = rsqrt_approx_f32(v * inv_d + norm_eps);
++      }
++    }
++    __syncthreads();
++#pragma unroll
++    for (int q = 0; q < NUM_Q; ++q) {
++      float rstd = s_out_rstd[q];
++      float y[8];
++#pragma unroll
++      for (int j = 0; j < 8; ++j) {
++        y[j] = mix[q][j] * rstd * nw[q][j];
++      }
++      store8_bf16(out_normed + static_cast<long long>(q) * out_q_stride + row_off + col, y);
++    }
++  }
++
++#if (__CUDA_ARCH__ >= 900)
++  __syncthreads();
++  asm volatile("griddepcontrol.launch_dependents;" ::: "memory");
++#endif
++}
++
+ template <bool HAS_ADDEND, bool WRITE_NORMED>
+-__device__ void attn_res_core(
++__device__ void attn_res_generic(
+     const __nv_bfloat16* __restrict__ stack,
+     const __nv_bfloat16* __restrict__ partial,
+     const __nv_bfloat16* __restrict__ addend,
+@@ -94,6 +326,31 @@ __device__ void attn_res_core(
+     __trap();
+   }
+ 
++  if (D == 2304 && blockDim.x == 288 && n_sources <= kMaxFastSources) {
++    if (num_q == 1) {
++      attn_res_fast2304<HAS_ADDEND, WRITE_NORMED, 1>(
++          stack, partial, addend, queries, norm_w, out_mix, out_normed,
++          stack_stride, out_q_stride, T, n_stack, n_sources, eps, norm_eps);
++      return;
++    }
++    if (num_q == 3) {
++      attn_res_fast2304<HAS_ADDEND, WRITE_NORMED, 3>(
++          stack, partial, addend, queries, norm_w, out_mix, out_normed,
++          stack_stride, out_q_stride, T, n_stack, n_sources, eps, norm_eps);
++      return;
++    }
++    if (num_q == 4) {
++      attn_res_fast2304<HAS_ADDEND, WRITE_NORMED, 4>(
++          stack, partial, addend, queries, norm_w, out_mix, out_normed,
++          stack_stride, out_q_stride, T, n_stack, n_sources, eps, norm_eps);
++      return;
++    }
++  }
++
++#if (__CUDA_ARCH__ >= 900)
++  asm volatile("griddepcontrol.wait;" ::: "memory");
++#endif
++
+   __shared__ float s_inv_rms[kMaxSources];
+   __shared__ float s_logits[kMaxQueries][kMaxSources];
+   __shared__ float s_weights[kMaxQueries][kMaxSources];
+@@ -102,7 +359,6 @@ __device__ void attn_res_core(
+   const float inv_d = 1.0f / static_cast<float>(D);
+   const long long row_off = static_cast<long long>(t) * D;
+ 
+-  // Pass 1: per-source inverse RMS and dot products with all pre-scaled queries.
+   for (int n = 0; n < n_sources; ++n) {
+     const __nv_bfloat16* src_n = (n < n_stack)
+                                      ? (stack + static_cast<long long>(n) * stack_stride + row_off)
+@@ -137,13 +393,10 @@ __device__ void attn_res_core(
+     __syncthreads();
+   }
+ 
+-  // Softmax over sources (normalize_values = true).
+   if (threadIdx.x == 0) {
+     for (int q = 0; q < num_q; ++q) {
+       float max_l = s_logits[q][0];
+-      for (int n = 1; n < n_sources; ++n) {
+-        max_l = fmaxf(max_l, s_logits[q][n]);
+-      }
++      for (int n = 1; n < n_sources; ++n) max_l = fmaxf(max_l, s_logits[q][n]);
+       float sum_e = 0.0f;
+       float exps[kMaxSources];
+       for (int n = 0; n < n_sources; ++n) {
+@@ -160,12 +413,10 @@ __device__ void attn_res_core(
+   __syncthreads();
+ 
+   if constexpr (!WRITE_NORMED) {
+-    // Write unnormalized FP32 mix directly to [num_q, out_q_stride].
+     for (int d = threadIdx.x; d < D; d += blockDim.x) {
+       float mix[kMaxQueries];
+ #pragma unroll
+       for (int q = 0; q < kMaxQueries; ++q) mix[q] = 0.0f;
+-
+       for (int n = 0; n < n_sources; ++n) {
+         const __nv_bfloat16* src_n = (n < n_stack)
+                                          ? (stack + static_cast<long long>(n) * stack_stride + row_off)
+@@ -174,25 +425,20 @@ __device__ void attn_res_core(
+         if (HAS_ADDEND && (n == n_sources - 1)) {
+           x = __fadd_rn(x, __bfloat162float(addend[row_off + d]));
+         }
+-        for (int q = 0; q < num_q; ++q) {
+-          mix[q] += s_weights[q][n] * x;
+-        }
++        for (int q = 0; q < num_q; ++q) mix[q] += s_weights[q][n] * x;
+       }
+       for (int q = 0; q < num_q; ++q) {
+         out_mix[static_cast<long long>(q) * out_q_stride + row_off + d] = mix[q];
+       }
+     }
+   } else {
+-    // WRITE_NORMED: compute RMS of each query's mix, then normalize and round once to BF16.
+     float sum_sq[kMaxQueries];
+ #pragma unroll
+     for (int q = 0; q < kMaxQueries; ++q) sum_sq[q] = 0.0f;
+-
+     for (int d = threadIdx.x; d < D; d += blockDim.x) {
+       float mix[kMaxQueries];
+ #pragma unroll
+       for (int q = 0; q < kMaxQueries; ++q) mix[q] = 0.0f;
+-
+       for (int n = 0; n < n_sources; ++n) {
+         const __nv_bfloat16* src_n = (n < n_stack)
+                                          ? (stack + static_cast<long long>(n) * stack_stride + row_off)
+@@ -201,29 +447,20 @@ __device__ void attn_res_core(
+         if (HAS_ADDEND && (n == n_sources - 1)) {
+           x = __fadd_rn(x, __bfloat162float(addend[row_off + d]));
+         }
+-        for (int q = 0; q < num_q; ++q) {
+-          mix[q] += s_weights[q][n] * x;
+-        }
+-      }
+-      for (int q = 0; q < num_q; ++q) {
+-        sum_sq[q] += mix[q] * mix[q];
++        for (int q = 0; q < num_q; ++q) mix[q] += s_weights[q][n] * x;
+       }
++      for (int q = 0; q < num_q; ++q) sum_sq[q] += mix[q] * mix[q];
+     }
+-
+     float red_sq[kMaxQueries];
+     block_reduce_sum_vec<kMaxQueries>(sum_sq, red_sq);
+     if (threadIdx.x == 0) {
+-      for (int q = 0; q < num_q; ++q) {
+-        s_out_rstd[q] = rsqrt_approx_f32(red_sq[q] * inv_d + norm_eps);
+-      }
++      for (int q = 0; q < num_q; ++q) s_out_rstd[q] = rsqrt_approx_f32(red_sq[q] * inv_d + norm_eps);
+     }
+     __syncthreads();
+-
+     for (int d = threadIdx.x; d < D; d += blockDim.x) {
+       float mix[kMaxQueries];
+ #pragma unroll
+       for (int q = 0; q < kMaxQueries; ++q) mix[q] = 0.0f;
+-
+       for (int n = 0; n < n_sources; ++n) {
+         const __nv_bfloat16* src_n = (n < n_stack)
+                                          ? (stack + static_cast<long long>(n) * stack_stride + row_off)
+@@ -232,23 +469,24 @@ __device__ void attn_res_core(
+         if (HAS_ADDEND && (n == n_sources - 1)) {
+           x = __fadd_rn(x, __bfloat162float(addend[row_off + d]));
+         }
+-        for (int q = 0; q < num_q; ++q) {
+-          mix[q] += s_weights[q][n] * x;
+-        }
++        for (int q = 0; q < num_q; ++q) mix[q] += s_weights[q][n] * x;
+       }
+       for (int q = 0; q < num_q; ++q) {
+         float w = __bfloat162float(norm_w[static_cast<long long>(q) * D + d]);
+-        float y = mix[q] * s_out_rstd[q] * w;
+-        out_normed[static_cast<long long>(q) * out_q_stride + row_off + d] = __float2bfloat16_rn(y);
++        out_normed[static_cast<long long>(q) * out_q_stride + row_off + d] = __float2bfloat16_rn(mix[q] * s_out_rstd[q] * w);
+       }
+     }
+   }
++
++#if (__CUDA_ARCH__ >= 900)
++  __syncthreads();
++  asm volatile("griddepcontrol.launch_dependents;" ::: "memory");
++#endif
+ }
+ 
+ }  // namespace
+ 
+ // Standard Inkling2 RMSNorm (BF16 -> BF16, NO +1 offset).
+-// Grid: [T, num_inputs, 1], Block: [256, 1, 1]
+ extern "C" __global__ void kern_inkling2_rms_norm_bf16(
+     const __nv_bfloat16* __restrict__ in,
+     const __nv_bfloat16* __restrict__ w,
+@@ -266,6 +504,31 @@ extern "C" __global__ void kern_inkling2_rms_norm_bf16(
+   const __nv_bfloat16* w_ptr = w + static_cast<long long>(q) * D;
+   __nv_bfloat16* y_ptr = out + row_off;
+ 
++  if (D == 2304 && blockDim.x == 288) {
++    const int col = threadIdx.x * 8;
++    float wt[8];
++    load8_bf16(w_ptr + col, wt);
++#if (__CUDA_ARCH__ >= 900)
++    asm volatile("griddepcontrol.wait;" ::: "memory");
++#endif
++    float xv[8];
++    load8_bf16(x_ptr + col, xv);
++    float sum_sq = 0.0f;
++#pragma unroll
++    for (int j = 0; j < 8; ++j) sum_sq += xv[j] * xv[j];
++    sum_sq = block_reduce_sum_scalar(sum_sq);
++    const float rstd = rsqrt_approx_f32(sum_sq * (1.0f / 2304.0f) + eps);
++    float yv[8];
++#pragma unroll
++    for (int j = 0; j < 8; ++j) yv[j] = xv[j] * rstd * wt[j];
++    store8_bf16(y_ptr + col, yv);
++#if (__CUDA_ARCH__ >= 900)
++    __syncthreads();
++    asm volatile("griddepcontrol.launch_dependents;" ::: "memory");
++#endif
++    return;
++  }
++
+   float sum_sq = 0.0f;
+   for (int d = threadIdx.x; d < D; d += blockDim.x) {
+     float x = __bfloat162float(x_ptr[d]);
+@@ -282,7 +545,6 @@ extern "C" __global__ void kern_inkling2_rms_norm_bf16(
+ }
+ 
+ // Standard Inkling2 RMSNorm (FP32 -> BF16, NO +1 offset).
+-// Grid: [T, num_inputs, 1], Block: [256, 1, 1]
+ extern "C" __global__ void kern_inkling2_rms_norm_f32_bf16(
+     const float* __restrict__ in,
+     const __nv_bfloat16* __restrict__ w,
+@@ -315,8 +577,8 @@ extern "C" __global__ void kern_inkling2_rms_norm_f32_bf16(
+   }
+ }
+ 
+-// 4 non-null-pointer AttnRes entry points: Grid [T, 1, 1], Block [256, 1, 1].
+-extern "C" __global__ void kern_attn_res_norm_bf16(
++// 4 non-null-pointer AttnRes entry points: Grid [T, 1, 1], Block [288, 1, 1].
++extern "C" __global__ void __launch_bounds__(288) kern_attn_res_norm_bf16(
+     const __nv_bfloat16* __restrict__ stack,
+     const __nv_bfloat16* __restrict__ partial,
+     const float* __restrict__ queries,
+@@ -330,12 +592,12 @@ extern "C" __global__ void kern_attn_res_norm_bf16(
+     int num_q,
+     float eps,
+     float norm_eps) {
+-  attn_res_core<false, true>(
++  attn_res_generic<false, true>(
+       stack, partial, nullptr, queries, norm_w, nullptr, out_normed,
+       stack_stride, out_q_stride, T, D, n_stack, num_q, eps, norm_eps, true);
+ }
+ 
+-extern "C" __global__ void kern_attn_res_addend_norm_bf16(
++extern "C" __global__ void __launch_bounds__(288) kern_attn_res_addend_norm_bf16(
+     const __nv_bfloat16* __restrict__ stack,
+     const __nv_bfloat16* __restrict__ partial,
+     const __nv_bfloat16* __restrict__ addend,
+@@ -350,12 +612,12 @@ extern "C" __global__ void kern_attn_res_addend_norm_bf16(
+     int num_q,
+     float eps,
+     float norm_eps) {
+-  attn_res_core<true, true>(
++  attn_res_generic<true, true>(
+       stack, partial, addend, queries, norm_w, nullptr, out_normed,
+       stack_stride, out_q_stride, T, D, n_stack, num_q, eps, norm_eps, true);
+ }
+ 
+-extern "C" __global__ void kern_attn_res_mix_f32(
++extern "C" __global__ void __launch_bounds__(288) kern_attn_res_mix_f32(
+     const __nv_bfloat16* __restrict__ stack,
+     const __nv_bfloat16* __restrict__ partial,
+     const float* __restrict__ queries,
+@@ -367,12 +629,12 @@ extern "C" __global__ void kern_attn_res_mix_f32(
+     int n_stack,
+     int num_q,
+     float eps) {
+-  attn_res_core<false, false>(
++  attn_res_generic<false, false>(
+       stack, partial, nullptr, queries, nullptr, out_mix, nullptr,
+       stack_stride, out_q_stride, T, D, n_stack, num_q, eps, eps, true);
+ }
+ 
+-extern "C" __global__ void kern_attn_res_addend_mix_f32(
++extern "C" __global__ void __launch_bounds__(288) kern_attn_res_addend_mix_f32(
+     const __nv_bfloat16* __restrict__ stack,
+     const __nv_bfloat16* __restrict__ partial,
+     const __nv_bfloat16* __restrict__ addend,
+@@ -385,14 +647,14 @@ extern "C" __global__ void kern_attn_res_addend_mix_f32(
+     int n_stack,
+     int num_q,
+     float eps) {
+-  attn_res_core<true, false>(
++  attn_res_generic<true, false>(
+       stack, partial, addend, queries, nullptr, out_mix, nullptr,
+       stack_stride, out_q_stride, T, D, n_stack, num_q, eps, eps, true);
+ }
+ 
+ // Cross-pass AttnRes read over 2 completed blocks from previous pass -> FP32 [num_q, out_q_stride].
+-// Grid: [T, 1, 1], Block: [256, 1, 1]
+-extern "C" __global__ void kern_cross_pass_attn_res_f32(
++// Grid: [T, 1, 1], Block: [288, 1, 1]
++extern "C" __global__ void __launch_bounds__(288) kern_cross_pass_attn_res_f32(
+     const __nv_bfloat16* __restrict__ prev_blocks,
+     const float* __restrict__ queries,
+     float* __restrict__ out_msgs,
+@@ -402,13 +664,12 @@ extern "C" __global__ void kern_cross_pass_attn_res_f32(
+     int D,
+     int num_q,
+     float eps) {
+-  attn_res_core<false, false>(
++  attn_res_generic<false, false>(
+       prev_blocks, nullptr, nullptr, queries, nullptr, out_msgs, nullptr,
+       block_stride, out_q_stride, T, D, 2, num_q, eps, eps, false);
+ }
+ 
+ // Elementwise FP32 scaling (for derive pre-scaling queries by 1/48).
+-// Grid: [ceil_div(n, 256), 1, 1], Block: [256, 1, 1]
+ extern "C" __global__ void kern_scale_f32(
+     const float* __restrict__ in,
+     float* __restrict__ out,
+@@ -420,20 +681,27 @@ extern "C" __global__ void kern_scale_f32(
+   }
+ }
+ 
+-// Contiguous BF16 copy.
+-// Grid: [ceil_div(n, 256), 1, 1], Block: [256, 1, 1]
++// Contiguous BF16 copy (vectorized uint4 when 8-element aligned).
+ extern "C" __global__ void kern_copy_bf16(
+     const __nv_bfloat16* __restrict__ src,
+     __nv_bfloat16* __restrict__ dst,
+     long long n) {
++#if (__CUDA_ARCH__ >= 900)
++  asm volatile("griddepcontrol.wait;" ::: "memory");
++#endif
+   const long long idx = static_cast<long long>(blockIdx.x) * blockDim.x + threadIdx.x;
+-  if (idx < n) {
++  const long long n8 = n >> 3;
++  if ((n & 7LL) == 0 && idx < n8) {
++    reinterpret_cast<uint4*>(dst)[idx] = reinterpret_cast<const uint4*>(src)[idx];
++  } else if ((n & 7LL) != 0 && idx < n) {
+     dst[idx] = src[idx];
+   }
++#if (__CUDA_ARCH__ >= 900)
++  asm volatile("griddepcontrol.launch_dependents;" ::: "memory");
++#endif
+ }
+ 
+ // Strided tap copy into aux_hidden [T, num_taps, D] BF16.
+-// Grid: [T, 1, 1], Block: [256, 1, 1]
+ extern "C" __global__ void kern_tap_bf16(
+     const __nv_bfloat16* __restrict__ src,
+     __nv_bfloat16* __restrict__ dst_taps,
+@@ -443,15 +711,27 @@ extern "C" __global__ void kern_tap_bf16(
+     int tap_idx) {
+   const int t = blockIdx.x;
+   if (t >= T) return;
++#if (__CUDA_ARCH__ >= 900)
++  asm volatile("griddepcontrol.wait;" ::: "memory");
++#endif
+   const __nv_bfloat16* s = src + static_cast<long long>(t) * D;
+   __nv_bfloat16* d = dst_taps + (static_cast<long long>(t) * num_taps + tap_idx) * D;
+-  for (int j = threadIdx.x; j < D; j += blockDim.x) {
+-    d[j] = s[j];
++  if ((D & 7) == 0) {
++    const int d8 = D >> 3;
++    for (int j = threadIdx.x; j < d8; j += blockDim.x) {
++      reinterpret_cast<uint4*>(d)[j] = reinterpret_cast<const uint4*>(s)[j];
++    }
++  } else {
++    for (int j = threadIdx.x; j < D; j += blockDim.x) {
++      d[j] = s[j];
++    }
+   }
++#if (__CUDA_ARCH__ >= 900)
++  asm volatile("griddepcontrol.launch_dependents;" ::: "memory");
++#endif
+ }
+ 
+ // Residual additions in FP32 rounded once to BF16.
+-// Grid: [ceil_div(n, 256), 1, 1], Block: [256, 1, 1]
+ extern "C" __global__ void kern_residual_add2_bf16(
+     const __nv_bfloat16* __restrict__ a,
+     const __nv_bfloat16* __restrict__ b,
+diff --git a/source/rel_attention.py b/source/rel_attention.py
+index 18ed339..321f97c 100644
+--- a/source/rel_attention.py
++++ b/source/rel_attention.py
+@@ -59,6 +59,175 @@ def log_scaling_tau_kernel(
+     tl.store(Out + i, tau, mask=i < n)
+ 
+ 
++@triton.jit
++def rel_attention_full_prefill_1h_kernel(
++    Q,
++    KVState,
++    Rel,
++    Gate,
++    Sink,
++    BlockTable,
++    SeqLens,
++    Out,
++    Lse,
++    num_tokens,
++    table_width,
++    stride_gate,
++    stride_sink,
++    sm_scale,
++    v_scale,
++    H: tl.constexpr,
++    HKV: tl.constexpr,
++    G: tl.constexpr,
++    D: tl.constexpr,
++    E: tl.constexpr,
++    PAGE: tl.constexpr,
++    BLOCK_M: tl.constexpr,
++    BLOCK_N: tl.constexpr,
++):
++    """High-throughput 1-head-per-CTA paged FP8 full prefill with 2-phase Far-Past/Near loop.
++
++    Grid: [ceil_div(tokens, BLOCK_M) * G, HKV, 1] so all M-tiles & GQA heads of a KV head
++    stream through the same KV pages in lockstep for maximum L2 cache hit rate.
++    Rel is stored in reversed column order: Rel[tok, head, col] = bias(dist = E - 1 - col).
++    """
++    STRIDE_KV_BLK: tl.constexpr = 9 * 2 * HKV * PAGE * D
++    STRIDE_KV_HALF: tl.constexpr = HKV * PAGE * D
++    STRIDE_KV_H: tl.constexpr = PAGE * D
++
++    pid_x = tl.program_id(0)
++    kv_head = tl.program_id(1)
++    req = tl.program_id(2)
++
++    m_tile = pid_x // G
++    g = pid_x % G
++    head = kv_head * G + g
++
++    first_tok = m_tile * BLOCK_M
++    if first_tok >= num_tokens:
++        return
++
++    seqlen_k = tl.load(SeqLens + req)
++    past = seqlen_k - num_tokens
++
++    offs_m = tl.arange(0, BLOCK_M)
++    tok = first_tok + offs_m
++    row_valid = tok < num_tokens
++    token = tok.to(tl.int64)
++
++    pos = past + tok
++    pos_lo = past + first_tok
++    pos_hi = past + tl.minimum(first_tok + BLOCK_M, num_tokens) - 1
++    n_hi = tl.cdiv(tl.minimum(pos_hi + 1, seqlen_k), BLOCK_N)
++    # Every page n < n_far has all keys <= pos_lo - E (100% visible, 0% in Rel extent).
++    n_far = tl.minimum(tl.maximum(pos_lo - E + 1, 0) // BLOCK_N, n_hi)
++
++    offs_d = tl.arange(0, D)
++    offs_n = tl.arange(0, BLOCK_N)
++
++    tl.extra.cuda.gdc_wait()
++
++    q = tl.load(
++        Q + token[:, None] * (H * D) + head * D + offs_d[None, :],
++        mask=row_valid[:, None],
++        other=0.0,
++    ).to(tl.float32)
++    q_scale = tl.maximum(tl.max(tl.abs(q), 1), 1e-6) * (1.0 / 448.0)
++    q_fp8 = (q / q_scale[:, None]).to(tl.float8e4nv)
++
++    qk_scale = (sm_scale * LOG2E) * q_scale[:, None]
++    m_i = tl.full([BLOCK_M], float("-inf"), tl.float32)
++    l_i = tl.zeros([BLOCK_M], tl.float32)
++    acc = tl.zeros([BLOCK_M, D], tl.float32)
++
++    bt_base = BlockTable + req.to(tl.int64) * table_width
++    kv_head_off = kv_head.to(tl.int64) * STRIDE_KV_H
++    kv_tile_offs = offs_n[:, None] * D + offs_d[None, :]
++
++    # Phase 1: Far-past pages (n < n_far) — native SM120 FP8 E4M3 MMA, zero Rel loads, zero masks.
++    for n in range(0, n_far):
++        page = tl.load(bt_base + n).to(tl.int64)
++        kv_base = page * STRIDE_KV_BLK + kv_head_off
++        k = tl.load(KVState + kv_base + kv_tile_offs)
++        s = tl.dot(q_fp8, tl.trans(k)) * qk_scale
++        m_new = tl.maximum(m_i, tl.max(s, 1))
++        m_safe = tl.where(m_new == float("-inf"), 0.0, m_new)
++        alpha = tl.exp2(m_i - m_safe)
++        p = tl.exp2(s - m_safe[:, None])
++        l_i = l_i * alpha + tl.sum(p, 1)
++        v = tl.load(KVState + kv_base + STRIDE_KV_HALF + kv_tile_offs)
++        acc = acc * alpha[:, None] + tl.dot((p * 448.0).to(tl.float8e4nv), v)
++        m_i = m_new
++
++    # Phase 2: Near + causal pages (n_far <= n < n_hi) — at most ~18 tiles.
++    rel_row_i32 = tok * (H * E) + head * E
++    for n in range(n_far, n_hi):
++        keys = n * BLOCK_N + offs_n
++        key_valid = keys < seqlen_k
++        page = tl.load(bt_base + n, mask=n * BLOCK_N < seqlen_k, other=0).to(tl.int64)
++        kv_valid = key_valid & (page >= 0)
++        kv_base = page * STRIDE_KV_BLK + kv_head_off
++
++        k = tl.load(
++            KVState + kv_base + kv_tile_offs,
++            mask=kv_valid[:, None],
++            other=0.0,
++        )
++
++        s = tl.dot(q_fp8, tl.trans(k)) * qk_scale
++        dist = pos[:, None] - keys[None, :]
++        visible = (dist >= 0) & kv_valid[None, :]
++        in_extent = visible & (dist < E) & row_valid[:, None]
++        rev_col = (E - 1 - pos[:, None] + n * BLOCK_N) + offs_n[None, :]
++        safe_col = tl.where(in_extent, rev_col, 0)
++        bias = tl.load(
++            Rel + (rel_row_i32[:, None] + safe_col),
++            mask=in_extent,
++            other=0.0,
++        )
++        s += bias.to(tl.float32) * LOG2E
++        s = tl.where(visible, s, float("-inf"))
++
++        m_new = tl.maximum(m_i, tl.max(s, 1))
++        m_safe = tl.where(m_new == float("-inf"), 0.0, m_new)
++        alpha = tl.exp2(m_i - m_safe)
++        p = tl.exp2(s - m_safe[:, None])
++        l_i = l_i * alpha + tl.sum(p, 1)
++
++        v = tl.load(
++            KVState + kv_base + STRIDE_KV_HALF + kv_tile_offs,
++            mask=kv_valid[:, None],
++            other=0.0,
++        )
++        acc = acc * alpha[:, None] + tl.dot((p * 448.0).to(tl.float8e4nv), v)
++        m_i = m_new
++
++    tl.extra.cuda.gdc_launch_dependents()
++
++    empty = l_i == 0.0
++    o = (acc / tl.where(empty, 1.0, l_i)[:, None]) * (v_scale * (1.0 / 448.0))
++    lse2 = tl.where(empty, float("-inf"), m_i + tl.log2(tl.where(empty, 1.0, l_i)))
++
++    cols = head * D + offs_d[None, :]
++    gate = tl.load(
++        Gate + token[:, None] * stride_gate + cols,
++        mask=row_valid[:, None],
++        other=0.0,
++    )
++    sink = tl.load(
++        Sink + token * stride_sink + head,
++        mask=row_valid,
++        other=0.0,
++    )
++    o = o * _sigmoid(gate.to(tl.float32))
++    o = o * _sigmoid(lse2 * LN2 - sink.to(tl.float32))[:, None]
++    tl.store(
++        Out + token[:, None] * (H * D) + cols,
++        o.to(Out.dtype.element_ty),
++        mask=row_valid[:, None],
++    )
++
++
+ @triton.jit
+ def rel_attention_full_kernel(
+     Q,
+@@ -88,10 +257,10 @@ def rel_attention_full_kernel(
+     BLOCK_M: tl.constexpr,
+     BLOCK_N: tl.constexpr,
+ ):
+-    """Paged FP8 E4M3 full attention with unsheared relative bias [tokens, H, E].
++    """Paged FP8 E4M3 full attention (split-KV decode, verify, small prefill) with 2-phase Far-Past/Near loop.
+ 
+-    KVState points to page 0 of the active full layer (`states.kv + full_idx * 131072`).
+-    Page layout: `[pages, 9, 2 (K/V), HKV=8, PAGE=64, D=128]` fp8e4nv.
++    BLOCK_N == PAGE == 64: 1 scalar BlockTable load per tile, 100% contiguous 64x128 FP8 loads.
++    Rel is stored in reversed column order: Rel[tok, head, col] = bias(dist = E - 1 - col).
+     """
+     TOKENS: tl.constexpr = 1 if QLEN_CONST == 1 else (8 if BLOCK_M == 32 else 16)
+     STRIDE_KV_BLK: tl.constexpr = 9 * 2 * HKV * PAGE * D
+@@ -119,8 +288,11 @@ def rel_attention_full_kernel(
+     token = (q_start + tok).to(tl.int64)
+ 
+     pos = past + tok
++    pos_lo = past + first_tok
+     pos_hi = past + tl.minimum(first_tok + TOKENS, q_len) - 1
+     n_hi = tl.cdiv(tl.minimum(pos_hi + 1, seqlen_k), BLOCK_N)
++    n_far = tl.minimum(tl.maximum(pos_lo - E + 1, 0) // BLOCK_N, n_hi)
++    num_fast = tl.maximum(n_far - split + NUM_SPLITS - 1, 0) // NUM_SPLITS
+     num_iters = tl.maximum(n_hi - split + NUM_SPLITS - 1, 0) // NUM_SPLITS
+ 
+     offs_d = tl.arange(0, D)
+@@ -140,20 +312,37 @@ def rel_attention_full_kernel(
+     acc = tl.zeros([BLOCK_M, D], tl.float32)
+ 
+     bt_base = BlockTable + req.to(tl.int64) * table_width
+-    rel_row_i32 = (q_start + tok) * (H * E) + head * E
++    kv_head_off = kv_head.to(tl.int64) * STRIDE_KV_H
++    kv_tile_offs = offs_n[:, None] * D + offs_d[None, :]
+ 
+-    for i in range(num_iters):
++    # Phase 1: Far-past pages — zero Rel loads, zero masks, unmasked 64x128 FP8 cp.async.
++    for i in range(0, num_fast):
++        n = split + i * NUM_SPLITS
++        page = tl.load(bt_base + n).to(tl.int64)
++        kv_base = page * STRIDE_KV_BLK + kv_head_off
++        k = tl.load(KVState + kv_base + kv_tile_offs).to(tl.bfloat16)
++        s = tl.dot(q, tl.trans(k)) * qk_scale
++        m_new = tl.maximum(m_i, tl.max(s, 1))
++        m_safe = tl.where(m_new == float("-inf"), 0.0, m_new)
++        alpha = tl.exp2(m_i - m_safe)
++        p = tl.exp2(s - m_safe[:, None])
++        l_i = l_i * alpha + tl.sum(p, 1)
++        v = tl.load(KVState + kv_base + STRIDE_KV_HALF + kv_tile_offs).to(tl.bfloat16)
++        acc = acc * alpha[:, None] + tl.dot(p.to(tl.bfloat16), v)
++        m_i = m_new
++
++    # Phase 2: Near + causal pages — reversed Rel + causal mask.
++    rel_row_i32 = (q_start + tok) * (H * E) + head * E
++    for i in range(num_fast, num_iters):
+         n = split + i * NUM_SPLITS
+         keys = n * BLOCK_N + offs_n
+         key_valid = keys < seqlen_k
+-        page_idx = (n * BLOCK_N) // PAGE
+-        page_off = (n * BLOCK_N) % PAGE
+-        page = tl.load(bt_base + page_idx, mask=n * BLOCK_N < seqlen_k, other=0)
++        page = tl.load(bt_base + n, mask=n * BLOCK_N < seqlen_k, other=0).to(tl.int64)
+         kv_valid = key_valid & (page >= 0)
+-        kv_base = page.to(tl.int64) * STRIDE_KV_BLK + kv_head * STRIDE_KV_H + page_off * D
++        kv_base = page * STRIDE_KV_BLK + kv_head_off
+ 
+         k = tl.load(
+-            KVState + kv_base + offs_n[:, None] * D + offs_d[None, :],
++            KVState + kv_base + kv_tile_offs,
+             mask=kv_valid[:, None],
+             other=0.0,
+         ).to(tl.bfloat16)
+@@ -162,9 +351,10 @@ def rel_attention_full_kernel(
+         dist = pos[:, None] - keys[None, :]
+         visible = (dist >= 0) & kv_valid[None, :]
+         in_extent = visible & (dist < E) & row_valid[:, None]
+-        safe_dist = tl.where(in_extent, dist, 0)
++        rev_col = (E - 1 - pos[:, None] + n * BLOCK_N) + offs_n[None, :]
++        safe_col = tl.where(in_extent, rev_col, 0)
+         bias = tl.load(
+-            Rel + (rel_row_i32[:, None] + safe_dist),
++            Rel + (rel_row_i32[:, None] + safe_col),
+             mask=in_extent,
+             other=0.0,
+         )
+@@ -178,7 +368,7 @@ def rel_attention_full_kernel(
+         l_i = l_i * alpha + tl.sum(p, 1)
+ 
+         v = tl.load(
+-            KVState + kv_base + STRIDE_KV_HALF + offs_n[:, None] * D + offs_d[None, :],
++            KVState + kv_base + STRIDE_KV_HALF + kv_tile_offs,
+             mask=kv_valid[:, None],
+             other=0.0,
+         ).to(tl.bfloat16)
+@@ -216,6 +406,226 @@ def rel_attention_full_kernel(
+         tl.store(Out + part[:, None] * D + offs_d[None, :], o, mask=row_valid[:, None])
+ 
+ 
++@triton.jit
++def rel_attention_swa_prefill_1h_kernel(
++    Q,
++    SeqState,
++    KCur,
++    VCur,
++    Rel,
++    Gate,
++    Sink,
++    Lines,
++    SeqLens,
++    Out,
++    Lse,
++    num_tokens,
++    stride_gate,
++    stride_sink,
++    sm_scale,
++    v_scale,
++    H: tl.constexpr,
++    HKV: tl.constexpr,
++    G: tl.constexpr,
++    D: tl.constexpr,
++    E: tl.constexpr,
++    RING: tl.constexpr,
++    WINDOW: tl.constexpr,
++    SEQ_STRIDE: tl.constexpr,
++    BLOCK_M: tl.constexpr,
++    BLOCK_N: tl.constexpr,
++):
++    """High-throughput 1-head-per-CTA SWA prefill separating Pure-Ring, Boundary, and Pure-Cur tiles.
++
++    Grid: [ceil_div(tokens, BLOCK_M) * G, HKV, 1].
++    Rel is stored in reversed column order: Rel[tok, head, col] = bias(dist = E - 1 - col).
++    """
++    RING_V_OFF: tl.constexpr = HKV * RING * D
++
++    pid_x = tl.program_id(0)
++    kv_head = tl.program_id(1)
++    req = tl.program_id(2)
++
++    m_tile = pid_x // G
++    g = pid_x % G
++    head = kv_head * G + g
++
++    first_tok = m_tile * BLOCK_M
++    if first_tok >= num_tokens:
++        return
++
++    offs_m = tl.arange(0, BLOCK_M)
++    tok = first_tok + offs_m
++    row_valid = tok < num_tokens
++    token = tok.to(tl.int64)
++    offs_d = tl.arange(0, D)
++
++    line = tl.load(Lines + req).to(tl.int64)
++    if line <= 0:
++        tl.store(
++            Out + token[:, None] * (H * D) + head * D + offs_d[None, :],
++            tl.zeros([BLOCK_M, D], tl.bfloat16),
++            mask=row_valid[:, None],
++        )
++        return
++
++    seqlen_k = tl.load(SeqLens + req)
++    past = seqlen_k - num_tokens
++
++    pos = past + tok
++    pos_lo = past + first_tok
++    pos_hi = past + tl.minimum(first_tok + BLOCK_M, num_tokens) - 1
++    n_lo = tl.maximum(pos_lo - (WINDOW - 1), 0) // BLOCK_N
++    n_hi = tl.cdiv(tl.minimum(pos_hi + 1, seqlen_k), BLOCK_N)
++
++    # Disjoint partition of [n_lo, n_hi):
++    #   [n_lo, n_ring_hi)     : 100% pure SeqState ring (keys < past)
++    #   [n_mix_lo, n_mix_hi)  : 0 or 1 boundary tile crossing past
++    #   [n_cur_lo, n_hi)      : 100% pure KCur/VCur (keys >= past)
++    n_past_floor = past // BLOCK_N
++    n_past_ceil = tl.cdiv(past, BLOCK_N)
++    n_ring_hi = tl.minimum(n_past_floor, n_hi)
++    n_mix_lo = tl.maximum(n_lo, n_past_floor)
++    n_mix_hi = tl.minimum(n_past_ceil, n_hi)
++    n_cur_lo = tl.maximum(n_lo, n_past_ceil)
++
++    offs_n = tl.arange(0, BLOCK_N)
++
++    tl.extra.cuda.gdc_wait()
++
++    q = tl.load(
++        Q + token[:, None] * (H * D) + head * D + offs_d[None, :],
++        mask=row_valid[:, None],
++        other=0.0,
++    )
++
++    qk_scale = sm_scale * LOG2E
++    m_i = tl.full([BLOCK_M], float("-inf"), tl.float32)
++    l_i = tl.zeros([BLOCK_M], tl.float32)
++    acc = tl.zeros([BLOCK_M, D], tl.float32)
++
++    ring_k_base = line * SEQ_STRIDE + kv_head.to(tl.int64) * (RING * D)
++    ring_v_base = ring_k_base + RING_V_OFF
++    rel_row_i32 = tok * (H * E) + head * E
++    tile_offs = offs_n[:, None] * D + offs_d[None, :]
++    cur_head_off = kv_head * D
++
++    # Phase 1: Pure-Ring tiles (100% keys < past <= pos_lo -> dist >= 0 always).
++    for n in range(n_lo, n_ring_hi):
++        keys = n * BLOCK_N + offs_n
++        base_slot = (n * BLOCK_N) % RING
++        ring_tile = base_slot * D + tile_offs
++        k = tl.load(SeqState + ring_k_base + ring_tile).to(tl.bfloat16)
++
++        s = tl.dot(q, tl.trans(k)) * qk_scale
++        dist = pos[:, None] - keys[None, :]
++        visible = dist < WINDOW
++        in_extent = visible & row_valid[:, None]
++        rev_col = (E - 1 - pos[:, None] + n * BLOCK_N) + offs_n[None, :]
++        safe_col = tl.where(in_extent, rev_col, 0)
++        bias = tl.load(Rel + (rel_row_i32[:, None] + safe_col), mask=in_extent, other=0.0)
++        s += bias.to(tl.float32) * LOG2E
++        s = tl.where(visible, s, float("-inf"))
++
++        m_new = tl.maximum(m_i, tl.max(s, 1))
++        m_safe = tl.where(m_new == float("-inf"), 0.0, m_new)
++        alpha = tl.exp2(m_i - m_safe)
++        p = tl.exp2(s - m_safe[:, None])
++        l_i = l_i * alpha + tl.sum(p, 1)
++
++        v = tl.load(SeqState + ring_v_base + ring_tile).to(tl.bfloat16)
++        acc = acc * alpha[:, None] + tl.dot(p.to(tl.bfloat16), v)
++        m_i = m_new
++
++    # Phase 2: Boundary tile crossing past (0 or 1 iteration).
++    for n in range(n_mix_lo, n_mix_hi):
++        keys = n * BLOCK_N + offs_n
++        key_valid = keys < seqlen_k
++        is_cur = (keys >= past) & key_valid
++        is_old = (keys < past) & key_valid
++        base_slot = (n * BLOCK_N) % RING
++        ring_tile = base_slot * D + tile_offs
++        cur_tile = tl.maximum(keys - past, 0)[:, None] * (HKV * D) + cur_head_off + offs_d[None, :]
++
++        k_old = tl.load(SeqState + ring_k_base + ring_tile, mask=is_old[:, None], other=0.0)
++        k_cur = tl.load(KCur + cur_tile, mask=is_cur[:, None], other=0.0)
++        k = tl.where(is_cur[:, None], k_cur, k_old).to(tl.bfloat16)
++
++        s = tl.dot(q, tl.trans(k)) * qk_scale
++        dist = pos[:, None] - keys[None, :]
++        visible = (dist >= 0) & (dist < WINDOW) & key_valid[None, :]
++        in_extent = visible & row_valid[:, None]
++        rev_col = (E - 1 - pos[:, None] + n * BLOCK_N) + offs_n[None, :]
++        safe_col = tl.where(in_extent, rev_col, 0)
++        bias = tl.load(Rel + (rel_row_i32[:, None] + safe_col), mask=in_extent, other=0.0)
++        s += bias.to(tl.float32) * LOG2E
++        s = tl.where(visible, s, float("-inf"))
++
++        m_new = tl.maximum(m_i, tl.max(s, 1))
++        m_safe = tl.where(m_new == float("-inf"), 0.0, m_new)
++        alpha = tl.exp2(m_i - m_safe)
++        p = tl.exp2(s - m_safe[:, None])
++        l_i = l_i * alpha + tl.sum(p, 1)
++
++        v_old = tl.load(SeqState + ring_v_base + ring_tile, mask=is_old[:, None], other=0.0)
++        v_cur = tl.load(VCur + cur_tile, mask=is_cur[:, None], other=0.0)
++        v = tl.where(is_cur[:, None], v_cur, v_old).to(tl.bfloat16)
++        acc = acc * alpha[:, None] + tl.dot(p.to(tl.bfloat16), v)
++        m_i = m_new
++
++    # Phase 3: Pure-Cur tiles (100% keys >= past, zero SeqState loads).
++    for n in range(n_cur_lo, n_hi):
++        keys = n * BLOCK_N + offs_n
++        key_valid = keys < seqlen_k
++        cur_tile = (keys - past)[:, None] * (HKV * D) + cur_head_off + offs_d[None, :]
++        k = tl.load(KCur + cur_tile, mask=key_valid[:, None], other=0.0).to(tl.bfloat16)
++
++        s = tl.dot(q, tl.trans(k)) * qk_scale
++        dist = pos[:, None] - keys[None, :]
++        visible = (dist >= 0) & (dist < WINDOW) & key_valid[None, :]
++        in_extent = visible & row_valid[:, None]
++        rev_col = (E - 1 - pos[:, None] + n * BLOCK_N) + offs_n[None, :]
++        safe_col = tl.where(in_extent, rev_col, 0)
++        bias = tl.load(Rel + (rel_row_i32[:, None] + safe_col), mask=in_extent, other=0.0)
++        s += bias.to(tl.float32) * LOG2E
++        s = tl.where(visible, s, float("-inf"))
++
++        m_new = tl.maximum(m_i, tl.max(s, 1))
++        m_safe = tl.where(m_new == float("-inf"), 0.0, m_new)
++        alpha = tl.exp2(m_i - m_safe)
++        p = tl.exp2(s - m_safe[:, None])
++        l_i = l_i * alpha + tl.sum(p, 1)
++
++        v = tl.load(VCur + cur_tile, mask=key_valid[:, None], other=0.0).to(tl.bfloat16)
++        acc = acc * alpha[:, None] + tl.dot(p.to(tl.bfloat16), v)
++        m_i = m_new
++
++    tl.extra.cuda.gdc_launch_dependents()
++
++    empty = l_i == 0.0
++    o = (acc / tl.where(empty, 1.0, l_i)[:, None]) * v_scale
++    lse2 = tl.where(empty, float("-inf"), m_i + tl.log2(tl.where(empty, 1.0, l_i)))
++
++    cols = head * D + offs_d[None, :]
++    gate = tl.load(
++        Gate + token[:, None] * stride_gate + cols,
++        mask=row_valid[:, None],
++        other=0.0,
++    )
++    sink = tl.load(
++        Sink + token * stride_sink + head,
++        mask=row_valid,
++        other=0.0,
++    )
++    o = o * _sigmoid(gate.to(tl.float32))
++    o = o * _sigmoid(lse2 * LN2 - sink.to(tl.float32))[:, None]
++    tl.store(
++        Out + token[:, None] * (H * D) + cols,
++        o.to(Out.dtype.element_ty),
++        mask=row_valid[:, None],
++    )
++
++
+ @triton.jit
+ def _rel_attention_swa_impl(
+     Q,
+@@ -251,8 +661,8 @@ def _rel_attention_swa_impl(
+ ):
+     """Sliding-window (W=1024) FP8 E4M3 attention over states.seq_state ring + optional KCur/VCur.
+ 
+-    SeqState points to slot 0 of the active SWA visit (`states.seq_state + 1916928 + swa_idx * 2097152`).
+-    Per-visit ring layout: `[2 (K/V), HKV=8, RING=1024, D=128]` fp8e4nv.
++    Separates Pure-Ring tiles from Boundary/Cur tiles so verify never double-loads KCur/VCur on ring tiles.
++    Rel is stored in reversed column order: Rel[tok, head, col] = bias(dist = E - 1 - col).
+     """
+     TOKENS: tl.constexpr = 1 if QLEN_CONST == 1 else (8 if BLOCK_M == 32 else 16)
+     RING_V_OFF: tl.constexpr = HKV * RING * D
+@@ -318,78 +728,117 @@ def _rel_attention_swa_impl(
+     l_i = tl.zeros([BLOCK_M], tl.float32)
+     acc = tl.zeros([BLOCK_M, D], tl.float32)
+ 
+-    ring_k_base = line * SEQ_STRIDE + kv_head * (RING * D)
++    ring_k_base = line * SEQ_STRIDE + kv_head.to(tl.int64) * (RING * D)
+     ring_v_base = ring_k_base + RING_V_OFF
+     rel_row_i32 = (q_start + tok) * (H * E) + head * E
+-
+-    for i in range(num_iters):
+-        n = n_lo + split + i * NUM_SPLITS
+-        keys = n * BLOCK_N + offs_n
+-        key_valid = keys < seqlen_k
+-        ring_slots_i32 = (keys % RING) * D
+-
+-        if USE_CUR_KV:
++    tile_offs = offs_n[:, None] * D + offs_d[None, :]
++
++    if USE_CUR_KV:
++        n_ring_hi = tl.minimum(past // BLOCK_N, n_hi)
++        num_ring = tl.maximum(tl.maximum(n_ring_hi - n_lo, 0) - split + NUM_SPLITS - 1, 0) // NUM_SPLITS
++        # Phase 1: Pure-Ring tiles (100% keys < past <= seqlen_k, unmasked 64x128 cp.async).
++        for i in range(0, num_ring):
++            n = n_lo + split + i * NUM_SPLITS
++            keys = n * BLOCK_N + offs_n
++            base_slot = (n * BLOCK_N) % RING
++            ring_tile = base_slot * D + tile_offs
++
++            k = tl.load(SeqState + ring_k_base + ring_tile).to(tl.bfloat16)
++            s = tl.dot(q, tl.trans(k)) * qk_scale
++            dist = pos[:, None] - keys[None, :]
++            visible = dist < WINDOW
++            in_extent = visible & row_valid[:, None]
++            rev_col = (E - 1 - pos[:, None] + n * BLOCK_N) + offs_n[None, :]
++            safe_col = tl.where(in_extent, rev_col, 0)
++            bias = tl.load(Rel + (rel_row_i32[:, None] + safe_col), mask=in_extent, other=0.0)
++            s += bias.to(tl.float32) * LOG2E
++            s = tl.where(visible, s, float("-inf"))
++
++            m_new = tl.maximum(m_i, tl.max(s, 1))
++            m_safe = tl.where(m_new == float("-inf"), 0.0, m_new)
++            alpha = tl.exp2(m_i - m_safe)
++            p = tl.exp2(s - m_safe[:, None])
++            l_i = l_i * alpha + tl.sum(p, 1)
++
++            v = tl.load(SeqState + ring_v_base + ring_tile).to(tl.bfloat16)
++            acc = acc * alpha[:, None] + tl.dot(p.to(tl.bfloat16), v)
++            m_i = m_new
++
++        # Phase 2: Boundary / Cur tiles (at most 1-2 tiles across all splits).
++        for i in range(num_ring, num_iters):
++            n = n_lo + split + i * NUM_SPLITS
++            keys = n * BLOCK_N + offs_n
++            key_valid = keys < seqlen_k
+             is_cur = (keys >= past) & key_valid
+             is_old = (keys < past) & key_valid
+-            k_old = tl.load(
+-                SeqState + ring_k_base + ring_slots_i32[:, None] + offs_d[None, :],
+-                mask=is_old[:, None],
+-                other=0.0,
+-            )
++            base_slot = (n * BLOCK_N) % RING
++            ring_tile = base_slot * D + tile_offs
+             cur_idx_i32 = (q_start + tl.maximum(keys - past, 0)) * (HKV * D) + kv_head * D
+-            k_cur = tl.load(
+-                KCur + cur_idx_i32[:, None] + offs_d[None, :],
+-                mask=is_cur[:, None],
+-                other=0.0,
+-            )
++
++            k_old = tl.load(SeqState + ring_k_base + ring_tile, mask=is_old[:, None], other=0.0)
++            k_cur = tl.load(KCur + cur_idx_i32[:, None] + offs_d[None, :], mask=is_cur[:, None], other=0.0)
+             k = tl.where(is_cur[:, None], k_cur, k_old).to(tl.bfloat16)
+-        else:
++
++            s = tl.dot(q, tl.trans(k)) * qk_scale
++            dist = pos[:, None] - keys[None, :]
++            visible = (dist >= 0) & (dist < WINDOW) & key_valid[None, :]
++            in_extent = visible & (dist < E) & row_valid[:, None]
++            rev_col = (E - 1 - pos[:, None] + n * BLOCK_N) + offs_n[None, :]
++            safe_col = tl.where(in_extent, rev_col, 0)
++            bias = tl.load(Rel + (rel_row_i32[:, None] + safe_col), mask=in_extent, other=0.0)
++            s += bias.to(tl.float32) * LOG2E
++            s = tl.where(visible, s, float("-inf"))
++
++            m_new = tl.maximum(m_i, tl.max(s, 1))
++            m_safe = tl.where(m_new == float("-inf"), 0.0, m_new)
++            alpha = tl.exp2(m_i - m_safe)
++            p = tl.exp2(s - m_safe[:, None])
++            l_i = l_i * alpha + tl.sum(p, 1)
++
++            v_old = tl.load(SeqState + ring_v_base + ring_tile, mask=is_old[:, None], other=0.0)
++            v_cur = tl.load(VCur + cur_idx_i32[:, None] + offs_d[None, :], mask=is_cur[:, None], other=0.0)
++            v = tl.where(is_cur[:, None], v_cur, v_old).to(tl.bfloat16)
++
++            acc = acc * alpha[:, None] + tl.dot(p.to(tl.bfloat16), v)
++            m_i = m_new
++    else:
++        for i in range(num_iters):
++            n = n_lo + split + i * NUM_SPLITS
++            keys = n * BLOCK_N + offs_n
++            key_valid = keys < seqlen_k
++            base_slot = (n * BLOCK_N) % RING
++            ring_tile = base_slot * D + tile_offs
++
+             k = tl.load(
+-                SeqState + ring_k_base + ring_slots_i32[:, None] + offs_d[None, :],
++                SeqState + ring_k_base + ring_tile,
+                 mask=key_valid[:, None],
+                 other=0.0,
+             ).to(tl.bfloat16)
+ 
+-        s = tl.dot(q, tl.trans(k)) * qk_scale
+-        dist = pos[:, None] - keys[None, :]
+-        visible = (dist >= 0) & (dist < WINDOW) & key_valid[None, :]
+-        in_extent = visible & (dist < E) & row_valid[:, None]
+-        safe_dist = tl.where(in_extent, dist, 0)
+-        bias = tl.load(Rel + (rel_row_i32[:, None] + safe_dist), mask=in_extent, other=0.0)
+-        s += bias.to(tl.float32) * LOG2E
+-        s = tl.where(visible, s, float("-inf"))
++            s = tl.dot(q, tl.trans(k)) * qk_scale
++            dist = pos[:, None] - keys[None, :]
++            visible = (dist >= 0) & (dist < WINDOW) & key_valid[None, :]
++            in_extent = visible & (dist < E) & row_valid[:, None]
++            rev_col = (E - 1 - pos[:, None] + n * BLOCK_N) + offs_n[None, :]
++            safe_col = tl.where(in_extent, rev_col, 0)
++            bias = tl.load(Rel + (rel_row_i32[:, None] + safe_col), mask=in_extent, other=0.0)
++            s += bias.to(tl.float32) * LOG2E
++            s = tl.where(visible, s, float("-inf"))
++
++            m_new = tl.maximum(m_i, tl.max(s, 1))
++            m_safe = tl.where(m_new == float("-inf"), 0.0, m_new)
++            alpha = tl.exp2(m_i - m_safe)
++            p = tl.exp2(s - m_safe[:, None])
++            l_i = l_i * alpha + tl.sum(p, 1)
+ 
+-        m_new = tl.maximum(m_i, tl.max(s, 1))
+-        m_safe = tl.where(m_new == float("-inf"), 0.0, m_new)
+-        alpha = tl.exp2(m_i - m_safe)
+-        p = tl.exp2(s - m_safe[:, None])
+-        l_i = l_i * alpha + tl.sum(p, 1)
+-
+-        if USE_CUR_KV:
+-            is_cur2 = (keys >= past) & key_valid
+-            is_old2 = (keys < past) & key_valid
+-            ring_slots2_i32 = (keys % RING) * D
+-            cur_idx2_i32 = (q_start + tl.maximum(keys - past, 0)) * (HKV * D) + kv_head * D
+-            v_old = tl.load(
+-                SeqState + ring_v_base + ring_slots2_i32[:, None] + offs_d[None, :],
+-                mask=is_old2[:, None],
+-                other=0.0,
+-            )
+-            v_cur = tl.load(
+-                VCur + cur_idx2_i32[:, None] + offs_d[None, :],
+-                mask=is_cur2[:, None],
+-                other=0.0,
+-            )
+-            v = tl.where(is_cur2[:, None], v_cur, v_old).to(tl.bfloat16)
+-        else:
+             v = tl.load(
+-                SeqState + ring_v_base + ring_slots_i32[:, None] + offs_d[None, :],
++                SeqState + ring_v_base + ring_tile,
+                 mask=key_valid[:, None],
+                 other=0.0,
+             ).to(tl.bfloat16)
+ 
+-        acc = acc * alpha[:, None] + tl.dot(p.to(tl.bfloat16), v)
+-        m_i = m_new
++            acc = acc * alpha[:, None] + tl.dot(p.to(tl.bfloat16), v)
++            m_i = m_new
+ 
+     tl.extra.cuda.gdc_launch_dependents()
+ 
+@@ -544,9 +993,46 @@ def rel_decode_combine_kernel(
+     tl.store(Y + row * (H * D) + head * D + offs_d, o.to(Y.dtype.element_ty))
+ 
+ 
++def _div16_attrs(kernel, aligned_names: set[str]) -> dict:
++    return {
++        (idx,): [["tt.divisibility", 16]]
++        for idx, arg in enumerate(kernel.arg_names)
++        if arg in aligned_names
++    }
++
++
+ def get_dsl_specs() -> list[tuple]:
+     """Return M3 SM120 Triton AOT kernel specs shared by build_dsl() and scripts/attn_build.py."""
+     SEQ_STATE_BYTES = 90_005_376
++    full_sig_gated = {
++        "Q": "*bf16", "KVState": "*fp8e4nv", "Rel": "*bf16", "Gate": "*bf16", "Sink": "*bf16",
++        "BlockTable": "*i32", "SeqLens": "*i32", "Out": "*bf16", "Lse": "*fp32",
++        "num_tokens": "i32", "table_width": "i32", "stride_gate": "i32", "stride_sink": "i32",
++        "sm_scale": "fp32", "v_scale": "fp32",
++    }
++    full_sig_part = {**full_sig_gated, "Out": "*fp32"}
++    swa_cur_sig_gated = {
++        "Q": "*bf16", "SeqState": "*fp8e4nv", "KCur": "*fp8e4nv", "VCur": "*fp8e4nv",
++        "Rel": "*bf16", "Gate": "*bf16", "Sink": "*bf16", "Lines": "*i32", "SeqLens": "*i32",
++        "Out": "*bf16", "Lse": "*fp32",
++        "num_tokens": "i32", "stride_gate": "i32", "stride_sink": "i32",
++        "sm_scale": "fp32", "v_scale": "fp32",
++    }
++    swa_cur_sig_part = {**swa_cur_sig_gated, "Out": "*fp32"}
++    swa_ring_sig_gated = {
++        "Q": "*bf16", "SeqState": "*fp8e4nv",
++        "Rel": "*bf16", "Gate": "*bf16", "Sink": "*bf16", "Lines": "*i32", "SeqLens": "*i32",
++        "Out": "*bf16", "Lse": "*fp32",
++        "num_tokens": "i32", "stride_gate": "i32", "stride_sink": "i32",
++        "sm_scale": "fp32", "v_scale": "fp32",
++    }
++    swa_ring_sig_part = {**swa_ring_sig_gated, "Out": "*fp32"}
++
++    full_aligned = {"Q", "KVState", "Rel", "Gate", "Out"}
++    swa_cur_aligned = {"Q", "SeqState", "KCur", "VCur", "Rel", "Gate", "Out"}
++    swa_ring_aligned = {"Q", "SeqState", "Rel", "Gate", "Out"}
++    comb_aligned = {"OPart", "Gate", "Y"}
++
+     specs = [
+         (
+             "attn_log_tau",
+@@ -556,123 +1042,118 @@ def get_dsl_specs() -> list[tuple]:
+             4,
+             2,
+             False,
++            _div16_attrs(log_scaling_tau_kernel, {"Pos", "Out"}),
+         ),
+-        # Full attention (paged FP8 KV)
++        # Full attention prefill (1-head-per-CTA FP8 MMA M=64 N=64 W4 S3: 2x Tensor Core throughput)
+         (
+             "attn_full_prefill",
+-            rel_attention_full_kernel,
+-            {
+-                "Q": "*bf16", "KVState": "*fp8e4nv", "Rel": "*bf16", "Gate": "*bf16", "Sink": "*bf16",
+-                "BlockTable": "*i32", "SeqLens": "*i32", "Out": "*bf16", "Lse": "*fp32",
+-                "num_tokens": "i32", "table_width": "i32", "stride_gate": "i32", "stride_sink": "i32",
+-                "sm_scale": "fp32", "v_scale": "fp32",
+-            },
+-            {
+-                "H": 24, "HKV": 8, "G": 3, "D": 128, "E": 1024, "PAGE": 64,
+-                "QLEN_CONST": 0, "NUM_SPLITS": 1, "MODE": MODE_GATED, "BLOCK_M": 32, "BLOCK_N": 32,
+-            },
++            rel_attention_full_prefill_1h_kernel,
++            full_sig_gated,
++            {"H": 24, "HKV": 8, "G": 3, "D": 128, "E": 1024, "PAGE": 64, "BLOCK_M": 64, "BLOCK_N": 64},
+             4,
+-            2,
++            3,
+             True,
++            _div16_attrs(rel_attention_full_prefill_1h_kernel, full_aligned),
+         ),
+         (
+             "attn_full_prefill_split",
+             rel_attention_full_kernel,
+-            {
+-                "Q": "*bf16", "KVState": "*fp8e4nv", "Rel": "*bf16", "Gate": "*bf16", "Sink": "*bf16",
+-                "BlockTable": "*i32", "SeqLens": "*i32", "Out": "*fp32", "Lse": "*fp32",
+-                "num_tokens": "i32", "table_width": "i32", "stride_gate": "i32", "stride_sink": "i32",
+-                "sm_scale": "fp32", "v_scale": "fp32",
+-            },
++            full_sig_part,
+             {
+                 "H": 24, "HKV": 8, "G": 3, "D": 128, "E": 1024, "PAGE": 64,
+-                "QLEN_CONST": 0, "NUM_SPLITS": 16, "MODE": MODE_PARTIAL, "BLOCK_M": 32, "BLOCK_N": 32,
++                "QLEN_CONST": 0, "NUM_SPLITS": 16, "MODE": MODE_PARTIAL, "BLOCK_M": 32, "BLOCK_N": 64,
+             },
+             4,
+-            2,
++            3,
+             True,
++            _div16_attrs(rel_attention_full_kernel, full_aligned),
+         ),
++        # Full decode
+         (
+             "attn_full_decode1",
+             rel_attention_full_kernel,
+-            {
+-                "Q": "*bf16", "KVState": "*fp8e4nv", "Rel": "*bf16", "Gate": "*bf16", "Sink": "*bf16",
+-                "BlockTable": "*i32", "SeqLens": "*i32", "Out": "*fp32", "Lse": "*fp32",
+-                "num_tokens": "i32", "table_width": "i32", "stride_gate": "i32", "stride_sink": "i32",
+-                "sm_scale": "fp32", "v_scale": "fp32",
+-            },
++            full_sig_part,
+             {
+                 "H": 24, "HKV": 8, "G": 3, "D": 128, "E": 1024, "PAGE": 64,
+                 "QLEN_CONST": 1, "NUM_SPLITS": 64, "MODE": MODE_PARTIAL, "BLOCK_M": 16, "BLOCK_N": 64,
+             },
+             4,
+-            2,
++            3,
+             True,
++            _div16_attrs(rel_attention_full_kernel, full_aligned),
+         ),
+         (
+             "attn_full_decode8",
+             rel_attention_full_kernel,
+-            {
+-                "Q": "*bf16", "KVState": "*fp8e4nv", "Rel": "*bf16", "Gate": "*bf16", "Sink": "*bf16",
+-                "BlockTable": "*i32", "SeqLens": "*i32", "Out": "*fp32", "Lse": "*fp32",
+-                "num_tokens": "i32", "table_width": "i32", "stride_gate": "i32", "stride_sink": "i32",
+-                "sm_scale": "fp32", "v_scale": "fp32",
+-            },
++            full_sig_part,
+             {
+                 "H": 24, "HKV": 8, "G": 3, "D": 128, "E": 1024, "PAGE": 64,
+                 "QLEN_CONST": 1, "NUM_SPLITS": 32, "MODE": MODE_PARTIAL, "BLOCK_M": 16, "BLOCK_N": 64,
+             },
+             4,
+-            2,
++            3,
+             True,
++            _div16_attrs(rel_attention_full_kernel, full_aligned),
+         ),
++        # Full verify (adaptive splits: 32 for seqs=1, 16 for seqs=2..4, 8 for seqs>=5)
+         (
+             "attn_full_verify",
+             rel_attention_full_kernel,
++            full_sig_part,
+             {
+-                "Q": "*bf16", "KVState": "*fp8e4nv", "Rel": "*bf16", "Gate": "*bf16", "Sink": "*bf16",
+-                "BlockTable": "*i32", "SeqLens": "*i32", "Out": "*fp32", "Lse": "*fp32",
+-                "num_tokens": "i32", "table_width": "i32", "stride_gate": "i32", "stride_sink": "i32",
+-                "sm_scale": "fp32", "v_scale": "fp32",
++                "H": 24, "HKV": 8, "G": 3, "D": 128, "E": 1024, "PAGE": 64,
++                "QLEN_CONST": 8, "NUM_SPLITS": 32, "MODE": MODE_PARTIAL, "BLOCK_M": 32, "BLOCK_N": 64,
+             },
++            4,
++            3,
++            True,
++            _div16_attrs(rel_attention_full_kernel, full_aligned),
++        ),
++        (
++            "attn_full_verify_s16",
++            rel_attention_full_kernel,
++            full_sig_part,
+             {
+                 "H": 24, "HKV": 8, "G": 3, "D": 128, "E": 1024, "PAGE": 64,
+-                "QLEN_CONST": 8, "NUM_SPLITS": 32, "MODE": MODE_PARTIAL, "BLOCK_M": 32, "BLOCK_N": 32,
++                "QLEN_CONST": 8, "NUM_SPLITS": 16, "MODE": MODE_PARTIAL, "BLOCK_M": 32, "BLOCK_N": 64,
+             },
+             4,
+-            2,
++            3,
+             True,
++            _div16_attrs(rel_attention_full_kernel, full_aligned),
+         ),
+-        # SWA attention (ring-buffered FP8 KV in states.seq_state)
+         (
+-            "attn_swa_prefill",
+-            rel_attention_swa_cur_kernel,
++            "attn_full_verify_s8",
++            rel_attention_full_kernel,
++            full_sig_part,
+             {
+-                "Q": "*bf16", "SeqState": "*fp8e4nv", "KCur": "*fp8e4nv", "VCur": "*fp8e4nv",
+-                "Rel": "*bf16", "Gate": "*bf16", "Sink": "*bf16", "Lines": "*i32", "SeqLens": "*i32",
+-                "Out": "*bf16", "Lse": "*fp32",
+-                "num_tokens": "i32", "stride_gate": "i32", "stride_sink": "i32",
+-                "sm_scale": "fp32", "v_scale": "fp32",
++                "H": 24, "HKV": 8, "G": 3, "D": 128, "E": 1024, "PAGE": 64,
++                "QLEN_CONST": 8, "NUM_SPLITS": 8, "MODE": MODE_PARTIAL, "BLOCK_M": 32, "BLOCK_N": 64,
+             },
++            4,
++            3,
++            True,
++            _div16_attrs(rel_attention_full_kernel, full_aligned),
++        ),
++        # SWA prefill (1-head-per-CTA FP8 MMA M=64 N=32 W8 S2: 0 spills)
++        (
++            "attn_swa_prefill",
++            rel_attention_swa_prefill_1h_kernel,
++            swa_cur_sig_gated,
+             {
+                 "H": 24, "HKV": 8, "G": 3, "D": 128, "E": 1024, "RING": 1024, "WINDOW": 1024,
+-                "SEQ_STRIDE": SEQ_STATE_BYTES,
+-                "QLEN_CONST": 0, "NUM_SPLITS": 1, "MODE": MODE_GATED, "BLOCK_M": 32, "BLOCK_N": 32,
++                "SEQ_STRIDE": SEQ_STATE_BYTES, "BLOCK_M": 64, "BLOCK_N": 32,
+             },
+             8,
+             2,
+             True,
++            _div16_attrs(rel_attention_swa_prefill_1h_kernel, swa_cur_aligned),
+         ),
++        # SWA decode (preserve BLOCK_N=32 for exact decode parity)
+         (
+             "attn_swa_decode1",
+             rel_attention_swa_ring_kernel,
+-            {
+-                "Q": "*bf16", "SeqState": "*fp8e4nv",
+-                "Rel": "*bf16", "Gate": "*bf16", "Sink": "*bf16", "Lines": "*i32", "SeqLens": "*i32",
+-                "Out": "*fp32", "Lse": "*fp32",
+-                "num_tokens": "i32", "stride_gate": "i32", "stride_sink": "i32",
+-                "sm_scale": "fp32", "v_scale": "fp32",
+-            },
++            swa_ring_sig_part,
+             {
+                 "H": 24, "HKV": 8, "G": 3, "D": 128, "E": 1024, "RING": 1024, "WINDOW": 1024,
+                 "SEQ_STRIDE": SEQ_STATE_BYTES,
+@@ -681,17 +1162,12 @@ def get_dsl_specs() -> list[tuple]:
+             4,
+             2,
+             True,
++            _div16_attrs(rel_attention_swa_ring_kernel, swa_ring_aligned),
+         ),
+         (
+             "attn_swa_decode8",
+             rel_attention_swa_ring_kernel,
+-            {
+-                "Q": "*bf16", "SeqState": "*fp8e4nv",
+-                "Rel": "*bf16", "Gate": "*bf16", "Sink": "*bf16", "Lines": "*i32", "SeqLens": "*i32",
+-                "Out": "*bf16", "Lse": "*fp32",
+-                "num_tokens": "i32", "stride_gate": "i32", "stride_sink": "i32",
+-                "sm_scale": "fp32", "v_scale": "fp32",
+-            },
++            swa_ring_sig_gated,
+             {
+                 "H": 24, "HKV": 8, "G": 3, "D": 128, "E": 1024, "RING": 1024, "WINDOW": 1024,
+                 "SEQ_STRIDE": SEQ_STATE_BYTES,
+@@ -700,29 +1176,68 @@ def get_dsl_specs() -> list[tuple]:
+             4,
+             2,
+             True,
++            _div16_attrs(rel_attention_swa_ring_kernel, swa_ring_aligned),
+         ),
++        # SWA verify (split-KV adaptive by seqs!)
+         (
+             "attn_swa_verify",
+             rel_attention_swa_cur_kernel,
++            swa_cur_sig_part,
+             {
+-                "Q": "*bf16", "SeqState": "*fp8e4nv", "KCur": "*fp8e4nv", "VCur": "*fp8e4nv",
+-                "Rel": "*bf16", "Gate": "*bf16", "Sink": "*bf16", "Lines": "*i32", "SeqLens": "*i32",
+-                "Out": "*bf16", "Lse": "*fp32",
+-                "num_tokens": "i32", "stride_gate": "i32", "stride_sink": "i32",
+-                "sm_scale": "fp32", "v_scale": "fp32",
++                "H": 24, "HKV": 8, "G": 3, "D": 128, "E": 1024, "RING": 1024, "WINDOW": 1024,
++                "SEQ_STRIDE": SEQ_STATE_BYTES,
++                "QLEN_CONST": 8, "NUM_SPLITS": 16, "MODE": MODE_PARTIAL, "BLOCK_M": 32, "BLOCK_N": 64,
+             },
++            4,
++            2,
++            True,
++            _div16_attrs(rel_attention_swa_cur_kernel, swa_cur_aligned),
++        ),
++        (
++            "attn_swa_verify_s8",
++            rel_attention_swa_cur_kernel,
++            swa_cur_sig_part,
+             {
+                 "H": 24, "HKV": 8, "G": 3, "D": 128, "E": 1024, "RING": 1024, "WINDOW": 1024,
+                 "SEQ_STRIDE": SEQ_STATE_BYTES,
+-                "QLEN_CONST": 8, "NUM_SPLITS": 1, "MODE": MODE_GATED, "BLOCK_M": 32, "BLOCK_N": 32,
++                "QLEN_CONST": 8, "NUM_SPLITS": 8, "MODE": MODE_PARTIAL, "BLOCK_M": 32, "BLOCK_N": 64,
+             },
+-            8,
++            4,
++            2,
++            True,
++            _div16_attrs(rel_attention_swa_cur_kernel, swa_cur_aligned),
++        ),
++        (
++            "attn_swa_verify_s4",
++            rel_attention_swa_cur_kernel,
++            swa_cur_sig_part,
++            {
++                "H": 24, "HKV": 8, "G": 3, "D": 128, "E": 1024, "RING": 1024, "WINDOW": 1024,
++                "SEQ_STRIDE": SEQ_STATE_BYTES,
++                "QLEN_CONST": 8, "NUM_SPLITS": 4, "MODE": MODE_PARTIAL, "BLOCK_M": 32, "BLOCK_N": 64,
++            },
++            4,
++            2,
++            True,
++            _div16_attrs(rel_attention_swa_cur_kernel, swa_cur_aligned),
++        ),
++        (
++            "attn_swa_verify_s2",
++            rel_attention_swa_cur_kernel,
++            swa_cur_sig_part,
++            {
++                "H": 24, "HKV": 8, "G": 3, "D": 128, "E": 1024, "RING": 1024, "WINDOW": 1024,
++                "SEQ_STRIDE": SEQ_STATE_BYTES,
++                "QLEN_CONST": 8, "NUM_SPLITS": 2, "MODE": MODE_PARTIAL, "BLOCK_M": 32, "BLOCK_N": 64,
++            },
++            4,
+             2,
+             True,
++            _div16_attrs(rel_attention_swa_cur_kernel, swa_cur_aligned),
+         ),
+     ]
+ 
+-    for num_splits in (8, 16, 32, 64):
++    for num_splits in (2, 4, 8, 16, 32, 64):
+         specs.append(
+             (
+                 f"attn_combine_s{num_splits}",
+@@ -731,10 +1246,11 @@ def get_dsl_specs() -> list[tuple]:
+                     "OPart": "*fp32", "LsePart": "*fp32", "Gate": "*bf16", "Sink": "*bf16", "Y": "*bf16",
+                     "num_tokens": "i32", "stride_gate": "i32", "stride_sink": "i32",
+                 },
+-                {"H": 24, "D": 128, "NUM_SPLITS": num_splits, "BLOCK_S": num_splits, "BLOCK_D": 32},
++                {"H": 24, "D": 128, "NUM_SPLITS": num_splits, "BLOCK_S": num_splits, "BLOCK_D": 128},
+                 4,
+                 2,
+                 True,
++                _div16_attrs(rel_decode_combine_kernel, comb_aligned),
+             )
+         )
+     return specs
+@@ -749,9 +1265,9 @@ def build_dsl(out_dir: Path | None = None) -> dict:
+     specs = get_dsl_specs()
+ 
+     records = {}
+-    for name, kernel, sig, constants, warps, stages, fp_fusion in specs:
++    for name, kernel, sig, constants, warps, stages, fp_fusion, attrs in specs:
+         compiled = triton.compile(
+-            ASTSource(kernel, signature=sig, constexprs=constants, attrs={}),
++            ASTSource(kernel, signature=sig, constexprs=constants, attrs=attrs),
+             target=GPUTarget("cuda", 120, 32),
+             options={"num_warps": warps, "num_stages": stages, "enable_fp_fusion": fp_fusion},
+         )
+diff --git a/source/sconv.cu b/source/sconv.cu
+index 05a55f5..4015450 100644
+--- a/source/sconv.cu
++++ b/source/sconv.cu
+@@ -65,19 +65,26 @@ __device__ __forceinline__ void load_static_w8(const bf16* w, int col, float (&w
+   }
+ }
+ 
+-__device__ __forceinline__ void load_dynamic_w8(
+-    const bf16* static_w, const bf16* dyn, int row, int col, float (&wt)[4][kVec]) {
+-  // static_w is [4, 1024] BF16; dyn is [T, 8, 4] BF16.
++__device__ __forceinline__ void load_static_dyn_base(
++    const bf16* static_w, int col, Vec8 (&sw)[4]) {
++  // static_w is [4, 1024] BF16.
++#pragma unroll
++  for (int lag = 0; lag < 4; ++lag) {
++    sw[lag].load(static_w + (int64_t)lag * 1024 + col);
++  }
++}
++
++__device__ __forceinline__ void add_dynamic_w8(
++    const Vec8 (&sw)[4], const bf16* dyn, int row, int col, int stride_dyn, float (&wt)[4][kVec]) {
++  // dyn is [T, stride_dyn] BF16 with head*4..head*4+3 starting at dyn + row * stride_dyn.
+   const int head = col >> 7;  // col / 128
+-  const bf16* dyn_row = dyn + (int64_t)row * 32 + head * 4;
++  const bf16* dyn_row = dyn + (int64_t)row * stride_dyn + head * 4;
+ #pragma unroll
+   for (int lag = 0; lag < 4; ++lag) {
+-    Vec8 sw;
+-    sw.load(static_w + (int64_t)lag * 1024 + col);
+     float d = __bfloat162float(dyn_row[lag]);
+ #pragma unroll
+     for (int i = 0; i < kVec; ++i) {
+-      wt[lag][i] = __fadd_rn(sw[i], d);
++      wt[lag][i] = __fadd_rn(sw[lag][i], d);
+     }
+   }
+ }
+@@ -610,6 +617,7 @@ extern "C" __global__ void __launch_bounds__(kThreads) kern_sconv_dynamic_prefil
+     const int64_t* __restrict__ pos,
+     bf16* __restrict__ out,
+     int stride_x,
++    int stride_dyn,
+     int tokens,
+     int64_t visit_stream_off) {
+   constexpr int C = 1024;
+@@ -617,6 +625,8 @@ extern "C" __global__ void __launch_bounds__(kThreads) kern_sconv_dynamic_prefil
+   const int col = threadIdx.x * kVec;
+   if (row >= tokens || col >= C) return;
+ 
++  Vec8 sw[4];
++  load_static_dyn_base(static_w, col, sw);
+   const int line = lines[0];
+   const int64_t p = pos[row];
+   const bf16* hist = (line > 0)
+@@ -637,7 +647,7 @@ extern "C" __global__ void __launch_bounds__(kThreads) kern_sconv_dynamic_prefil
+   asm volatile("griddepcontrol.launch_dependents;" ::: "memory");
+ 
+   float wt[4][kVec];
+-  load_dynamic_w8(static_w, dyn, row, col, wt);
++  add_dynamic_w8(sw, dyn, row, col, stride_dyn, wt);
+ 
+   Vec8 taps[4];
+   taps[0].load(x + (int64_t)row * stride_x + col);
+@@ -669,6 +679,7 @@ extern "C" __global__ void __launch_bounds__(kThreads) kern_sconv_dynamic_decode
+     const int* __restrict__ valid,
+     bf16* __restrict__ out,
+     int stride_x,
++    int stride_dyn,
+     int64_t visit_stream_off) {
+   constexpr int C = 1024;
+   const int seq = blockIdx.x;
+@@ -677,6 +688,8 @@ extern "C" __global__ void __launch_bounds__(kThreads) kern_sconv_dynamic_decode
+ 
+   const int line = lines[seq];
+   const int vflag = valid[seq];
++  Vec8 sw[4];
++  if (line > 0 && vflag != 0) load_static_dyn_base(static_w, col, sw);
+   const int64_t p = pos[seq];
+   bf16* hist = (line > 0)
+       ? reinterpret_cast<bf16*>(static_cast<char*>(seq_state) + (int64_t)line * kSeqStateBytes + visit_stream_off)
+@@ -704,7 +717,7 @@ extern "C" __global__ void __launch_bounds__(kThreads) kern_sconv_dynamic_decode
+   }
+ 
+   float wt[4][kVec];
+-  load_dynamic_w8(static_w, dyn, seq, col, wt);
++  add_dynamic_w8(sw, dyn, seq, col, stride_dyn, wt);
+ 
+   Vec8 taps[4];
+   taps[0].load(x + (int64_t)seq * stride_x + col);
+@@ -739,6 +752,7 @@ extern "C" __global__ void __launch_bounds__(kThreads) kern_sconv_dynamic_verify
+     bf16* __restrict__ out,
+     bf16* __restrict__ verify_raw,
+     int stride_x,
++    int stride_dyn,
+     int64_t visit_stream_off,
+     int64_t visit_raw_base,
+     int stream_raw_col_off) {
+@@ -752,6 +766,8 @@ extern "C" __global__ void __launch_bounds__(kThreads) kern_sconv_dynamic_verify
+   const int bos = seq << 3;
+   const int line = lines[seq];
+   const int vflag = valid[row];
++  Vec8 sw[4];
++  if (line > 0 && vflag != 0) load_static_dyn_base(static_w, col, sw);
+   const int64_t p = pos[row];
+   const bf16* hist = (line > 0)
+       ? reinterpret_cast<const bf16*>(static_cast<const char*>(seq_state) + (int64_t)line * kSeqStateBytes + visit_stream_off)
+@@ -778,7 +794,7 @@ extern "C" __global__ void __launch_bounds__(kThreads) kern_sconv_dynamic_verify
+   }
+ 
+   float wt[4][kVec];
+-  load_dynamic_w8(static_w, dyn, row, col, wt);
++  add_dynamic_w8(sw, dyn, row, col, stride_dyn, wt);
+ 
+   Vec8 taps[4];
+   taps[0].load(x + (int64_t)row * stride_x + col);
